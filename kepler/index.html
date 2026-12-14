@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Законы Кеплера для круговых орбит — Prawa Keplera dla orbit kołowych (OAJ)</title>
+<style>
+  :root {
+    --primary: #1a237e;
+    --primary-light: #283593;
+    --accent:  #f57c00;
+    --green:   #2e7d32;
+    --red:     #c62828;
+    --blue:    #1565c0;
+    --purple:  #6a1b9a;
+    --bg:      #f0f4f8;
+    --card:    #ffffff;
+    --text:    #212121;
+    --muted:   #546e7a;
+    --border:  #cfd8dc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ── TOP HEADER & TABS ── */
+  .site-header {
+    background: linear-gradient(135deg, #0d1642 0%, #1a237e 60%, #1565c0 100%);
+    color: #fff;
+    padding: 14px 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,.3);
+  }
+  .header-top {
+    max-width: 960px;
+    margin: 0 auto 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    color: #e3f2fd;
+  }
+  .brand span { color: #ffb74d; }
+  .progress-pill {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.28);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .tab-bar {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: .2s;
+  }
+  .tab-btn.active { background: var(--bg); color: var(--primary); }
+  .tab-btn:hover:not(.active) { background: rgba(255,255,255,.26); }
+
+  .tab-panel { display: none; padding: 24px 16px 48px; max-width: 960px; margin: 0 auto; }
+  .tab-panel.active { display: block; }
+
+  /* ── HERO & CARDS ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1b4c, #1a237e 48%, #0277bd);
+    color: #fff;
+    padding: 32px 28px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 20px rgba(26,35,126,.22);
+  }
+  .hero .klass {
+    display: inline-block;
+    background: rgba(255,255,255,.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 27px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+  .hero .subtitle-pl { font-size: 18px; color: #ffe082; font-weight: 600; margin-bottom: 12px; }
+  .hero p { color: #e3f2fd; font-size: 15.5px; max-width: 780px; }
+  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .hero-badge {
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.22);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #fff;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  }
+  .card h2 {
+    font-size: 21px;
+    color: var(--primary);
+    margin-bottom: 16px;
+    border-left: 5px solid var(--accent);
+    padding-left: 14px;
+    line-height: 1.3;
+  }
+  .card h3 { font-size: 17.5px; color: #263238; margin: 22px 0 10px; }
+  .card p { line-height: 1.78; margin-bottom: 12px; color: #37474f; font-size: 15.5px; }
+  .card ul, .card ol { padding-left: 22px; margin-bottom: 14px; }
+  .card li { line-height: 1.75; margin-bottom: 6px; color: #37474f; font-size: 15.5px; }
+
+  /* ── CALLOUT BOXES ── */
+  .def-box {
+    background: #e3f2fd;
+    border-left: 5px solid #1976d2;
+    border-radius: 0 12px 12px 0;
+    padding: 15px 20px;
+    margin: 14px 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+  }
+  .def-box strong { color: var(--primary); }
+  .pl-tag {
+    display: inline-block;
+    background: #fff3e0;
+    border: 1px solid #ffb74d;
+    color: #bf360c;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  .formula-box {
+    background: linear-gradient(135deg, #e8eaf6, #c5cae9);
+    border: 2px solid #5c6bc0;
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin: 16px 0;
+    text-align: center;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: .3px;
+  }
+  .formula-box.orange {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    border-color: #ef6c00;
+    color: #bf360c;
+  }
+  .formula-box.green-f {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border-color: #388e3c;
+    color: #1b5e20;
+  }
+  .formula-box .label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #455a64;
+    margin-top: 6px;
+  }
+
+  .warn-box {
+    background: #fff3e0;
+    border-left: 5px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .tip-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--green);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .pl-quote {
+    background: #f3e5f5;
+    border-left: 5px solid #8e24aa;
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 15px;
+  }
+  .pl-quote .pl-text { font-style: italic; font-weight: 700; color: #4a148c; margin-bottom: 4px; }
+
+  .solved-box {
+    background: #f8fafc;
+    border: 1.5px solid #b0bec5;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 16px 0;
+  }
+  .solved-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .step-line {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 9px 0;
+    font-size: 15px;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #3949ab;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  /* ── GRIDS & TABLES ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media(max-width: 680px) {
+    .two-col { grid-template-columns: 1fr; }
+    .card { padding: 20px 16px; }
+    .hero h1 { font-size: 22px; }
+  }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.5px; }
+  th { background: var(--primary); color: #fff; padding: 10px 12px; text-align: left; }
+  td { border: 1px solid var(--border); padding: 9px 12px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* ── INTERACTIVE LABS ── */
+  .lab-box {
+    background: #0b132b;
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    border: 1.5px solid #283593;
+  }
+  .lab-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffd54f;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lab-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 10px 0 12px;
+    font-size: 13.5px;
+  }
+  .lab-controls input[type="range"] { flex: 1; min-width: 140px; accent-color: #ffb300; }
+  .lab-btn {
+    background: #1e3a8a;
+    color: #fff;
+    border: 1px solid #60a5fa;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .15s;
+  }
+  .lab-btn:hover { background: #2563eb; }
+  .lab-btn.active { background: #f57c00; border-color: #ffe082; color: #fff; }
+  .lab-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .stat-pill .val { font-size: 16px; font-weight: 800; color: #80d8ff; margin-top: 2px; }
+  .lab-canvas, .lab-svg {
+    width: 100%;
+    display: block;
+    background: radial-gradient(circle at center, #111d42 0%, #070c1d 100%);
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+  }
+
+  /* ── INTERACTIVE CLICKABLE QUIZZES ── */
+  .quiz-score-bar {
+    background: linear-gradient(135deg, #1a237e, #1565c0);
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .score-meter {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,.22);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .score-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: #69f0ae;
+    transition: width .3s ease;
+  }
+  .quiz-item {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    border: 2px solid #e2e8f0;
+    transition: .2s;
+  }
+  .quiz-item.inline-quiz {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    margin-top: 18px;
+  }
+  .quiz-item.is-correct { border-color: var(--green); background: #f1f8e9; }
+  .quiz-item.is-wrong   { border-color: var(--red); background: #ffebee; }
+
+  .quiz-q { font-weight: 700; font-size: 16px; color: var(--primary); margin-bottom: 10px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    transition: .15s;
+  }
+  .opt-btn:hover { border-color: var(--primary); background: #eef2ff; transform: translateX(2px); }
+  .opt-btn.chosen-ok { border-color: var(--green); background: #c8e6c9; color: #1b5e20; font-weight: 700; }
+  .opt-btn.chosen-err { border-color: var(--red); background: #ffcdd2; color: #b71c1c; font-weight: 700; }
+  .opt-btn.reveal-ok { border-color: var(--green); background: #e8f5e9; color: #1b5e20; }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e8eaf6;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .num-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+  .num-input {
+    padding: 8px 12px;
+    border: 1.5px solid #90a4ae;
+    border-radius: 8px;
+    font-size: 15px;
+    width: 140px;
+    font-family: inherit;
+  }
+  .btn-check {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .btn-check:hover { background: var(--primary-light); }
+  .btn-ghost {
+    background: #eceff1;
+    color: #37474f;
+    border: 1px solid #cfd8dc;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { background: #e2e8f0; }
+
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    display: none;
+    line-height: 1.6;
+  }
+  .feedback.ok { display: block; background: #dcedc8; color: #1b5e20; border-left: 4px solid var(--green); }
+  .feedback.err { display: block; background: #ffcdd2; color: #b71c1c; border-left: 4px solid var(--red); }
+  .collapsible-box {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    font-size: 14.5px;
+  }
+  .collapsible-box.open { display: block; }
+
+  /* ── PROOF BUILDER ── */
+  .proof-pool, .proof-selected {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .proof-chip {
+    padding: 10px 14px;
+    border-radius: 9px;
+    border: 1.5px solid #90caf9;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14.5px;
+    font-family: inherit;
+    transition: .15s;
+  }
+  .proof-chip:hover { background: #e3f2fd; }
+  .proof-chip.used { opacity: .45; pointer-events: none; }
+  .proof-slot {
+    padding: 9px 14px;
+    border-radius: 9px;
+    background: #e8eaf6;
+    border: 1.5px solid #5c6bc0;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  /* ── FLASHCARDS & ACCORDION ── */
+  .flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .flashcard {
+    background: #fff;
+    border: 2px solid #c5cae9;
+    border-radius: 12px;
+    padding: 16px 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: .2s;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
+  .flashcard:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .flashcard.flipped { background: #e8f5e9; border-color: var(--green); }
+  .flashcard .fc-lang { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .flashcard .fc-word { font-size: 15.5px; font-weight: 700; color: var(--primary); }
+  .flashcard.flipped .fc-word { color: #1b5e20; }
+
+  .qa-card {
+    border: 1.5px solid #cfd8dc;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .qa-q {
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: none;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+  }
+  .qa-q:hover { background: #eef2ff; }
+  .qa-a {
+    display: none;
+    padding: 12px 16px;
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+    font-size: 14.5px;
+    color: #37474f;
+  }
+  .qa-card.open .qa-a { display: block; }
+  .search-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #b0bec5;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+    line-height: 1.1;
+  }
+  .frac .num { border-bottom: 2px solid currentColor; padding: 0 5px 2px; }
+  .frac .den { padding: 2px 5px 0; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="brand">Астрономия • <span>Prawa Keplera dla orbit kołowych</span></div>
+    <div class="progress-pill" id="global-progress">Тест: 0 / 15 верно</div>
+  </div>
+  <nav class="tab-bar" aria-label="Разделы урока">
+    <button class="tab-btn active" onclick="openTab('tab1', this)">1. Орбита и законы 1–2</button>
+    <button class="tab-btn" onclick="openTab('tab2', this)">2. Третий закон Кеплера</button>
+    <button class="tab-btn" onclick="openTab('tab3', this)">3. Гравитация и вывод</button>
+    <button class="tab-btn" onclick="openTab('tab4', this)">4. Задачи OAJ (№6–13)</button>
+    <button class="tab-btn" onclick="openTab('tab5', this)">5. Тесты с автопроверкой</button>
+    <button class="tab-btn" onclick="openTab('tab6', this)">6. Словарь PL/RU и формулы</button>
+  </nav>
+</header>
+
+<!-- ==================== TAB 1: ORBIT & LAWS 1-2 ==================== -->
+<div id="tab1" class="tab-panel active">
+  <div class="hero">
+    <div class="klass">7 класс • Подготовка к Olimpiada Astronomiczna Juniorów (OAJ), II этап</div>
+    <h1>Законы Кеплера для круговых орбит</h1>
+    <div class="subtitle-pl">Prawa Keplera dla orbit kołowych</div>
+    <p>Подробный наглядный урок для самостоятельного изучения: двигаемся от простых физических представлений к олимпиадным задачам. Все определения, физические величины и формулировки даны на русском и польском языках.</p>
+    <div class="hero-badges">
+      <div class="hero-badge">1. Теория простыми словами</div>
+      <div class="hero-badge">2. Польская терминология</div>
+      <div class="hero-badge">3. Интерактивные модели</div>
+      <div class="hero-badge">4. Разбор и задачи с автопроверкой</div>
+    </div>
+  </div>
+
+  <!-- ЧАСТЬ 1 -->
+  <div class="card">
+    <h2>Часть 1. Что такое орбита?</h2>
+
+    <h3>1.1. Основные понятия</h3>
+    <div class="def-box">
+      <strong>Орбита</strong> <span class="pl-tag">orbita</span> — это траектория, по которой одно небесное тело движется вокруг другого под действием гравитации.<br>
+      Например: Земля движется вокруг Солнца, Луна — вокруг Земли, искусственные спутники — вокруг Земли, Марс — вокруг Солнца.
+    </div>
+
+    <div class="two-col">
+      <div class="def-box">
+        <strong>Центральное тело</strong> <span class="pl-tag">ciało centralne</span><br>
+        Тело, вокруг которого движется другое тело. Например, для Земли центральным телом является Солнце, а для Луны — Земля.
+      </div>
+      <div class="def-box">
+        <strong>Орбитальный период (<i>T</i>)</strong> <span class="pl-tag">okres orbitalny</span><br>
+        Время, за которое небесное тело совершает один полный оборот вокруг центрального тела.<br>
+        • Земля: <b>T = 1 год</b><br>
+        • Марс: <b>T = 1,88 года</b><br>
+        • Юпитер: <b>T &approx; 11,86 года</b>
+      </div>
+    </div>
+
+    <div class="def-box">
+      <strong>Радиус орбиты (<i>r</i>)</strong> <span class="pl-tag">promień orbity</span> — расстояние <b>от центра</b> центрального тела до движущегося вокруг него объекта.
+    </div>
+
+    <div class="warn-box">
+      <strong>Очень важно!</strong> Радиус орбиты <i>r</i> — это <b>не высота <i>h</i> над поверхностью планеты</b>!<br>
+      Например, если спутник находится на высоте <i>h = 500 км</i> над Землёй, а радиус Земли равен <i>R<sub>З</sub> = 6371 км</i>, то:<br>
+      <b>r = R<sub>З</sub> + h = 6371 + 500 = 6871 км</b>.
+    </div>
+
+    <!-- Интерактивная схема 1: r = R + h -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Интерактивная схема: Радиус орбиты (r) vs Высота над поверхностью (h)</span>
+        <div>
+          <button class="lab-btn" onclick="setAltitude(500)">Спутник 500 км</button>
+          <button class="lab-btn" onclick="setAltitude(980)">OneWeb 980 км (OAJ)</button>
+          <button class="lab-btn" onclick="setAltitude(2000)">Высокая 2000 км</button>
+        </div>
+      </div>
+      <div class="lab-controls">
+        <label for="alt-slider"><b>Высота спутника h:</b></label>
+        <input type="range" id="alt-slider" min="200" max="4000" step="10" value="500" oninput="updateAltitude()">
+        <span id="alt-h-lbl" style="font-weight:800;color:#ffd54f;min-width:80px;">500 км</span>
+      </div>
+      <svg class="lab-svg" viewBox="0 0 640 230">
+        <defs>
+          <radialGradient id="earthGrad" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#4fc3f7"/>
+            <stop offset="65%" stop-color="#1565c0"/>
+            <stop offset="100%" stop-color="#0d47a1"/>
+          </radialGradient>
+        </defs>
+        <!-- Orbit circle -->
+        <circle id="svg-alt-orbit" cx="190" cy="115" r="85" fill="none" stroke="#64b5f6" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <!-- Earth -->
+        <circle cx="190" cy="115" r="58" fill="url(#earthGrad)" stroke="#90caf9" stroke-width="1.5"/>
+        <circle cx="190" cy="115" r="3" fill="#ffd54f"/>
+        <text x="190" y="106" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Центр Земли</text>
+        <!-- Radius R_earth -->
+        <line x1="190" y1="115" x2="248" y2="115" stroke="#ffd54f" stroke-width="2.5"/>
+        <text x="219" y="130" fill="#ffd54f" font-size="11" font-weight="bold" text-anchor="middle">R = 6371</text>
+        <!-- Altitude h -->
+        <line id="svg-h-line" x1="248" y1="115" x2="275" y2="115" stroke="#ff7043" stroke-width="3"/>
+        <text id="svg-h-text" x="262" y="104" fill="#ffab91" font-size="11" font-weight="bold" text-anchor="middle">h</text>
+        <!-- Satellite -->
+        <circle id="svg-sat-dot" cx="275" cy="115" r="6" fill="#ffffff" stroke="#ff7043" stroke-width="2.5"/>
+        <!-- Total r bracket -->
+        <line id="svg-r-bracket" x1="190" y1="145" x2="275" y2="145" stroke="#69f0ae" stroke-width="2.5"/>
+        <line x1="190" y1="140" x2="190" y2="150" stroke="#69f0ae" stroke-width="2"/>
+        <line id="svg-r-tick2" x1="275" y1="140" x2="275" y2="150" stroke="#69f0ae" stroke-width="2"/>
+        <text id="svg-r-text" x="232" y="164" fill="#69f0ae" font-size="12" font-weight="bold" text-anchor="middle">r = 6871 км</text>
+
+        <!-- Formula card on right -->
+        <rect x="355" y="34" width="262" height="162" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)"/>
+        <text x="486" y="60" fill="#ffd54f" font-size="13.5" font-weight="bold" text-anchor="middle">Расчёт радиуса орбиты</text>
+        <text x="486" y="88" fill="#e3f2fd" font-size="13" text-anchor="middle">R Земли = 6371 км</text>
+        <text id="svg-alt-h2" x="486" y="112" fill="#ffab91" font-size="13" text-anchor="middle">Высота h = 500 км</text>
+        <line x1="385" y1="126" x2="587" y2="126" stroke="rgba(255,255,255,0.2)"/>
+        <text id="svg-alt-r2" x="486" y="152" fill="#69f0ae" font-size="16" font-weight="bold" text-anchor="middle">r = 6371 + 500 = 6871 км</text>
+        <text x="486" y="177" fill="#b0bec5" font-size="11.5" text-anchor="middle">Всегда считаем от центра тела!</text>
+      </svg>
+    </div>
+
+    <h3>1.2. Круговая орбита — orbita kołowa</h3>
+    <p>В реальности орбиты планет имеют форму эллипсов (<span class="pl-tag">elipsy</span>), но для упрощения во многих задачах рассматривают круговые орбиты. <b>Круговая орбита</b> означает, что расстояние <i>r</i> между центральным телом и спутником остаётся постоянным.</p>
+
+    <!-- Интерактивная модель круговой орбиты -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Живая модель: Равномерное движение по круговой орбите (ruch jednostajny po okręgu)</span>
+        <div>
+          <button class="lab-btn active" id="btn-circ-play" onclick="toggleCircPlay()">Пауза</button>
+          <button class="lab-btn" onclick="resetCircAngle()">Сброс угла 0°</button>
+        </div>
+      </div>
+      <canvas id="circ-canvas" class="lab-canvas" width="640" height="270"></canvas>
+      <div class="lab-stats">
+        <div class="stat-pill">Радиус <i>r</i> (promień)<div class="val">Постоянен (const)</div></div>
+        <div class="stat-pill">Модуль скорости |<i>v</i>|<div class="val">Постоянен (const)</div></div>
+        <div class="stat-pill">Направление <i>v</i><div class="val" id="circ-dir">Меняется каждый миг</div></div>
+        <div class="stat-pill">Пройденный угол φ<div class="val" id="circ-angle">0° / 360°</div></div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Что необходимо запомнить:</strong><br>
+      При движении по круговой орбите:
+      <ul style="margin:6px 0 0;">
+        <li>расстояние до центрального тела <i>r</i> постоянно;</li>
+        <li>скорость по модулю |<i>v</i>| постоянна;</li>
+        <li>направление скорости постоянно изменяется (вектор направлен по касательной к окружности);</li>
+        <li>за один полный оборот тело проходит угол <b>360°</b>.</li>
+      </ul>
+      Это называется <b>равномерным движением по окружности</b> — <span class="pl-tag">ruch jednostajny po okręgu</span>.
+    </div>
+
+    <!-- Задание 1 -->
+    <div class="quiz-item inline-quiz" id="in-q1">
+      <div class="quiz-q">Проверка понимания — Задание 1. Кликни по правильному ответу:</div>
+      <p>Спутник вращается вокруг Земли по круговой орбите. Что происходит с расстоянием между спутником и центром Земли?</p>
+      <div class="quiz-opts">
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q1', this, false, 'На круговой орбите радиус r не увеличивается — он одинаков в любой точке окружности.')"><span class="opt-letter">A</span> Постоянно увеличивается.</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q1', this, false, 'Спутник на круговой орбите не приближается к центру Земли.')"><span class="opt-letter">B</span> Постоянно уменьшается.</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q1', this, true, 'Верно! По определению круговой орбиты (orbita kołowa) расстояние до центра центрального тела r остаётся постоянным.')"><span class="opt-letter">C</span> Остаётся постоянным.</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q1', this, false, 'Так бывает на эллиптической орбите, а у нас по условию орбита круговая.')"><span class="opt-letter">D</span> Сначала увеличивается, потом уменьшается.</button>
+      </div>
+      <div class="feedback" id="fb-in-q1"></div>
+    </div>
+  </div>
+
+  <!-- ЧАСТЬ 2 -->
+  <div class="card">
+    <h2>Часть 2. Первый закон Кеплера — Pierwsze prawo Keplera</h2>
+
+    <h3>2.1. Формулировка</h3>
+    <div class="def-box">
+      <strong>Первый закон Кеплера</strong> <span class="pl-tag">Pierwsze prawo Keplera</span>:<br>
+      Все планеты движутся вокруг Солнца по <b>эллиптическим орбитам</b>, причём Солнце находится в одном из <b>фокусов эллипса</b>.
+    </div>
+
+    <p>Для нашей темы рассматривается важный частный случай — <b>круговая орбита</b>. Круг — это частный случай эллипса (когда оба фокуса совпадают в центре). Поэтому для круговой орбиты:</p>
+    <ul>
+      <li>Солнце находится точно в центре окружности;</li>
+      <li>расстояние от планеты до Солнца постоянно.</li>
+    </ul>
+
+    <!-- Интерактивный 1-й закон Кеплера -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Интерактивная модель: От круговой орбиты (e = 0) к эллипсу (e &gt; 0)</span>
+        <div>
+          <button class="lab-btn" onclick="setEcc(0)">Круг (e = 0)</button>
+          <button class="lab-btn" onclick="setEcc(0.55)">Эллипс (e = 0,55)</button>
+        </div>
+      </div>
+      <div class="lab-controls">
+        <label for="ecc-slider"><b>Вытянутость (эксцентриситет e):</b></label>
+        <input type="range" id="ecc-slider" min="0" max="0.65" step="0.05" value="0" oninput="updateEcc()">
+        <span id="ecc-val" style="font-weight:800;color:#ffd54f;min-width:110px;">e = 0,00 (круг)</span>
+      </div>
+      <canvas id="law1-canvas" class="lab-canvas" width="640" height="230"></canvas>
+    </div>
+
+    <table>
+      <tr><th>Русский</th><th>Polski</th></tr>
+      <tr><td>Первый закон Кеплера</td><td><b>Pierwsze prawo Keplera</b></td></tr>
+      <tr><td>Эллипс</td><td><b>Elipsa</b></td></tr>
+      <tr><td>Фокус эллипса</td><td><b>Ognisko elipsy</b></td></tr>
+      <tr><td>Круговая орбита</td><td><b>Orbita kołowa</b></td></tr>
+      <tr><td>Солнце</td><td><b>Słońce</b></td></tr>
+      <tr><td>Планета</td><td><b>Planeta</b></td></tr>
+    </table>
+
+    <h3>2.2. Что важно знать для олимпиады?</h3>
+    <div class="pl-quote">
+      <div class="pl-text">«Zakładamy, że planeta porusza się po orbicie kołowej.»</div>
+      <div>Перевод: <i>«Предполагаем, что планета движется по круговой орбите».</i><br>
+      Как только видишь эту фразу в условии OAJ — сразу знай: радиус орбиты <i>r</i> постоянен, вычислять изменение расстояния до Солнца не нужно!</div>
+    </div>
+
+    <div class="solved-box">
+      <div class="solved-badge">Пример задачи</div>
+      <p><b>Условие:</b> Планета движется вокруг звезды по круговой орбите радиусом 100 млн км. Определите, изменяется ли расстояние до звезды во время движения.</p>
+      <p style="margin-bottom:0;"><b>Решение:</b> Поскольку орбита круговая, расстояние до центрального тела постоянно. <b>Ответ:</b> r = 100 000 000 км на протяжении всего движения.</p>
+    </div>
+
+    <!-- Задание 2 -->
+    <div class="quiz-item inline-quiz" id="in-q2">
+      <div class="quiz-q">Самостоятельное задание 2. Кликни по правильному ответу:</div>
+      <p>Планета движется вокруг звезды по <b>эллиптической</b> орбите. Как изменяется расстояние между планетой и звездой?</p>
+      <div class="quiz-opts">
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q2', this, false, 'Постоянным расстояние остаётся только на круговой орбите, а здесь орбита эллиптическая.')"><span class="opt-letter">A</span> Всегда остаётся постоянным.</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q2', this, true, 'Верно! Звезда находится в одном из фокусов эллипса, поэтому планета то приближается к звезде (перигелий/периастр), то удаляется от неё (афелий/апоастр).')"><span class="opt-letter">B</span> Изменяется.</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q2', this, false, 'Если бы расстояние всегда увеличивалось, планета улетела бы от звезды и орбита не была бы замкнутым эллипсом.')"><span class="opt-letter">C</span> Всегда увеличивается.</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q2', this, false, 'Если бы расстояние всегда уменьшалось, планета упала бы на звезду.')"><span class="opt-letter">D</span> Всегда уменьшается.</button>
+      </div>
+      <div class="feedback" id="fb-in-q2"></div>
+    </div>
+  </div>
+
+  <!-- ЧАСТЬ 3 -->
+  <div class="card">
+    <h2>Часть 3. Второй закон Кеплера — Drugie prawo Keplera</h2>
+    <p>Это один из самых важных законов, который нужно понимать не только по формуле, но и физически.</p>
+
+    <h3>3.1. Формулировка</h3>
+    <div class="def-box">
+      <strong>Второй закон Кеплера</strong> <span class="pl-tag">Drugie prawo Keplera</span>:<br>
+      <b>Радиус-вектор планеты за равные промежутки времени заметает равные площади.</b><br>
+      <i>По-польски:</i> <b>Promień wodzący planety zakreśla równe pola w równych odstępach czasu.</b>
+    </div>
+
+    <div class="two-col">
+      <div class="def-box">
+        <strong>Радиус-вектор</strong> <span class="pl-tag">promień wodzący</span><br>
+        Воображаемая линия (отрезок), соединяющая центральное тело (например, Солнце) с планетой.
+      </div>
+      <div class="def-box">
+        <strong>Площадь</strong> <span class="pl-tag">pole powierzchni</span><br>
+        Площадь сектора — фигуры, которую «заметает» радиус-вектор при движении планеты за время &Delta;t.
+      </div>
+    </div>
+
+    <!-- Интерактивная анимация 2-го закона Кеплера -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Анимация 2-го закона Кеплера: Равные площади за равные промежутки времени (&Delta;t₁ = &Delta;t₂)</span>
+        <div>
+          <button class="lab-btn active" id="btn-l2-ell" onclick="setLaw2Mode('ellipse')">Эллиптическая орбита</button>
+          <button class="lab-btn" id="btn-l2-circ" onclick="setLaw2Mode('circle')">Круговая орбита</button>
+        </div>
+      </div>
+      <canvas id="law2-canvas" class="lab-canvas" width="640" height="270"></canvas>
+      <div class="lab-stats">
+        <div class="stat-pill">Сектор 1 (синий) за &Delta;t<div class="val" id="l2-s1">Площадь S₁ = S</div></div>
+        <div class="stat-pill">Сектор 2 (оранжевый) за &Delta;t<div class="val" id="l2-s2">Площадь S₂ = S (равны!)</div></div>
+        <div class="stat-pill">Скорость планеты сейчас<div class="val" id="l2-spd">—</div></div>
+      </div>
+    </div>
+
+    <p>Представим, что мы наблюдаем планету в течение двух одинаковых промежутков времени &Delta;t. За первый промежуток она проходит один участок орбиты, за второй — другой. Площади секторов, которые заметает радиус-вектор, всегда будут одинаковыми: <b>S₁ = S₂</b>.</p>
+
+    <h3>3.2. Что происходит на круговой орбите?</h3>
+    <p>На эллиптической орбите скорость планеты меняется: <b>ближе к Солнцу — быстрее</b>, <b>дальше от Солнца — медленнее</b>. Но на <b>круговой орбите</b> расстояние до Солнца постоянно! Поэтому:</p>
+    <ul>
+      <li>линейная скорость планеты постоянна по модулю;</li>
+      <li><b>угловая скорость</b> тоже постоянна.</li>
+    </ul>
+
+    <div class="def-box">
+      <strong>Угловая скорость (&omega;)</strong> <span class="pl-tag">prędkość kątowa</span> — скорость изменения угла, на который повернулся радиус-вектор за единицу времени.<br>
+      Измеряется, например, в градусах в день (<span class="pl-tag">°/dzień</span>) или в градусах в год (°/год, <span class="pl-tag">°/rok</span>).
+    </div>
+
+    <h3>3.3. Формула угловой скорости</h3>
+    <p>За один полный оборот планета проходит <b>360°</b>, а время одного оборота равно орбитальному периоду <b>T</b>. Поэтому:</p>
+    <div class="formula-box orange">
+      &omega; = <span class="frac"><span class="num">360°</span><span class="den">T</span></span>
+      <div class="label">&omega; — угловая скорость (prędkość kątowa) &bull; T — орбитальный период (okres orbitalny). Если T в годах, &omega; получится в °/год.</div>
+    </div>
+
+    <div class="two-col">
+      <div class="solved-box">
+        <div class="solved-badge">Разобранная задача №1</div>
+        <p><b>Условие:</b> Земля совершает один оборот вокруг Солнца за 1 год. Вычислите её угловую скорость в градусах за год.</p>
+        <div class="step-line"><span class="step-num">1</span><div><b>Дано:</b> T = 1 год</div></div>
+        <div class="step-line"><span class="step-num">2</span><div><b>Формула:</b> &omega; = 360° / T</div></div>
+        <div class="step-line"><span class="step-num">3</span><div><b>Расчёт:</b> &omega; = 360° / 1 = <b>360°/год</b></div></div>
+        <p style="margin-bottom:0;font-size:14px;color:#546e7a;">Земля за каждый год проходит полный круг вокруг Солнца.</p>
+      </div>
+
+      <div class="solved-box">
+        <div class="solved-badge">Разобранная задача №2</div>
+        <p><b>Условие:</b> Марс совершает один оборот вокруг Солнца за 1,88 года. Вычислите его угловую скорость в градусах за год.</p>
+        <div class="step-line"><span class="step-num">1</span><div><b>Дано:</b> T = 1,88 года</div></div>
+        <div class="step-line"><span class="step-num">2</span><div><b>Формула:</b> &omega; = 360° / T = 360° / 1,88</div></div>
+        <div class="step-line"><span class="step-num">3</span><div><b>Ответ:</b> &omega; &approx; <b>191,5°/год</b></div></div>
+        <p style="margin-bottom:0;font-size:14px;color:#546e7a;">Марс дальше от Солнца и совершает оборот медленнее. Этот расчёт используется в задачах OAJ о времени между противостояниями Земли и Марса.</p>
+      </div>
+    </div>
+
+    <!-- Самостоятельные задания 3, 4, 5 -->
+    <h3>Самостоятельные задания по формуле &omega; = 360° / T</h3>
+
+    <div class="quiz-item inline-quiz" id="in-q3">
+      <div class="quiz-q">Задача 3. Планета совершает один полный оборот вокруг звезды за 4 года. Вычисли угловую скорость планеты в градусах за год:</div>
+      <div class="quiz-opts">
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q3', this, false, 'Проверь формулу: ω = 360° / T = 360° / 4.')"><span class="opt-letter">A</span> 45 °/год</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q3', this, true, 'Верно! ω = 360° / 4 года = 90 °/год.')"><span class="opt-letter">B</span> 90 °/год</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q3', this, false, 'Ты умножил 360 на 4? Нужно делить 360° на период T!')"><span class="opt-letter">C</span> 1440 °/год</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q3', this, false, 'Проверь деление 360 на 4: 360 / 4 = 90.')"><span class="opt-letter">D</span> 120 °/год</button>
+      </div>
+      <div class="feedback" id="fb-in-q3"></div>
+    </div>
+
+    <div class="quiz-item inline-quiz" id="in-q4">
+      <div class="quiz-q">Задача 4. Сатурн совершает один оборот вокруг Солнца приблизительно за 29,5 года. Вычисли его угловую скорость в градусах за год:</div>
+      <div class="quiz-opts">
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q4', this, true, 'Верно! ω = 360° / 29,5 ≈ 12,2 °/год.')"><span class="opt-letter">A</span> &approx; 12,2 °/год</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q4', this, false, 'Это похоже на 360 / 12. Для Сатурна нужно разделить 360° на 29,5 года.')"><span class="opt-letter">B</span> &approx; 30,0 °/год</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q4', this, false, 'Обрати внимание: ты разделил T на 360° вместо 360° / T.')"><span class="opt-letter">C</span> &approx; 0,08 °/год</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q4', this, false, 'Неверно: 360 / 29,5 ≈ 12,2 °/год.')"><span class="opt-letter">D</span> &approx; 29,5 °/год</button>
+      </div>
+      <div class="feedback" id="fb-in-q4"></div>
+    </div>
+
+    <div class="quiz-item inline-quiz" id="in-q5">
+      <div class="quiz-q">Задача 5. Планета A совершает оборот вокруг звезды за 2 года, а планета B — за 8 лет. Какая планета имеет большую угловую скорость и во сколько раз?</div>
+      <div class="quiz-opts">
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q5', this, true, 'Верно! ω_A = 360°/2 = 180°/год, ω_B = 360°/8 = 45°/год. Значит, у планеты A угловая скорость больше в 180 / 45 = 4 раза.')"><span class="opt-letter">A</span> Планета A, в 4 раза</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q5', this, false, 'Чем меньше период T, тем быстрее планета поворачивается вокруг звезды! Сравни 360/2 и 360/8.')"><span class="opt-letter">B</span> Планета B, в 4 раза</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q5', this, false, 'Раздели 8 лет на 2 года: отношение периодов равно 4, а не 6.')"><span class="opt-letter">C</span> Планета A, в 6 раз</button>
+        <button class="opt-btn" onclick="checkInlineMCQ('in-q5', this, false, 'У них разные периоды (2 и 8 лет), поэтому угловые скорости разные.')"><span class="opt-letter">D</span> Угловые скорости одинаковы</button>
+      </div>
+      <div class="feedback" id="fb-in-q5"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 2: KEPLER'S 3RD LAW ==================== -->
+<div id="tab2" class="tab-panel">
+  <div class="card">
+    <h2>Часть 4. Третий закон Кеплера — Trzecie prawo Keplera</h2>
+    <p>Это самая важная часть темы. Именно третий закон Кеплера связывает расстояние до Солнца (радиус орбиты) и время обращения планеты.</p>
+
+    <h3>4.1. Формулировка</h3>
+    <div class="def-box">
+      <strong>Третий закон Кеплера</strong> <span class="pl-tag">Trzecie prawo Keplera</span>:<br>
+      <b>Квадраты орбитальных периодов планет пропорциональны кубам больших полуосей их орбит.</b><br>
+      <i>По-польски:</i> <b>Kwadraty okresów orbitalnych planet są proporcjonalne do sześcianów wielkich półosi ich orbit.</b>
+    </div>
+
+    <p>Для круговых орбит большая полуось равна радиусу орбиты <b>r</b>. Поэтому мы используем простую формулу:</p>
+    <div class="formula-box">
+      <span class="frac"><span class="num">T&sup2;</span><span class="den">r&sup3;</span></span> = const &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+      <span class="frac"><span class="num">T₁&sup2;</span><span class="den">r₁&sup3;</span></span> = <span class="frac"><span class="num">T₂&sup2;</span><span class="den">r₂&sup3;</span></span>
+      <div class="label"><b>const</b> (от лат. <i>constant</i> — постоянная величина) одинакова для всех тел, вращающихся вокруг одного и того же центрального тела.</div>
+    </div>
+
+    <h3>4.2. Объяснение на простом примере</h3>
+    <p>Представим две планеты: первая находится близко к Солнцу, вторая — далеко. Первая совершит полный оборот быстрее, потому что:</p>
+    <ul>
+      <li>её орбита имеет меньший радиус <i>r</i>;</li>
+      <li>она проходит меньший путь <i>L = 2&pi;r</i> за один оборот;</li>
+      <li>её орбитальная скорость больше;</li>
+      <li>поэтому ей требуется меньше времени <i>T</i> для полного оборота.</li>
+    </ul>
+    <div class="tip-box">
+      <strong>Вывод:</strong> Чем больше радиус орбиты, тем больше орбитальный период. Но зависимость <b>не линейная, а степенная</b> — именно это показывает третий закон Кеплера!
+    </div>
+
+    <!-- Интерактивный симулятор 3-го закона Кеплера -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Симулятор 3-го закона Кеплера: Сравнение орбит двух планет</span>
+        <div>
+          <button class="lab-btn" onclick="setLaw3R(1)">r_B = 1 а.е.</button>
+          <button class="lab-btn" onclick="setLaw3R(1.52)">Марс (1,52)</button>
+          <button class="lab-btn" onclick="setLaw3R(4)">r_B = 4 а.е.</button>
+          <button class="lab-btn" onclick="setLaw3R(9)">r_B = 9 а.е.</button>
+        </div>
+      </div>
+      <div class="lab-controls">
+        <label for="law3-slider"><b>Радиус орбиты планеты B (r<sub>B</sub>):</b></label>
+        <input type="range" id="law3-slider" min="1" max="9" step="0.1" value="4" oninput="updateLaw3Params()">
+        <span id="law3-r-lbl" style="font-weight:800;color:#ffd54f;min-width:80px;">4,0 а.е.</span>
+      </div>
+      <canvas id="law3-canvas" class="lab-canvas" width="640" height="280"></canvas>
+      <div class="lab-stats">
+        <div class="stat-pill">Планета A (эталон)<div class="val">r_A = 1 а.е., T_A = 1 год</div></div>
+        <div class="stat-pill">Период планеты B (T_B)<div class="val" id="l3-tb">8,00 лет</div></div>
+        <div class="stat-pill">Угловая скорость &omega;_B / &omega;_A<div class="val" id="l3-wb">в 8,0 раз меньше</div></div>
+        <div class="stat-pill">Линейная скорость v_B / v_A<div class="val" id="l3-vb">в 2,00 раза меньше</div></div>
+      </div>
+    </div>
+
+    <h3>4.3. Удобные формулы для сравнения двух планет</h3>
+    <p>Из пропорции <b>T₁&sup2; / r₁&sup3; = T₂&sup2; / r₂&sup3;</b> перенесём одноимённые величины в одну сторону:</p>
+    <p style="text-align:center;font-size:17px;font-weight:700;color:var(--primary);">T₁&sup2; / T₂&sup2; = r₁&sup3; / r₂&sup3;</p>
+    <p>Извлечём квадратный корень и выразим отношение периодов и отношение радиусов:</p>
+    <div class="two-col">
+      <div class="formula-box green-f" style="font-size:20px;">
+        <span class="frac"><span class="num">T₁</span><span class="den">T₂</span></span> =
+        <span style="font-size:22px;">(</span><span class="frac"><span class="num">r₁</span><span class="den">r₂</span></span><span style="font-size:22px;">)</span><sup>3/2</sup>
+        <div class="label">Чтобы найти отношение периодов по известным радиусам</div>
+      </div>
+      <div class="formula-box orange" style="font-size:20px;">
+        <span class="frac"><span class="num">r₁</span><span class="den">r₂</span></span> =
+        <span style="font-size:22px;">(</span><span class="frac"><span class="num">T₁</span><span class="den">T₂</span></span><span style="font-size:22px;">)</span><sup>2/3</sup>
+        <div class="label">Чтобы найти отношение радиусов по известным периодам</div>
+      </div>
+    </div>
+
+    <!-- Разобранные задачи 3 и 4 -->
+    <div class="solved-box">
+      <div class="solved-badge">Разобранная задача №3. Сравнение двух планет</div>
+      <p><b>Условие:</b> Планета A движется вокруг звезды по круговой орбите радиусом 1 а.е., а планета B — по орбите радиусом 4 а.е. Орбитальный период планеты A равен 1 году. Определите период планеты B.</p>
+      <div class="step-line"><span class="step-num">1</span><div><b>Дано:</b> r<sub>A</sub> = 1 а.е., r<sub>B</sub> = 4 а.е., T<sub>A</sub> = 1 год. Найти: T<sub>B</sub> = ?</div></div>
+      <div class="step-line"><span class="step-num">2</span><div><b>Закон Кеплера:</b> T<sub>A</sub>&sup2; / r<sub>A</sub>&sup3; = T<sub>B</sub>&sup2; / r<sub>B</sub>&sup3;</div></div>
+      <div class="step-line"><span class="step-num">3</span><div><b>Подстановка:</b> 1&sup2; / 1&sup3; = T<sub>B</sub>&sup2; / 4&sup3; &rArr; 1 = T<sub>B</sub>&sup2; / 64</div></div>
+      <div class="step-line"><span class="step-num">4</span><div><b>Ответ:</b> T<sub>B</sub>&sup2; = 64 &rArr; T<sub>B</sub> = &radic;64 = <b>8 лет</b>.</div></div>
+      <div class="warn-box" style="margin-bottom:0;">
+        <strong>Что нужно понять?</strong> Радиус орбиты увеличился в <b>4 раза</b>, но период вырос в <b>8 раз</b>! Это потому, что радиус входит в кубе, а период — в квадрате (4<sup>3/2</sup> = (&radic;4)&sup3; = 2&sup3; = 8).
+      </div>
+    </div>
+
+    <div class="solved-box">
+      <div class="solved-badge">Разобранная задача №4. Найти радиус орбиты Марса</div>
+      <p><b>Условие:</b> Марс совершает оборот вокруг Солнца за 1,88 года. Период Земли равен 1 году, радиус орбиты Земли r<sub>Z</sub> = 1 а.е. Найдите радиус орбиты Марса r<sub>M</sub>.</p>
+      <div class="step-line"><span class="step-num">1</span><div><b>Дано:</b> T<sub>Z</sub> = 1 год, T<sub>M</sub> = 1,88 года, r<sub>Z</sub> = 1 а.е.</div></div>
+      <div class="step-line"><span class="step-num">2</span><div><b>Выражаем r<sub>M</sub>&sup3;:</b> r<sub>M</sub>&sup3; = r<sub>Z</sub>&sup3; &middot; (T<sub>M</sub>&sup2; / T<sub>Z</sub>&sup2;)</div></div>
+      <div class="step-line"><span class="step-num">3</span><div><b>Вычисляем:</b> r<sub>M</sub>&sup3; = 1&sup3; &middot; (1,88&sup2; / 1&sup2;) = 3,5344</div></div>
+      <div class="step-line"><span class="step-num">4</span><div><b>Извлекаем кубический корень:</b> r<sub>M</sub> = &#8731;3,5344 &approx; <b>1,52 а.е.</b></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 3: GRAVITY & DERIVATION ==================== -->
+<div id="tab3" class="tab-panel">
+  <div class="card">
+    <h2>Часть 5. Связь законов Кеплера с гравитацией</h2>
+    <p>Для олимпиадных задач II этапа недостаточно просто запомнить третий закон Кеплера — важно понимать, из каких физических законов он возникает.</p>
+
+    <h3>5.1. Закон всемирного тяготения</h3>
+    <div class="def-box">
+      <strong>Закон всемирного тяготения</strong> <span class="pl-tag">Prawo powszechnego ciążenia</span>:<br>
+      Все тела, обладающие массой, притягиваются друг к другу. Сила притяжения зависит от масс тел и квадрата расстояния между их центрами.
+    </div>
+
+    <div class="formula-box">
+      F<sub>g</sub> = G &middot; <span class="frac"><span class="num">M &middot; m</span><span class="den">r&sup2;</span></span>
+      <div class="label">
+        F<sub>g</sub> — сила гравитации (siła grawitacji) &bull; G = 6,67 &middot; 10<sup>&minus;11</sup> Н&middot;м&sup2;/кг&sup2; (stała grawitacyjna)<br>
+        M — масса центрального тела (masa ciała centralnego) &bull; m — масса планеты/спутника &bull; r — расстояние между центрами тел
+      </div>
+    </div>
+
+    <h3>5.2. Центростремительная сила и орбитальная скорость</h3>
+    <div class="def-box">
+      <strong>Центростремительная сила</strong> <span class="pl-tag">siła dośrodkowa</span>:<br>
+      Когда тело движется по окружности, его скорость постоянно меняет направление. Для этого нужна сила, направленная к центру окружности: <b>F<sub>d</sub> = m&middot;v&sup2; / r</b>.
+    </div>
+
+    <!-- Наглядная SVG-схема равновесия сил -->
+    <div style="margin:16px 0;text-align:center;">
+      <svg viewBox="0 0 640 200" style="width:100%;max-width:680px;background:#0b132b;border-radius:12px;border:1.5px solid #283593;">
+        <defs>
+          <marker id="arBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0,1 7,4 0,7" fill="#4fc3f7"/></marker>
+          <marker id="arOrng" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0,1 7,4 0,7" fill="#ffb74d"/></marker>
+        </defs>
+        <circle cx="150" cy="100" r="76" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="150" cy="100" r="24" fill="#ffb300" stroke="#ffe082" stroke-width="2"/>
+        <text x="150" y="104" fill="#212121" font-size="11.5" font-weight="bold" text-anchor="middle">M</text>
+        <!-- Planet at top -->
+        <circle cx="150" cy="24" r="9" fill="#64b5f6" stroke="#fff" stroke-width="1.5"/>
+        <text x="166" y="22" fill="#e3f2fd" font-size="11" font-weight="bold">m</text>
+        <!-- Gravity / centripetal arrow -->
+        <line x1="150" y1="34" x2="150" y2="72" stroke="#4fc3f7" stroke-width="3" marker-end="url(#arBlue)"/>
+        <text x="184" y="56" fill="#4fc3f7" font-size="11.5" font-weight="bold">F_g = F_d</text>
+        <!-- Velocity arrow -->
+        <line x1="159" y1="24" x2="218" y2="24" stroke="#ffb74d" stroke-width="3" marker-end="url(#arOrng)"/>
+        <text x="224" y="28" fill="#ffb74d" font-size="11.5" font-weight="bold">v (касательная)</text>
+
+        <!-- Derivation summary on right -->
+        <rect x="290" y="22" width="328" height="156" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)"/>
+        <text x="454" y="48" fill="#ffd54f" font-size="14" font-weight="bold" text-anchor="middle">Равновесие на круговой орбите</text>
+        <text x="454" y="76" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">F_g = F_d  &rArr;  G&middot;M&middot;m / r&sup2; = m&middot;v&sup2; / r</text>
+        <text x="454" y="104" fill="#a5d6a7" font-size="13.5" text-anchor="middle">Сокращаем массу спутника m и умножаем на r:</text>
+        <text x="454" y="132" fill="#80d8ff" font-size="16" font-weight="bold" text-anchor="middle">v&sup2; = G&middot;M / r  &rArr;  v = &radic;(G&middot;M / r)</text>
+        <text x="454" y="160" fill="#ffab91" font-size="12" font-weight="bold" text-anchor="middle">Скорость НЕ зависит от массы спутника m!</text>
+      </svg>
+    </div>
+
+    <div class="formula-box green-f">
+      v = &radic;<span style="border-top:2px solid #1b5e20;padding-top:2px;">G &middot; M / r</span>
+      <div class="label">Орбитальная скорость (prędkość orbitalna) для круговой орбиты. Масса спутника <b>m</b> сократилась!</div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Очень важное наблюдение:</strong> При одинаковом радиусе орбиты <i>r</i> вокруг одного и того же центрального тела <i>M</i> орбитальная скорость <b>не зависит от массы спутника</b>! Лёгкий зонд и тяжёлая космическая станция на одной высоте летят с одинаковой скоростью.
+    </div>
+
+    <!-- Интерактивный калькулятор орбитальной скорости -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Калькулятор круговой орбиты: проверь формулу v = &radic;(GM / r)</span>
+        <div>
+          <button class="lab-btn active" onclick="setOrbCalc('earth-sun', this)">Земля вокруг Солнца</button>
+          <button class="lab-btn" onclick="setOrbCalc('mars-sun', this)">Марс вокруг Солнца</button>
+          <button class="lab-btn" onclick="setOrbCalc('iss', this)">МКС (h = 400 км)</button>
+          <button class="lab-btn" onclick="setOrbCalc('oneweb', this)">OneWeb (h = 980 км)</button>
+        </div>
+      </div>
+      <div class="lab-stats">
+        <div class="stat-pill">Масса центр. тела M<div class="val" id="oc-m">1,989 &middot; 10&sup3;&sup0; кг</div></div>
+        <div class="stat-pill">Радиус орбиты r<div class="val" id="oc-r">1,496 &middot; 10&sup1;&sup1; м (1 а.е.)</div></div>
+        <div class="stat-pill">Орбитальная скорость v<div class="val" id="oc-v">29,78 км/с</div></div>
+        <div class="stat-pill">Период T<div class="val" id="oc-t">365,25 сут (1,00 год)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЧАСТЬ 6 -->
+  <div class="card">
+    <h2>Часть 6. Как получить третий закон Кеплера из закона гравитации?</h2>
+    <p>Это уровень сложной олимпиадной задачи. Проследим по шагам, как соединяются формулы Ньютона и Кеплера:</p>
+
+    <div class="step-line"><span class="step-num">1</span><div>Из равновесия сил тяготения и центростремительной силы мы уже знаем: <b>v = &radic;(GM / r)</b></div></div>
+    <div class="step-line"><span class="step-num">2</span><div>С другой стороны, длина круговой орбиты равна <b>L = 2&pi;r</b>, а время оборота — <b>T</b>. Поэтому линейная скорость равна: <b>v = 2&pi;r / T</b></div></div>
+    <div class="step-line"><span class="step-num">3</span><div>Приравниваем оба выражения для скорости: <b>2&pi;r / T = &radic;(GM / r)</b></div></div>
+    <div class="step-line"><span class="step-num">4</span><div>Возводим обе части в квадрат: <b>4&pi;&sup2;r&sup2; / T&sup2; = GM / r</b></div></div>
+    <div class="step-line"><span class="step-num">5</span><div>Умножаем обе части на <b>r &middot; T&sup2;</b>: <b>4&pi;&sup2;r&sup3; = G &middot; M &middot; T&sup2;</b></div></div>
+    <div class="step-line"><span class="step-num">6</span><div>Делим на <b>G &middot; M &middot; r&sup3;</b> и получаем третий закон Кеплера:</div></div>
+
+    <div class="formula-box">
+      <span class="frac"><span class="num">T&sup2;</span><span class="den">r&sup3;</span></span> =
+      <span class="frac"><span class="num">4&pi;&sup2;</span><span class="den">G &middot; M</span></span>
+      <div class="label">Правая часть зависит ТОЛЬКО от массы центрального тела <b>M</b>!</div>
+    </div>
+
+    <div class="warn-box">
+      <strong>Ключевой вывод для олимпиады:</strong><br>
+      • Все планеты вокруг <b>Солнца</b> имеют одинаковое значение отношения <b>T&sup2; / r&sup3;</b>.<br>
+      • Все спутники вокруг <b>Земли</b> тоже имеют постоянное значение <b>T&sup2; / r&sup3;</b>, но оно <b>другое</b>, потому что масса Земли отличается от массы Солнца!
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 4: OAJ OLYMPIAD TASKS ==================== -->
+<div id="tab4" class="tab-panel">
+  <div class="card">
+    <h2>Часть 7. Практические олимпиадные задачи (OAJ, II этап)</h2>
+    <p>На II этапе Olimpiada Astronomiczna Juniorów регулярно встречаются четыре характерных типа задач на эту тему:</p>
+    <ol>
+      <li><b>Определение угловых скоростей планет и времени между противостояниями</b> (например, задача о движении Земли и Марса).</li>
+      <li><b>Движение спутников по круговым орбитам</b> (например, задача о спутниках OneWeb на высоте 980 км над Землёй с учётом геометрии орбиты и расстояния до наблюдателя).</li>
+      <li><b>Вычисление орбитальной скорости</b> с использованием равновесия гравитационной и центростремительной сил.</li>
+      <li><b>Параметры орбиты при наличии дополнительной силы</b> (например, космический корабль вокруг Солнца под действием гравитации и тяги двигателя).</li>
+    </ol>
+    <p>Это показывает: на олимпиаде важно не просто заучивать формулы, а уметь выводить их из физических законов.</p>
+
+    <div class="solved-box">
+      <div class="solved-badge">Задача №6. Польский вариант + разбор</div>
+      <div class="pl-quote" style="margin-top:4px;">
+        <div class="pl-text">Dwie planety krążą wokół tej samej gwiazdy po orbitach kołowych. Planeta A znajduje się w odległości 2 au od gwiazdy, a planeta B w odległości 8 au. Okres orbitalny planety A wynosi 3 lata. Oblicz okres orbitalny planety B.</div>
+        <div><b>Перевод:</b> Две планеты движутся вокруг одной звезды по круговым орбитам. Планета A находится на расстоянии 2 а.е. от звезды, планета B — на расстоянии 8 а.е. Орбитальный период планеты A равен 3 годам. Вычислите орбитальный период планеты B.</div>
+      </div>
+      <p><b>Решение:</b> r<sub>A</sub> = 2 au, r<sub>B</sub> = 8 au, T<sub>A</sub> = 3 года.<br>
+      По третьему закону Кеплера: T<sub>A</sub>&sup2; / r<sub>A</sub>&sup3; = T<sub>B</sub>&sup2; / r<sub>B</sub>&sup3;.<br>
+      T<sub>B</sub> = T<sub>A</sub> &middot; &radic;(r<sub>B</sub>&sup3; / r<sub>A</sub>&sup3;) = 3 &middot; &radic;(8&sup3; / 2&sup3;) = 3 &middot; &radic;(512 / 8) = 3 &middot; &radic;64 = 3 &middot; 8 = <b>24 года</b>.</p>
+    </div>
+
+    <div class="solved-box">
+      <div class="solved-badge">Задача №7. Найти орбитальную скорость + разбор</div>
+      <div class="pl-quote" style="margin-top:4px;">
+        <div class="pl-text">Statek kosmiczny porusza się po orbicie kołowej wokół Słońca. Promień orbity wynosi 1 au. Okres orbitalny wynosi 1 rok. Oblicz prędkość orbitalną statku w km/s.</div>
+        <div><b>Перевод:</b> Космический корабль движется по круговой орбите вокруг Солнца. Радиус орбиты составляет 1 а.е., орбитальный период равен 1 году. Вычислите орбитальную скорость корабля в км/с.</div>
+      </div>
+      <p><b>Решение:</b> Используем формулу <b>v = 2&pi;r / T</b> и переводим единицы в систему СИ:<br>
+      r = 1,496 &middot; 10<sup>11</sup> м<br>
+      T = 365,25 &middot; 24 &middot; 3600 &approx; 3,156 &middot; 10<sup>7</sup> с<br>
+      v = (2&pi; &middot; 1,496 &middot; 10<sup>11</sup>) / (3,156 &middot; 10<sup>7</sup>) &approx; 29 780 м/с &approx; <b>29,8 км/с</b>.</p>
+    </div>
+  </div>
+
+  <!-- ЧАСТЬ 8 -->
+  <div class="card">
+    <h2>Часть 8. Самостоятельная олимпиадная тренировка (Задачи 8–13)</h2>
+    <p>Условия сформулированы на польском языке — точно так же, как на настоящей олимпиаде OAJ. Введи ответ (или выбери решение) и нажми <b>«Проверить»</b>. Если нужно, можешь открыть перевод или подсказку.</p>
+
+    <!-- Задача 8 -->
+    <div class="quiz-item" id="t8">
+      <div class="quiz-q">Задача 8. Poziom podstawowy (Угловая скорость)</div>
+      <p><i>Planeta wykonuje jeden pełny obieg wokół gwiazdy w czasie 6 lat. Oblicz jej prędkość kątową w stopniach na rok.</i></p>
+      <div class="num-row">
+        <span>&omega; =</span>
+        <input type="text" class="num-input" id="in-t8" placeholder="Число">
+        <span>°/rok</span>
+        <button class="btn-check" onclick="checkTaskNum('t8', 60, 0.5, 'Верно! ω = 360° / 6 lat = 60 °/rok.')">Проверить</button>
+        <button class="btn-ghost" onclick="toggleBox('tr-t8')">Перевод</button>
+        <button class="btn-ghost" onclick="toggleBox('sol-t8')">Решение</button>
+      </div>
+      <div class="collapsible-box" id="tr-t8">Планета совершает один полный оборот вокруг звезды за 6 лет. Вычисли её угловую скорость в градусах за год.</div>
+      <div class="collapsible-box" id="sol-t8">&omega; = 360° / T = 360° / 6 = <b>60 °/rok</b>.</div>
+      <div class="feedback" id="fb-t8"></div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="quiz-item" id="t9">
+      <div class="quiz-q">Задача 9. Poziom podstawowy (Третий закон Кеплера)</div>
+      <p><i>Dwie planety krążą wokół tej samej gwiazdy. Promień orbity pierwszej planety wynosi 3 au, a drugiej 12 au. Okres orbitalny pierwszej planety wynosi 5 lat. Oblicz okres orbitalny drugiej planety.</i></p>
+      <div class="num-row">
+        <span>T₂ =</span>
+        <input type="text" class="num-input" id="in-t9" placeholder="Число">
+        <span>lat</span>
+        <button class="btn-check" onclick="checkTaskNum('t9', 40, 0.2, 'Верно! Радиус больше в 12/3 = 4 раза, значит период больше в 4^(3/2) = 8 раз: 5 · 8 = 40 lat.')">Проверить</button>
+        <button class="btn-ghost" onclick="toggleBox('tr-t9')">Перевод</button>
+        <button class="btn-ghost" onclick="toggleBox('sol-t9')">Решение</button>
+      </div>
+      <div class="collapsible-box" id="tr-t9">Две планеты вращаются вокруг одной звезды. Радиус орбиты первой 3 а.е., второй 12 а.е. Период первой равен 5 годам. Найди период второй планеты.</div>
+      <div class="collapsible-box" id="sol-t9">r₂ / r₁ = 12 / 3 = 4. По 3-му закону Кеплера T₂ = T₁ &middot; (r₂/r₁)<sup>3/2</sup> = 5 &middot; &radic;(4&sup3;) = 5 &middot; 8 = <b>40 lat</b>.</div>
+      <div class="feedback" id="fb-t9"></div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="quiz-item" id="t10">
+      <div class="quiz-q">Задача 10. Poziom średni</div>
+      <p><i>Planeta A obiega gwiazdę w czasie 4 lat. Planeta B znajduje się na orbicie o promieniu trzy razy większym niż promień orbity planety A. Oblicz okres orbitalny planety B (округли до десятых).</i></p>
+      <div class="num-row">
+        <span>T<sub>B</sub> &approx;</span>
+        <input type="text" class="num-input" id="in-t10" placeholder="Например 20.8">
+        <span>lat</span>
+        <button class="btn-check" onclick="checkTaskNum('t10', 20.78, 0.15, 'Верно! T_B = 4 · √(3³) = 4 · √27 ≈ 4 · 5,196 ≈ 20,8 lat.')">Проверить</button>
+        <button class="btn-ghost" onclick="toggleBox('tr-t10')">Перевод</button>
+        <button class="btn-ghost" onclick="toggleBox('sol-t10')">Решение</button>
+      </div>
+      <div class="collapsible-box" id="tr-t10">Планета A обращается вокруг звезды за 4 года. Планета B находится на орбите, радиус которой в 3 раза больше радиуса орбиты планеты A. Вычисли орбитальный период планеты B.</div>
+      <div class="collapsible-box" id="sol-t10">r<sub>B</sub> / r<sub>A</sub> = 3 &rArr; T<sub>B</sub> = T<sub>A</sub> &middot; 3<sup>3/2</sup> = 4 &middot; &radic;27 &approx; 4 &middot; 5,196 &approx; <b>20,8 lat</b>.</div>
+      <div class="feedback" id="fb-t10"></div>
+    </div>
+
+    <!-- Задача 11 -->
+    <div class="quiz-item" id="t11">
+      <div class="quiz-q">Задача 11. Poziom średni</div>
+      <p><i>Okres orbitalny planety wynosi 8 lat. Promień jej orbity wynosi 4 au. Oblicz promień orbity drugiej planety, której okres orbitalny wynosi 1 rok.</i></p>
+      <div class="num-row">
+        <span>r₂ =</span>
+        <input type="text" class="num-input" id="in-t11" placeholder="Число">
+        <span>au</span>
+        <button class="btn-check" onclick="checkTaskNum('t11', 1, 0.02, 'Верно! r₂ = 4 · (1/8)^(2/3) = 4 · (1/4) = 1 au.')">Проверить</button>
+        <button class="btn-ghost" onclick="toggleBox('tr-t11')">Перевод</button>
+        <button class="btn-ghost" onclick="toggleBox('sol-t11')">Решение</button>
+      </div>
+      <div class="collapsible-box" id="tr-t11">Орбитальный период планеты равен 8 годам, радиус орбиты 4 а.е. Найди радиус орбиты второй планеты, период которой равен 1 году.</div>
+      <div class="collapsible-box" id="sol-t11">T₁&sup2;/r₁&sup3; = T₂&sup2;/r₂&sup3; &rArr; 8&sup2; / 4&sup3; = 1&sup2; / r₂&sup3; &rArr; 64 / 64 = 1 / r₂&sup3; &rArr; r₂&sup3; = 1 &rArr; r₂ = <b>1 au</b>.</div>
+      <div class="feedback" id="fb-t11"></div>
+    </div>
+
+    <!-- Задача 12 -->
+    <div class="quiz-item" id="t12">
+      <div class="quiz-q">Задача 12. Poziom zaawansowany (Три формулы вместе!)</div>
+      <p><i>Dwie planety krążą wokół tej samej gwiazdy po orbitach kołowych. Planeta A znajduje się w odległości 1 au od gwiazdy, a planeta B w odległości 9 au. Oblicz:</i></p>
+      <div class="num-row"><span>a) Во сколько раз T<sub>B</sub> больше T<sub>A</sub>:</span><input type="text" class="num-input" id="in-t12a" placeholder="Число"> <span>раз</span></div>
+      <div class="num-row"><span>b) Во сколько раз &omega;<sub>B</sub> меньше &omega;<sub>A</sub>:</span><input type="text" class="num-input" id="in-t12b" placeholder="Число"> <span>раз</span></div>
+      <div class="num-row"><span>c) Во сколько раз v<sub>B</sub> меньше v<sub>A</sub>:</span><input type="text" class="num-input" id="in-t12c" placeholder="Число"> <span>раз</span></div>
+      <div class="num-row">
+        <button class="btn-check" onclick="checkTask12()">Проверить все 3 пункта</button>
+        <button class="btn-ghost" onclick="toggleBox('hint-t12')">Подсказка</button>
+        <button class="btn-ghost" onclick="toggleBox('sol-t12')">Решение</button>
+      </div>
+      <div class="collapsible-box" id="hint-t12">Используй 3 формулы: (1) 3-й закон Кеплера T₁/T₂ = (r₁/r₂)<sup>3/2</sup>; (2) угловая скорость &omega; = 360°/T; (3) линейная скорость v = 2&pi;r/T (или v = &radic;(GM/r)).</div>
+      <div class="collapsible-box" id="sol-t12">
+        <b>a)</b> T<sub>B</sub> / T<sub>A</sub> = (9/1)<sup>3/2</sup> = (&radic;9)&sup3; = 3&sup3; = <b>27 раз</b>.<br>
+        <b>b)</b> &omega; = 360° / T, поэтому &omega;<sub>A</sub> / &omega;<sub>B</sub> = T<sub>B</sub> / T<sub>A</sub> = <b>27 раз</b>.<br>
+        <b>c)</b> v = 2&pi;r / T &rArr; v<sub>A</sub> / v<sub>B</sub> = (r<sub>A</sub>/r<sub>B</sub>) &middot; (T<sub>B</sub>/T<sub>A</sub>) = (1/9) &middot; 27 = <b>3 раза</b> (или через v = &radic;(GM/r): &radic;(9/1) = 3 раза).
+      </div>
+      <div class="feedback" id="fb-t12"></div>
+    </div>
+
+    <!-- Задача 13 (Интерактивный конструктор доказательства) -->
+    <div class="quiz-item" id="t13">
+      <div class="quiz-q">Задача 13. Poziom olimpijski — Докажи, что орбитальная скорость не зависит от массы корабля!</div>
+      <p><i>Statek kosmiczny porusza się po orbicie kołowej wokół planety o masie M. Promień orbity statku wynosi r. Masa statku wynosi m. Wykaż, że prędkość orbitalna statku nie zależy od jego masy.</i></p>
+      <p style="font-size:14px;color:var(--muted);">Кликай по шагам доказательства ниже в <b>правильном порядке</b> (от 1 до 4):</p>
+
+      <div class="proof-pool" id="proof-pool">
+        <button class="proof-chip" data-step="3" onclick="pickProofStep(this)">Сокращаем массу корабля <b>m</b> в обеих частях и умножаем на <b>r</b>: &nbsp; G&middot;M / r = v&sup2;</button>
+        <button class="proof-chip" data-step="1" onclick="pickProofStep(this)">Роль центростремительной силы играет гравитация: &nbsp; <b>F<sub>g</sub> = F<sub>d</sub></b></button>
+        <button class="proof-chip" data-step="4" onclick="pickProofStep(this)">Извлекаем корень: &nbsp; <b>v = &radic;(G&middot;M / r)</b> — в формуле нет <b>m</b>, значит скорость от массы корабля не зависит!</button>
+        <button class="proof-chip" data-step="2" onclick="pickProofStep(this)">Подставляем обе формулы: &nbsp; G&middot;M&middot;m / r&sup2; = m&middot;v&sup2; / r</button>
+      </div>
+      <div class="proof-selected" id="proof-selected"></div>
+      <div class="num-row">
+        <button class="btn-ghost" onclick="resetProof()">Сбросить шаги</button>
+      </div>
+      <div class="feedback" id="fb-t13"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 5: AUTO-CHECKED TESTS ==================== -->
+<div id="tab5" class="tab-panel">
+  <div class="quiz-score-bar">
+    <div style="flex:1;min-width:240px;">
+      <h2 style="font-size:21px;margin-bottom:4px;">Тесты с автопроверкой (15 вопросов)</h2>
+      <p style="font-size:13.5px;color:#e3f2fd;">Кликни на любой вариант ответа — система сразу покажет, верно или нет, и объяснит решение.</p>
+      <div class="score-meter"><div class="score-meter-fill" id="quiz-meter"></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div id="quiz-score-text" style="font-size:18px;font-weight:800;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px;">
+        Верно: 0 / 15
+      </div>
+      <button class="lab-btn" onclick="resetMainQuiz()">Сбросить всё</button>
+    </div>
+  </div>
+
+  <div id="main-quiz-container"></div>
+</div>
+
+<!-- ==================== TAB 6: GLOSSARY & CHEATSHEET ==================== -->
+<div id="tab6" class="tab-panel">
+  <div class="card">
+    <h2>Часть 9. Словарь польской терминологии (Словарик + тренажёр)</h2>
+    <p>Польские термины постоянно встречаются в заданиях OAJ. Потренируйся с карточками (кликни на карточку, чтобы увидеть перевод) или найди нужное слово в таблице.</p>
+
+    <h3>Тренажёр ключевых терминов (кликни, чтобы перевернуть)</h3>
+    <div class="flashcard-grid" id="flashcards"></div>
+
+    <h3>Полная таблица терминов (32 термина)</h3>
+    <input type="text" class="search-input" id="dict-search" placeholder="Поиск по русскому или польскому слову..." oninput="filterDict()">
+    <table id="dict-table">
+      <thead><tr><th>Русский термин</th><th>Польский термин</th></tr></thead>
+      <tbody id="dict-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Часть 10. Что необходимо знать наизусть</h2>
+    <p>Минимальный набор из 8 формул, который должен уверенно воспроизводиться без подсказок:</p>
+    <table>
+      <tr><th>№</th><th>Формула</th><th>Что показывает</th></tr>
+      <tr><td>1</td><td><b>L = 2&pi;r</b></td><td>Длина окружности</td></tr>
+      <tr><td>2</td><td><b>&omega; = 360° / T</b></td><td>Угловая скорость</td></tr>
+      <tr><td>3</td><td><b>v = 2&pi;r / T</b></td><td>Линейная скорость на круговой орбите</td></tr>
+      <tr><td>4</td><td><b>F<sub>g</sub> = G&middot;M&middot;m / r&sup2;</b></td><td>Сила гравитации</td></tr>
+      <tr><td>5</td><td><b>F<sub>d</sub> = m&middot;v&sup2; / r</b></td><td>Центростремительная сила</td></tr>
+      <tr><td>6</td><td><b>v = &radic;(G&middot;M / r)</b></td><td>Орбитальная скорость</td></tr>
+      <tr><td>7</td><td><b>T&sup2; / r&sup3; = const</b></td><td>Третий закон Кеплера</td></tr>
+      <tr><td>8</td><td><b>T₁&sup2; / r₁&sup3; = T₂&sup2; / r₂&sup3;</b></td><td>Сравнение двух орбит вокруг одного центрального тела</td></tr>
+    </table>
+
+    <h3>Особое внимание: единицы измерения</h3>
+    <table>
+      <tr><th>Величина</th><th>Единицы</th></tr>
+      <tr><td>Время <i>T</i></td><td>секунды (s), дни (dni), годы (lata)</td></tr>
+      <tr><td>Расстояние <i>r</i></td><td>метры (m), километры (km), астрономические единицы (а.е. / au)</td></tr>
+      <tr><td>Скорость <i>v</i></td><td>м/с, км/с</td></tr>
+      <tr><td>Угловая скорость &omega;</td><td>градусы/день (°/dzień), градусы/год (°/rok)</td></tr>
+      <tr><td>Сила <i>F</i></td><td>ньютоны (N)</td></tr>
+      <tr><td>Масса <i>m</i></td><td>килограммы (kg)</td></tr>
+    </table>
+
+    <div class="warn-box">
+      <strong>Важное правило:</strong> в формуле сравнения двух планет <b>T₁&sup2; / r₁&sup3; = T₂&sup2; / r₂&sup3;</b> можно использовать годы и астрономические единицы (а.е.), если для обеих планет выбраны одинаковые единицы. Но как только в формуле появляется гравитационная постоянная <b>G</b> — необходимо переводить все величины строго в <b>систему СИ</b> (метры, секунды, килограммы)!
+    </div>
+
+    <h3>Итоговая проверка знаний (10 вопросов — кликни, чтобы проверить себя)</h3>
+    <div id="selfcheck-qa"></div>
+
+    <div class="tip-box" style="margin-top:16px;">
+      <strong>Совет для подготовки:</strong> не переходи к следующей теме, пока не научишься уверенно решать задачи 8–13 без подглядывания. Особенно важны задачи 9–12: они проверяют не механическую подстановку чисел, а понимание того, как связаны радиус орбиты, период, угловая и линейная скорости.
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAVIGATION ──
+function openTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleBox(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// ── LAB 1: ALTITUDE vs ORBIT RADIUS ──
+function setAltitude(h) {
+  document.getElementById('alt-slider').value = h;
+  updateAltitude();
+}
+function updateAltitude() {
+  const h = parseInt(document.getElementById('alt-slider').value, 10);
+  const r = 6371 + h;
+  const pxOrbit = 58 + Math.round((h / 4000) * 80);
+  const satX = 190 + pxOrbit;
+
+  document.getElementById('alt-h-lbl').textContent = `${h} км`;
+  document.getElementById('svg-alt-orbit').setAttribute('r', pxOrbit);
+  document.getElementById('svg-h-line').setAttribute('x2', satX);
+  document.getElementById('svg-h-text').setAttribute('x', Math.round((248 + satX) / 2));
+  document.getElementById('svg-sat-dot').setAttribute('cx', satX);
+  document.getElementById('svg-r-bracket').setAttribute('x2', satX);
+  document.getElementById('svg-r-tick2').setAttribute('x1', satX);
+  document.getElementById('svg-r-tick2').setAttribute('x2', satX);
+  document.getElementById('svg-r-text').setAttribute('x', Math.round((190 + satX) / 2));
+  document.getElementById('svg-r-text').textContent = `r = ${r} км`;
+  document.getElementById('svg-alt-h2').textContent = `Высота h = ${h} км`;
+  document.getElementById('svg-alt-r2').textContent = `r = 6371 + ${h} = ${r} км`;
+}
+
+// ── LAB 2: CIRCULAR ORBIT ANIMATION ──
+let circPlaying = true;
+let circAngle = 0;
+function toggleCircPlay() {
+  circPlaying = !circPlaying;
+  const btn = document.getElementById('btn-circ-play');
+  btn.textContent = circPlaying ? 'Пауза' : 'Пуск';
+  btn.classList.toggle('active', circPlaying);
+}
+function resetCircAngle() { circAngle = 0; }
+
+function drawArrow(ctx, x1, y1, x2, y2, color, width) {
+  const head = 9;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+  ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawCircLab() {
+  const canvas = document.getElementById('circ-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const cx = 190, cy = 135, R = 88;
+  if (circPlaying) circAngle = (circAngle + 0.015) % (Math.PI * 2);
+
+  // Angle sector
+  ctx.fillStyle = 'rgba(100, 181, 246, 0.14)';
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.arc(cx, cy, R, 0, circAngle);
+  ctx.closePath();
+  ctx.fill();
+
+  // Reference 0 deg line
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + R, cy);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Orbit circle
+  ctx.strokeStyle = '#64b5f6';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Central body
+  ctx.fillStyle = '#ffb300';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#212121';
+  ctx.font = 'bold 11px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('M', cx, cy + 4);
+
+  // Satellite position
+  const sx = cx + R * Math.cos(circAngle);
+  const sy = cy + R * Math.sin(circAngle);
+
+  // Radius vector
+  ctx.strokeStyle = '#69f0ae';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(sx, sy);
+  ctx.stroke();
+
+  // Centripetal F_g toward center
+  const fx = sx - 42 * Math.cos(circAngle);
+  const fy = sy - 42 * Math.sin(circAngle);
+  drawArrow(ctx, sx, sy, fx, fy, '#4fc3f7', 2.6);
+
+  // Tangent velocity vector v (perpendicular)
+  const vx = sx - 52 * Math.sin(circAngle);
+  const vy = sy + 52 * Math.cos(circAngle);
+  drawArrow(ctx, sx, sy, vx, vy, '#ffb74d', 2.8);
+
+  // Satellite dot
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(sx, sy, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#f57c00';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Legend panel on right
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(355, 32, 260, 204, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ffd54f';
+  ctx.font = 'bold 14px Segoe UI';
+  ctx.fillText('Что происходит в каждый момент:', 373, 60);
+
+  ctx.fillStyle = '#69f0ae';
+  ctx.font = 'bold 13px Segoe UI';
+  ctx.fillText('● Зелёный отрезок — радиус r', 373, 92);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '12.5px Segoe UI';
+  ctx.fillText('Расстояние до центра неизменно.', 388, 110);
+
+  ctx.fillStyle = '#ffb74d';
+  ctx.font = 'bold 13px Segoe UI';
+  ctx.fillText('➔ Оранжевая стрелка — скорость v', 373, 140);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '12.5px Segoe UI';
+  ctx.fillText('Длина постоянна, направление вращается.', 388, 158);
+
+  ctx.fillStyle = '#4fc3f7';
+  ctx.font = 'bold 13px Segoe UI';
+  ctx.fillText('➔ Синяя стрелка — сила тяготения F_g', 373, 188);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '12.5px Segoe UI';
+  ctx.fillText('Всегда направлена строго к центру.', 388, 206);
+
+  const deg = Math.round((circAngle * 180) / Math.PI);
+  document.getElementById('circ-angle').textContent = `${deg}° / 360°`;
+  document.getElementById('circ-dir').textContent = `Угол касательной: ${(deg + 90) % 360}°`;
+}
+
+// ── LAB 3: LAW 1 (CIRCLE VS ELLIPSE) ──
+let ecc = 0;
+let l1Phase = 0;
+function setEcc(val) {
+  document.getElementById('ecc-slider').value = val;
+  updateEcc();
+}
+function updateEcc() {
+  ecc = parseFloat(document.getElementById('ecc-slider').value);
+  const lbl = ecc === 0 ? 'e = 0,00 (круг)' : `e = ${ecc.toFixed(2).replace('.', ',')} (эллипс)`;
+  document.getElementById('ecc-val').textContent = lbl;
+}
+function drawLaw1Lab() {
+  const canvas = document.getElementById('law1-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  l1Phase = (l1Phase + 0.018) % (Math.PI * 2);
+  const cx = 200, cy = 115;
+  const a = 125;
+  const b = a * Math.sqrt(1 - ecc * ecc);
+  const c = a * ecc;
+
+  // Ellipse
+  ctx.strokeStyle = '#64b5f6';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, a, b, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Foci
+  const f1x = cx - c, f2x = cx + c;
+  ctx.fillStyle = '#94a3b8';
+  ctx.beginPath();
+  ctx.arc(f2x, cy, 4, 0, Math.PI * 2);
+  ctx.fill();
+  if (ecc > 0.05) {
+    ctx.font = '11px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillText('F₂ (пустой фокус)', f2x, cy + 18);
+  }
+
+  // Sun in F1
+  ctx.fillStyle = '#ffb300';
+  ctx.beginPath();
+  ctx.arc(f1x, cy, 16, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#212121';
+  ctx.font = 'bold 10px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('Солнце', f1x, cy + 3);
+
+  // Planet position
+  const px = cx + a * Math.cos(l1Phase);
+  const py = cy + b * Math.sin(l1Phase);
+  ctx.strokeStyle = 'rgba(105,240,174,0.75)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(f1x, cy);
+  ctx.lineTo(px, py);
+  ctx.stroke();
+
+  ctx.fillStyle = '#4fc3f7';
+  ctx.beginPath();
+  ctx.arc(px, py, 7, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Right info box
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.beginPath();
+  ctx.roundRect(370, 32, 245, 166, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  const dist = Math.hypot(px - f1x, py - cy) / a;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ffd54f';
+  ctx.font = 'bold 13.5px Segoe UI';
+  ctx.fillText(ecc === 0 ? 'Круговая орбита (e = 0)' : 'Эллиптическая орбита', 386, 60);
+  ctx.fillStyle = '#e3f2fd';
+  ctx.font = '13px Segoe UI';
+  ctx.fillText(`r_min = ${(1 - ecc).toFixed(2).replace('.', ',')} a`, 386, 92);
+  ctx.fillText(`r_max = ${(1 + ecc).toFixed(2).replace('.', ',')} a`, 386, 116);
+  ctx.fillStyle = '#69f0ae';
+  ctx.font = 'bold 13px Segoe UI';
+  ctx.fillText(`Текущее r = ${dist.toFixed(2).replace('.', ',')} a`, 386, 146);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '12px Segoe UI';
+  ctx.fillText(ecc === 0 ? 'r постоянно в любой точке!' : 'Расстояние до Солнца меняется!', 386, 174);
+}
+
+// ── LAB 4: KEPLER'S 2ND LAW (EQUAL AREAS) ──
+let l2Mode = 'ellipse';
+let l2M = 0;
+function setLaw2Mode(mode) {
+  l2Mode = mode;
+  document.getElementById('btn-l2-ell').classList.toggle('active', mode === 'ellipse');
+  document.getElementById('btn-l2-circ').classList.toggle('active', mode === 'circle');
+}
+function solveKepler(M, e) {
+  let E = M;
+  for (let i = 0; i < 6; i++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+  return E;
+}
+function drawSector(ctx, cx, cy, f1x, a, b, e, mStart, mEnd, fillColor, strokeColor) {
+  ctx.save();
+  ctx.fillStyle = fillColor;
+  ctx.strokeStyle = strokeColor;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(f1x, cy);
+  const steps = 22;
+  for (let i = 0; i <= steps; i++) {
+    const m = mStart + (mEnd - mStart) * (i / steps);
+    const E = solveKepler(m, e);
+    const x = cx + a * Math.cos(E);
+    const y = cy + b * Math.sin(E);
+    ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+function drawLaw2Lab() {
+  const canvas = document.getElementById('law2-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  l2M = (l2M + 0.016) % (Math.PI * 2);
+  const e = l2Mode === 'ellipse' ? 0.56 : 0;
+  const cx = 215, cy = 135, a = 145;
+  const b = a * Math.sqrt(1 - e * e);
+  const f1x = cx - a * e;
+
+  // Two equal-time sectors (equal mean anomaly width dM = 0.52 rad -> guaranteed equal area!)
+  const dM = 0.52;
+  drawSector(ctx, cx, cy, f1x, a, b, e, -dM / 2, dM / 2, 'rgba(255, 167, 38, 0.38)', '#ffb74d');
+  drawSector(ctx, cx, cy, f1x, a, b, e, Math.PI - dM / 2, Math.PI + dM / 2, 'rgba(79, 195, 247, 0.38)', '#4fc3f7');
+
+  // Orbit outline
+  ctx.strokeStyle = '#90caf9';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, a, b, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Sun
+  ctx.fillStyle = '#ffb300';
+  ctx.beginPath();
+  ctx.arc(f1x, cy, 17, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#212121';
+  ctx.font = 'bold 10px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('Солнце', f1x, cy + 4);
+
+  // Moving planet obeying Kepler's 2nd law (uniform M)
+  const E = solveKepler(l2M, e);
+  const px = cx + a * Math.cos(E);
+  const py = cy + b * Math.sin(E);
+
+  ctx.strokeStyle = '#69f0ae';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(f1x, cy);
+  ctx.lineTo(px, py);
+  ctx.stroke();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(px, py, 7.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#0288d1';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Labels on right
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.beginPath();
+  ctx.roundRect(390, 32, 228, 206, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ffd54f';
+  ctx.font = 'bold 13.5px Segoe UI';
+  ctx.fillText(l2Mode === 'ellipse' ? 'Эллиптическая орбита' : 'Круговая орбита', 405, 58);
+  ctx.fillStyle = '#ffb74d';
+  ctx.font = 'bold 12.5px Segoe UI';
+  ctx.fillText('■ Афелий (далеко) — сектор S₁', 405, 92);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '12px Segoe UI';
+  ctx.fillText(l2Mode === 'ellipse' ? 'Длинная сторона, узкая дуга (медленно)' : 'Угол и скорость постоянны', 405, 110);
+
+  ctx.fillStyle = '#4fc3f7';
+  ctx.font = 'bold 12.5px Segoe UI';
+  ctx.fillText('■ Перигелий (близко) — сектор S₂', 405, 144);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '12px Segoe UI';
+  ctx.fillText(l2Mode === 'ellipse' ? 'Короткая сторона, широкая дуга (быстро)' : 'Равные дуги за равное время', 405, 162);
+
+  ctx.fillStyle = '#69f0ae';
+  ctx.font = 'bold 13px Segoe UI';
+  ctx.fillText('Всегда: Площадь S₁ = Площадь S₂', 405, 202);
+
+  const rNorm = (1 - e * Math.cos(E));
+  const vRel = Math.sqrt((2 / rNorm) - 1);
+  document.getElementById('l2-spd').textContent = l2Mode === 'circle'
+    ? '1,00 v₀ (постоянна!)'
+    : `${vRel.toFixed(2).replace('.', ',')} v₀`;
+}
+
+// ── LAB 5: KEPLER'S 3RD LAW TWO PLANETS ──
+let rB = 4.0;
+let angA = 0, angB = 0;
+function setLaw3R(val) {
+  document.getElementById('law3-slider').value = val;
+  updateLaw3Params();
+}
+function updateLaw3Params() {
+  rB = parseFloat(document.getElementById('law3-slider').value);
+  const tB = Math.pow(rB, 1.5);
+  const vRatio = Math.sqrt(rB);
+  document.getElementById('law3-r-lbl').textContent = `${rB.toFixed(1).replace('.', ',')} а.е.`;
+  document.getElementById('l3-tb').textContent = `${tB.toFixed(2).replace('.', ',')} лет`;
+  document.getElementById('l3-wb').textContent = `в ${tB.toFixed(1).replace('.', ',')} раз меньше`;
+  document.getElementById('l3-vb').textContent = `в ${vRatio.toFixed(2).replace('.', ',')} раза меньше`;
+}
+function drawLaw3Lab() {
+  const canvas = document.getElementById('law3-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const cx = 195, cy = 140;
+  const pxA = 20;
+  const pxB = 12 + rB * 12.2;
+
+  angA = (angA + 0.04) % (Math.PI * 2);
+  angB = (angB + 0.04 / Math.pow(rB, 1.5)) % (Math.PI * 2);
+
+  // Orbits
+  ctx.strokeStyle = 'rgba(105, 240, 174, 0.55)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.arc(cx, cy, pxA, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(79, 195, 247, 0.65)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.arc(cx, cy, pxB, 0, Math.PI * 2); ctx.stroke();
+
+  // Star
+  ctx.fillStyle = '#ffb300';
+  ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2); ctx.fill();
+
+  // Planet A
+  const ax = cx + pxA * Math.cos(angA), ay = cy + pxA * Math.sin(angA);
+  ctx.fillStyle = '#69f0ae';
+  ctx.beginPath(); ctx.arc(ax, ay, 5.5, 0, Math.PI * 2); ctx.fill();
+
+  // Planet B
+  const bx = cx + pxB * Math.cos(angB), by = cy + pxB * Math.sin(angB);
+  ctx.fillStyle = '#4fc3f7';
+  ctx.beginPath(); ctx.arc(bx, by, 7.5, 0, Math.PI * 2); ctx.fill();
+
+  // Info box
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.beginPath();
+  ctx.roundRect(355, 36, 265, 208, 10);
+  ctx.fill(); ctx.stroke();
+
+  const tB = Math.pow(rB, 1.5);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ffd54f';
+  ctx.font = 'bold 14px Segoe UI';
+  ctx.fillText('Третий закон в действии:', 373, 66);
+
+  ctx.fillStyle = '#69f0ae';
+  ctx.font = 'bold 13px Segoe UI';
+  ctx.fillText('● Планета A: r_A = 1 а.е., T_A = 1 год', 373, 100);
+
+  ctx.fillStyle = '#4fc3f7';
+  ctx.fillText(`● Планета B: r_B = ${rB.toFixed(1).replace('.', ',')} а.е.`, 373, 130);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 14px Segoe UI';
+  ctx.fillText(`T_B = (${rB.toFixed(1).replace('.', ',')})^(3/2) = ${tB.toFixed(2).replace('.', ',')} лет`, 373, 166);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '12.5px Segoe UI';
+  ctx.fillText(`Проверка: T_B² / r_B³ = ${(tB*tB).toFixed(1)} / ${(rB*rB*rB).toFixed(1)} = 1,00`, 373, 202);
+}
+
+// ── LAB 6: ORBITAL CALCULATOR ──
+function setOrbCalc(preset, btn) {
+  document.querySelectorAll('#tab3 .lab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const G = 6.6743e-11;
+  let M, r, rLabel, tLabel;
+  if (preset === 'earth-sun') {
+    M = 1.989e30; r = 1.496e11; rLabel = '1,496 · 10¹¹ м (1 а.е.)'; tLabel = '365,25 сут (1,00 год)';
+  } else if (preset === 'mars-sun') {
+    M = 1.989e30; r = 1.524 * 1.496e11; rLabel = '2,280 · 10¹¹ м (1,52 а.е.)'; tLabel = '687 сут (1,88 года)';
+  } else if (preset === 'iss') {
+    M = 5.972e24; r = (6371 + 400) * 1000; rLabel = '6771 км (h = 400 км)'; tLabel = '92,6 мин';
+  } else {
+    M = 5.972e24; r = (6371 + 980) * 1000; rLabel = '7351 км (h = 980 км)'; tLabel = '104,7 мин';
+  }
+  const vKms = (Math.sqrt(G * M / r) / 1000).toFixed(2).replace('.', ',');
+  document.getElementById('oc-m').textContent = preset.includes('sun') ? '1,989 · 10³⁰ кг (Солнце)' : '5,972 · 10²⁴ кг (Земля)';
+  document.getElementById('oc-r').textContent = rLabel;
+  document.getElementById('oc-v').textContent = `${vKms} км/с`;
+  document.getElementById('oc-t').textContent = tLabel;
+}
+
+// ── INLINE & OLYMPIAD CHECKERS ──
+function checkInlineMCQ(qid, btn, isCorrect, msg) {
+  const card = document.getElementById(qid);
+  const fb = document.getElementById('fb-' + qid);
+  card.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('chosen-ok', 'chosen-err'));
+  card.classList.remove('is-correct', 'is-wrong');
+  fb.classList.remove('ok', 'err');
+  if (isCorrect) {
+    btn.classList.add('chosen-ok');
+    card.classList.add('is-correct');
+    fb.classList.add('ok');
+    fb.innerHTML = '<b>Верно!</b> ' + msg;
+  } else {
+    btn.classList.add('chosen-err');
+    card.classList.add('is-wrong');
+    fb.classList.add('err');
+    fb.innerHTML = '<b>Неверно.</b> ' + msg;
+  }
+}
+
+function parseVal(id) {
+  const raw = document.getElementById(id).value.trim().replace(',', '.').replace(/\s+/g, '');
+  return parseFloat(raw);
+}
+
+function checkTaskNum(qid, target, tol, okMsg) {
+  const val = parseVal('in-' + qid);
+  const card = document.getElementById(qid);
+  const fb = document.getElementById('fb-' + qid);
+  card.classList.remove('is-correct', 'is-wrong');
+  fb.classList.remove('ok', 'err');
+  if (!isNaN(val) && Math.abs(val - target) <= tol) {
+    card.classList.add('is-correct');
+    fb.classList.add('ok');
+    fb.innerHTML = '<b>Верно!</b> ' + okMsg;
+  } else {
+    card.classList.add('is-wrong');
+    fb.classList.add('err');
+    fb.innerHTML = '<b>Неверно.</b> Проверь единицы измерения и вычисления, либо открой кнопку «Решение».';
+  }
+}
+
+function checkTask12() {
+  const a = parseVal('in-t12a');
+  const b = parseVal('in-t12b');
+  const c = parseVal('in-t12c');
+  const card = document.getElementById('t12');
+  const fb = document.getElementById('fb-t12');
+  card.classList.remove('is-correct', 'is-wrong');
+  fb.classList.remove('ok', 'err');
+  const okA = !isNaN(a) && Math.abs(a - 27) <= 0.2;
+  const okB = !isNaN(b) && Math.abs(b - 27) <= 0.2;
+  const okC = !isNaN(c) && Math.abs(c - 3) <= 0.1;
+  if (okA && okB && okC) {
+    card.classList.add('is-correct');
+    fb.classList.add('ok');
+    fb.innerHTML = '<b>Великолепно! Все 3 пункта верны:</b> T_B больше в 27 раз, ω_B меньше в 27 раз, v_B меньше в 3 раза.';
+  } else {
+    card.classList.add('is-wrong');
+    fb.classList.add('err');
+    fb.innerHTML = `<b>Есть ошибка.</b> Проверка по пунктам: a) ${okA ? 'верно' : 'ошибка'}, b) ${okB ? 'верно' : 'ошибка'}, c) ${okC ? 'верно' : 'ошибка'}. Нажми «Подсказка» или «Решение».`;
+  }
+}
+
+// ── TASK 13 PROOF BUILDER ──
+let proofNext = 1;
+function pickProofStep(btn) {
+  const step = parseInt(btn.getAttribute('data-step'), 10);
+  const fb = document.getElementById('fb-t13');
+  const card = document.getElementById('t13');
+  fb.classList.remove('ok', 'err');
+  card.classList.remove('is-correct', 'is-wrong');
+  if (step === proofNext) {
+    btn.classList.add('used');
+    const slot = document.createElement('div');
+    slot.className = 'proof-slot';
+    slot.innerHTML = `Шаг ${step}: ` + btn.innerHTML;
+    document.getElementById('proof-selected').appendChild(slot);
+    proofNext++;
+    if (proofNext > 4) {
+      card.classList.add('is-correct');
+      fb.classList.add('ok');
+      fb.innerHTML = '<b>Доказательство собрано верно!</b> Это идеальная запись решения для олимпиады OAJ.';
+    }
+  } else {
+    card.classList.add('is-wrong');
+    fb.classList.add('err');
+    fb.innerHTML = `<b>Не тот шаг!</b> Сейчас нужен шаг №${proofNext}. Подумай, с какого равенства начинаем вывод.`;
+  }
+}
+function resetProof() {
+  proofNext = 1;
+  document.getElementById('proof-selected').innerHTML = '';
+  document.querySelectorAll('#proof-pool .proof-chip').forEach(b => b.classList.remove('used'));
+  document.getElementById('t13').classList.remove('is-correct', 'is-wrong');
+  const fb = document.getElementById('fb-t13');
+  fb.classList.remove('ok', 'err');
+  fb.innerHTML = '';
+}
+
+// ── MAIN 15-QUESTION AUTO-CHECK QUIZ ──
+const MAIN_QUIZ = [
+  {
+    q: '1. Спутник движется на высоте h = 500 км над поверхностью Земли (R_З = 6371 км). Чему равен радиус его орбиты r?',
+    opts: ['500 км', '5871 км', '6371 км', '6871 км'],
+    ans: 3,
+    exp: 'Радиус орбиты всегда измеряется от центра планеты: r = R_З + h = 6371 + 500 = 6871 км.'
+  },
+  {
+    q: '2. Что остаётся НЕИЗМЕННЫМ при движении спутника по круговой орбите (orbita kołowa)?',
+    opts: ['Только направление скорости', 'Модуль скорости |v| и расстояние r до центра', 'Направление ускорения', 'Только высота над горизонтом без учёта центра'],
+    ans: 1,
+    exp: 'На круговой орбите r = const и |v| = const, а направление скорости и ускорения постоянно поворачивается.'
+  },
+  {
+    q: '3. Что означает фраза в польской задаче: «Zakładamy, że planeta porusza się po orbicie kołowej»?',
+    opts: ['Орбита сильно вытянута', 'Скорость планеты возрастает при удалении', 'Предполагаем, что планета движется по круговой орбите (r = const)', 'Планета не притягивается к звезде'],
+    ans: 2,
+    exp: 'Эта стандартная олимпиадная формулировка разрешает считать орбиту круговой и радиус r постоянным.'
+  },
+  {
+    q: '4. Где находится Солнце согласно Первому закону Кеплера (Pierwsze prawo Keplera)?',
+    opts: ['В геометрическом центре любого эллипса', 'В одном из фокусов эллипса (для круга — в центре)', 'За пределами орбиты планеты', 'На самой орбите'],
+    ans: 1,
+    exp: 'По первому закону Кеплера Солнце находится в одном из фокусов эллипса (ognisko elipsy).'
+  },
+  {
+    q: '5. Какую величину называют «promień wodzący» во втором законе Кеплера?',
+    opts: ['Линейную скорость планеты', 'Радиус-вектор (отрезок от Солнца до планеты)', 'Период обращения', 'Большую полуось орбиты'],
+    ans: 1,
+    exp: 'Promień wodzący — радиус-вектор, соединяющий центральное тело с планетой; за равные времена он заметает равные площади.'
+  },
+  {
+    q: '6. Планета движется по эллиптической орбите. Когда её скорость максимальна?',
+    opts: ['Когда она ближе всего к звезде', 'Когда она дальше всего от звезды', 'Скорость всегда одинакова', 'В момент пересечения пустого фокуса'],
+    ans: 0,
+    exp: 'Чтобы радиус-вектор за равное время замёл такую же площадь при меньшем расстоянии, планета должна двигаться быстрее.'
+  },
+  {
+    q: '7. Вычисли угловую скорость планеты ω, если её орбитальный период T = 4 года.',
+    opts: ['45 °/год', '90 °/год', '180 °/год', '360 °/год'],
+    ans: 1,
+    exp: 'ω = 360° / T = 360° / 4 = 90 °/год.'
+  },
+  {
+    q: '8. Сатурн совершает один оборот вокруг Солнца за 29,5 года. Какова его угловая скорость?',
+    opts: ['≈ 0,08 °/год', '≈ 12,2 °/год', '≈ 29,5 °/год', '≈ 60,0 °/год'],
+    ans: 1,
+    exp: 'ω = 360° / 29,5 ≈ 12,2 °/год.'
+  },
+  {
+    q: '9. Планета A совершает оборот за 2 года, а планета B — за 8 лет. Во сколько раз угловая скорость A больше, чем у B?',
+    opts: ['В 2 раза', 'В 4 раза', 'В 6 раз', 'В 16 раз'],
+    ans: 1,
+    exp: 'ω_A / ω_B = T_B / T_A = 8 / 2 = 4 раза.'
+  },
+  {
+    q: '10. Как выглядит Третий закон Кеплера для круговых орбит вокруг одного центрального тела?',
+    opts: ['T / r = const', 'T² / r² = const', 'T² / r³ = const', 'T³ / r² = const'],
+    ans: 2,
+    exp: 'Квадраты периодов пропорциональны кубам радиусов: T² / r³ = const.'
+  },
+  {
+    q: '11. Планета A (r_A = 1 а.е., T_A = 1 год) и планета B (r_B = 4 а.е.) вращаются вокруг одной звезды. Чему равен период T_B?',
+    opts: ['4 года', '8 лет', '16 лет', '64 года'],
+    ans: 1,
+    exp: 'T_B = 1 · (4/1)^(3/2) = √(4³) = √64 = 8 лет.'
+  },
+  {
+    q: '12. Период планеты равен 8 лет, радиус её орбиты 4 а.е. Чему равен радиус орбиты второй планеты с периодом 1 год?',
+    opts: ['0,5 а.е.', '1 а.е.', '2 а.е.', '16 а.е.'],
+    ans: 1,
+    exp: 'r₂ = 4 · (1/8)^(2/3) = 4 · (1/4) = 1 а.е.'
+  },
+  {
+    q: '13. Два спутника — массой 100 кг и массой 5000 кг — летят по одной и той же круговой орбите вокруг Земли. Чья орбитальная скорость больше?',
+    opts: ['У тяжёлого (5000 кг) в 50 раз больше', 'У лёгкого (100 кг) в 50 раз больше', 'Их орбитальные скорости одинаковы', 'Зависит от формы спутника'],
+    ans: 2,
+    exp: 'Из равенства G·M·m/r² = m·v²/r масса спутника m сокращается: v = √(GM/r) не зависит от m.'
+  },
+  {
+    q: '14. От чего зависит постоянная величина T² / r³ = 4π² / (G·M) в третьем законе Кеплера?',
+    opts: ['Только от массы спутника m', 'Только от массы центрального тела M', 'От радиуса орбиты r', 'Она одинакова для Земли и Солнца'],
+    ans: 1,
+    exp: 'В правой части стоит только G и M — масса центрального тела. Для Солнца и Земли эта константа разная!'
+  },
+  {
+    q: '15. Планета B в 9 раз дальше от звезды, чем планета A (r_B = 9 r_A). Во сколько раз меньше её линейная орбитальная скорость v_B?',
+    opts: ['В 3 раза', 'В 9 раз', 'В 27 раз', 'В 81 раз'],
+    ans: 0,
+    exp: 'По формуле v = √(GM/r) при увеличении r в 9 раз скорость уменьшается в √9 = 3 раза.'
+  }
+];
+
+const mainQuizState = {};
+function renderMainQuiz() {
+  const wrap = document.getElementById('main-quiz-container');
+  wrap.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  MAIN_QUIZ.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    div.id = `mq-${idx}`;
+    const optsHtml = item.opts.map((opt, oi) => `
+      <button class="opt-btn" onclick="answerMainQuiz(${idx}, ${oi}, this)">
+        <span class="opt-letter">${letters[oi]}</span> ${opt}
+      </button>
+    `).join('');
+    div.innerHTML = `
+      <div class="quiz-q">${item.q}</div>
+      <div class="quiz-opts">${optsHtml}</div>
+      <div class="feedback" id="fb-mq-${idx}"></div>
+    `;
+    wrap.appendChild(div);
+  });
+}
+
+function answerMainQuiz(qIdx, optIdx, btn) {
+  const item = MAIN_QUIZ[qIdx];
+  const card = document.getElementById(`mq-${qIdx}`);
+  const fb = document.getElementById(`fb-mq-${qIdx}`);
+  const buttons = card.querySelectorAll('.opt-btn');
+  buttons.forEach(b => b.classList.remove('chosen-ok', 'chosen-err', 'reveal-ok'));
+  card.classList.remove('is-correct', 'is-wrong');
+  fb.classList.remove('ok', 'err');
+
+  const isOk = optIdx === item.ans;
+  mainQuizState[qIdx] = isOk;
+  if (isOk) {
+    btn.classList.add('chosen-ok');
+    card.classList.add('is-correct');
+    fb.classList.add('ok');
+    fb.innerHTML = `<b>Верно!</b> ${item.exp}`;
+  } else {
+    btn.classList.add('chosen-err');
+    buttons[item.ans].classList.add('reveal-ok');
+    card.classList.add('is-wrong');
+    fb.classList.add('err');
+    fb.innerHTML = `<b>Неверно.</b> ${item.exp}`;
+  }
+  updateMainScore();
+}
+
+function updateMainScore() {
+  const total = MAIN_QUIZ.length;
+  const correct = Object.values(mainQuizState).filter(Boolean).length;
+  const pct = Math.round((correct / total) * 100);
+  document.getElementById('quiz-score-text').textContent = `Верно: ${correct} / ${total}`;
+  document.getElementById('global-progress').textContent = `Тест: ${correct} / ${total} верно`;
+  document.getElementById('quiz-meter').style.width = `${pct}%`;
+}
+
+function resetMainQuiz() {
+  for (const k in mainQuizState) delete mainQuizState[k];
+  renderMainQuiz();
+  updateMainScore();
+}
+
+// ── DICTIONARY & FLASHCARDS & SELF-CHECK ──
+const DICT = [
+  ['Законы Кеплера', 'Prawa Keplera'],
+  ['Первый закон Кеплера', 'Pierwsze prawo Keplera'],
+  ['Второй закон Кеплера', 'Drugie prawo Keplera'],
+  ['Третий закон Кеплера', 'Trzecie prawo Keplera'],
+  ['Орбита', 'Orbita'],
+  ['Круговая орбита', 'Orbita kołowa'],
+  ['Эллиптическая орбита', 'Orbita eliptyczna'],
+  ['Радиус орбиты', 'Promień orbity'],
+  ['Орбитальный период', 'Okres orbitalny'],
+  ['Центральное тело', 'Ciało centralne'],
+  ['Планета', 'Planeta'],
+  ['Спутник', 'Satelita'],
+  ['Звезда', 'Gwiazda'],
+  ['Солнце', 'Słońce'],
+  ['Масса', 'Masa'],
+  ['Скорость', 'Prędkość'],
+  ['Линейная скорость', 'Prędkość liniowa'],
+  ['Угловая скорость', 'Prędkość kątowa'],
+  ['Гравитация', 'Grawitacja'],
+  ['Сила гравитации', 'Siła grawitacji'],
+  ['Гравитационная постоянная', 'Stała grawitacyjna'],
+  ['Центростремительная сила', 'Siła dośrodkowa'],
+  ['Расстояние', 'Odległość'],
+  ['Радиус', 'Promień'],
+  ['Площадь', 'Pole powierzchni'],
+  ['Радиус-вектор', 'Promień wodzący'],
+  ['Большая полуось', 'Wielka półoś'],
+  ['Куб', 'Sześcian'],
+  ['Квадрат', 'Kwadrat'],
+  ['Пропорциональность', 'Proporcjonalność'],
+  ['Постоянная величина', 'Wielkość stała'],
+  ['Период обращения', 'Okres obiegu'],
+  ['Длина окружности', 'Długość okręgu']
+];
+
+function renderDict(filter = '') {
+  const tbody = document.getElementById('dict-tbody');
+  const q = filter.trim().toLowerCase();
+  tbody.innerHTML = DICT
+    .filter(([ru, pl]) => !q || ru.toLowerCase().includes(q) || pl.toLowerCase().includes(q))
+    .map(([ru, pl]) => `<tr><td>${ru}</td><td><b>${pl}</b></td></tr>`)
+    .join('');
+}
+function filterDict() {
+  renderDict(document.getElementById('dict-search').value);
+}
+
+function renderFlashcards() {
+  const sample = [
+    ['Орбитальный период', 'Okres orbitalny'],
+    ['Круговая орбита', 'Orbita kołowa'],
+    ['Радиус-вектор', 'Promień wodzący'],
+    ['Угловая скорость', 'Prędkość kątowa'],
+    ['Центростремительная сила', 'Siła dośrodkowa'],
+    ['Центральное тело', 'Ciało centralne'],
+    ['Фокус эллипса', 'Ognisko elipsy'],
+    ['Площадь', 'Pole powierzchni']
+  ];
+  const grid = document.getElementById('flashcards');
+  grid.innerHTML = sample.map(([ru, pl], i) => `
+    <div class="flashcard" onclick="this.classList.toggle('flipped'); this.querySelector('.fc-word').textContent = this.classList.contains('flipped') ? '${pl}' : '${ru}'; this.querySelector('.fc-lang').textContent = this.classList.contains('flipped') ? 'Polski' : 'Русский (кликни)';">
+      <div class="fc-lang">Русский (кликни)</div>
+      <div class="fc-word">${ru}</div>
+    </div>
+  `).join('');
+}
+
+const SELF_CHECK = [
+  ['1. Что такое круговая орбита (orbita kołowa)?', 'Траектория, при которой расстояние от центрального тела до спутника остаётся постоянным; скорость постоянна по модулю, но постоянно меняет направление.'],
+  ['2. Что такое орбитальный период (okres orbitalny)?', 'Время T, за которое тело совершает один полный оборот (360°) вокруг центрального тела.'],
+  ['3. Чем отличается линейная скорость от угловой?', 'Линейная скорость v = 2πr/T показывает путь в метрах или километрах за секунду, а угловая ω = 360°/T — угол поворота радиус-вектора за единицу времени (°/день, °/год).'],
+  ['4. В чём заключается первый закон Кеплера?', 'Все планеты движутся вокруг Солнца по эллиптическим орбитам, в одном из фокусов которых находится Солнце (для круговой орбиты — в центре).'],
+  ['5. В чём заключается второй закон Кеплера?', 'Радиус-вектор планеты за равные промежутки времени заметает равные площади (promień wodzący zakreśla równe pola w równych odstępach czasu).'],
+  ['6. Что утверждает третий закон Кеплера?', 'Квадраты орбитальных периодов пропорциональны кубам больших полуосей (для круговых орбит — радиусов): T² / r³ = const.'],
+  ['7. Почему планеты, находящиеся дальше от Солнца, совершают оборот медленнее?', 'Во-первых, длина их орбиты L = 2πr больше; во-вторых, сила притяжения слабее и орбитальная скорость v = √(GM/r) меньше.'],
+  ['8. Как связаны радиус орбиты и орбитальный период?', 'Степенной зависимостью: T₁ / T₂ = (r₁ / r₂)^(3/2) и r₁ / r₂ = (T₁ / T₂)^(2/3).'],
+  ['9. Почему масса спутника не влияет на его орбитальную скорость?', 'Потому что приравняв силу тяготения GMm/r² и центростремительную силу mv²/r, мы сокращаем массу спутника m: v = √(GM/r).'],
+  ['10. Как получить третий закон Кеплера из закона всемирного тяготения?', 'Приравнять v = √(GM/r) и v = 2πr/T, возвести в квадрат: 4π²r²/T² = GM/r, откуда T²/r³ = 4π²/(GM).']
+];
+
+function renderSelfCheck() {
+  const wrap = document.getElementById('selfcheck-qa');
+  wrap.innerHTML = SELF_CHECK.map(([q, a]) => `
+    <div class="qa-card">
+      <button class="qa-q" onclick="this.parentElement.classList.toggle('open')">
+        <span>${q}</span><span>▼</span>
+      </button>
+      <div class="qa-a">${a}</div>
+    </div>
+  `).join('');
+}
+
+// ── ANIMATION LOOP & INIT ──
+function animate() {
+  drawCircLab();
+  drawLaw1Lab();
+  drawLaw2Lab();
+  drawLaw3Lab();
+  requestAnimationFrame(animate);
+}
+
+updateAltitude();
+updateEcc();
+updateLaw3Params();
+renderMainQuiz();
+renderDict();
+renderFlashcards();
+renderSelfCheck();
+animate();
+</script>
+</body>
+</html>
