@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Время, небесная сфера и яркость звёзд — Strefy czasowe, sfera niebieska, magnitudo (OAJ)</title>
+<style>
+  :root {
+    --primary: #1a237e;
+    --primary-light: #283593;
+    --accent:  #f57c00;
+    --green:   #2e7d32;
+    --red:     #c62828;
+    --blue:    #1565c0;
+    --purple:  #6a1b9a;
+    --bg:      #f0f4f8;
+    --card:    #ffffff;
+    --text:    #212121;
+    --muted:   #546e7a;
+    --border:  #cfd8dc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ── TOP HEADER & TABS ── */
+  .site-header {
+    background: linear-gradient(135deg, #0d1642 0%, #1a237e 60%, #1565c0 100%);
+    color: #fff;
+    padding: 14px 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,.3);
+  }
+  .header-top {
+    max-width: 1000px;
+    margin: 0 auto 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    color: #e3f2fd;
+  }
+  .brand span { color: #ffb74d; }
+  .progress-pill {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.28);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .tab-bar {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: .2s;
+  }
+  .tab-btn.active { background: var(--bg); color: var(--primary); }
+  .tab-btn:hover:not(.active) { background: rgba(255,255,255,.26); }
+
+  .tab-panel { display: none; padding: 24px 16px 48px; max-width: 1000px; margin: 0 auto; }
+  .tab-panel.active { display: block; }
+
+  /* ── HERO & CARDS ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1b4c, #1a237e 48%, #0277bd);
+    color: #fff;
+    padding: 32px 28px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 20px rgba(26,35,126,.22);
+  }
+  .hero .klass {
+    display: inline-block;
+    background: rgba(255,255,255,.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 27px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+  .hero .subtitle-pl { font-size: 17px; color: #ffe082; font-weight: 600; margin-bottom: 12px; }
+  .hero p { color: #e3f2fd; font-size: 15.5px; max-width: 820px; }
+  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .hero-badge {
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.22);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #fff;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  }
+  .card h2 {
+    font-size: 21px;
+    color: var(--primary);
+    margin-bottom: 16px;
+    border-left: 5px solid var(--accent);
+    padding-left: 14px;
+    line-height: 1.3;
+  }
+  .card h3 { font-size: 17.5px; color: #263238; margin: 22px 0 10px; }
+  .card p { line-height: 1.78; margin-bottom: 12px; color: #37474f; font-size: 15.5px; }
+  .card ul, .card ol { padding-left: 22px; margin-bottom: 14px; }
+  .card li { line-height: 1.75; margin-bottom: 6px; color: #37474f; font-size: 15.5px; }
+
+  .block-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #e8eaf6;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  /* ── CALLOUT BOXES ── */
+  .def-box {
+    background: #e3f2fd;
+    border-left: 5px solid #1976d2;
+    border-radius: 0 12px 12px 0;
+    padding: 15px 20px;
+    margin: 14px 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+  }
+  .def-box strong { color: var(--primary); }
+  .pl-tag {
+    display: inline-block;
+    background: #fff3e0;
+    border: 1px solid #ffb74d;
+    color: #bf360c;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  .formula-box {
+    background: linear-gradient(135deg, #e8eaf6, #c5cae9);
+    border: 2px solid #5c6bc0;
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin: 16px 0;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: .3px;
+  }
+  .formula-box.orange {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    border-color: #ef6c00;
+    color: #bf360c;
+  }
+  .formula-box.green-f {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border-color: #388e3c;
+    color: #1b5e20;
+  }
+  .formula-box.purple-f {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    border-color: #8e24aa;
+    color: #4a148c;
+  }
+  .formula-box .label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #455a64;
+    margin-top: 6px;
+  }
+
+  .warn-box {
+    background: #fff3e0;
+    border-left: 5px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .tip-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--green);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .oaj-box {
+    background: #fdf4ff;
+    border: 2px solid #ba68c8;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 18px 0;
+  }
+  .oaj-badge {
+    display: inline-block;
+    background: #7b1fa2;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  .solved-box {
+    background: #f8fafc;
+    border: 1.5px solid #b0bec5;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 16px 0;
+  }
+  .solved-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .step-line {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 9px 0;
+    font-size: 15px;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #3949ab;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  /* ── FIGURES & IMAGES ── */
+  .figure-card {
+    background: #f8fafc;
+    border: 1.5px solid #cfd8dc;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .figure-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: #fff;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .figure-caption {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .figure-caption b { color: #263238; }
+
+  /* ── GRIDS & TABLES ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media(max-width: 720px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .card { padding: 20px 16px; }
+    .hero h1 { font-size: 22px; }
+  }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.5px; }
+  th { background: var(--primary); color: #fff; padding: 10px 12px; text-align: left; }
+  td { border: 1px solid var(--border); padding: 9px 12px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* ── INTERACTIVE LABS ── */
+  .lab-box {
+    background: #0b132b;
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    border: 1.5px solid #283593;
+  }
+  .lab-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffd54f;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lab-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 10px 0 12px;
+    font-size: 13.5px;
+  }
+  .lab-controls input[type="range"] { flex: 1; min-width: 140px; accent-color: #ffb300; }
+  .lab-controls input[type="number"],
+  .lab-controls select {
+    background: #172554;
+    color: #fff;
+    border: 1px solid #60a5fa;
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 13.5px;
+    font-family: inherit;
+  }
+  .lab-btn {
+    background: #1e3a8a;
+    color: #fff;
+    border: 1px solid #60a5fa;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .15s;
+  }
+  .lab-btn:hover { background: #2563eb; }
+  .lab-btn.active { background: #f57c00; border-color: #ffe082; color: #fff; }
+  .lab-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: #cfd8dc;
+  }
+  .stat-pill .val { font-size: 16px; font-weight: 800; color: #80d8ff; margin-top: 2px; }
+  .lab-canvas, .lab-svg {
+    width: 100%;
+    display: block;
+    background: radial-gradient(circle at center, #111d42 0%, #070c1d 100%);
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+  }
+  .lab-note {
+    font-size: 13px;
+    color: #b0bec5;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* ── INTERACTIVE CALC BOX (light) ── */
+  .calc-box {
+    background: #f1f5f9;
+    border: 1.5px solid #90a4ae;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 16px 0;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 10px 0 12px;
+  }
+  .calc-field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #37474f;
+    margin-bottom: 4px;
+  }
+  .calc-field input, .calc-field select {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1.5px solid #90a4ae;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-family: inherit;
+    background: #fff;
+  }
+  .calc-result {
+    background: #fff;
+    border-left: 4px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 14.5px;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* ── MAGNITUDO RULER & STARS ── */
+  .star-compare {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 10px;
+    background: radial-gradient(circle at center, #111d42 0%, #070c1d 100%);
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+    min-height: 128px;
+    flex-wrap: wrap;
+  }
+  .star-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 120px;
+  }
+  .star-orb-wrap {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .star-orb {
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #ffe082 55%, rgba(255,193,7,.15) 100%);
+    transition: width .2s, height .2s, box-shadow .2s;
+  }
+
+  /* ── INTERACTIVE QUIZZES & PRACTICE ── */
+  .quiz-score-bar {
+    background: linear-gradient(135deg, #1a237e, #1565c0);
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .score-meter {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,.22);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .score-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: #69f0ae;
+    transition: width .3s ease;
+  }
+  .quiz-item {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    border: 2px solid #e2e8f0;
+    transition: .2s;
+  }
+  .quiz-item.inline-quiz {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    margin-top: 18px;
+  }
+  .quiz-item.is-correct { border-color: var(--green); background: #f1f8e9; }
+  .quiz-item.is-wrong   { border-color: var(--red); background: #ffebee; }
+
+  .quiz-q { font-weight: 700; font-size: 16px; color: var(--primary); margin-bottom: 10px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    transition: .15s;
+  }
+  .opt-btn:hover { border-color: var(--primary); background: #eef2ff; transform: translateX(2px); }
+  .opt-btn.chosen-ok { border-color: var(--green); background: #c8e6c9; color: #1b5e20; font-weight: 700; }
+  .opt-btn.chosen-err { border-color: var(--red); background: #ffcdd2; color: #b71c1c; font-weight: 700; }
+  .opt-btn.reveal-ok { border-color: var(--green); background: #e8f5e9; color: #1b5e20; }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e8eaf6;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .num-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+  .num-input {
+    padding: 8px 12px;
+    border: 1.5px solid #90a4ae;
+    border-radius: 8px;
+    font-size: 15px;
+    width: 140px;
+    font-family: inherit;
+    background: #fff;
+  }
+  .btn-check {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .btn-check:hover { background: var(--primary-light); }
+  .btn-ghost {
+    background: #eceff1;
+    color: #37474f;
+    border: 1px solid #cfd8dc;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { background: #e2e8f0; }
+
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    display: none;
+    line-height: 1.6;
+  }
+  .feedback.ok { display: block; background: #dcedc8; color: #1b5e20; border-left: 4px solid var(--green); }
+  .feedback.err { display: block; background: #ffcdd2; color: #b71c1c; border-left: 4px solid var(--red); }
+  .collapsible-box {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .collapsible-box.open { display: block; }
+
+  /* ── FLASHCARDS & ACCORDION ── */
+  .flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .flashcard {
+    background: #fff;
+    border: 2px solid #c5cae9;
+    border-radius: 12px;
+    padding: 16px 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: .2s;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
+  .flashcard:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .flashcard.flipped { background: #e8f5e9; border-color: var(--green); }
+  .flashcard .fc-lang { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .flashcard .fc-word { font-size: 15.5px; font-weight: 700; color: var(--primary); }
+  .flashcard.flipped .fc-word { color: #1b5e20; }
+
+  .qa-card {
+    border: 1.5px solid #cfd8dc;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    overflow: hidden;
+  }
+  .qa-q {
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: none;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+  }
+  .qa-q:hover { background: #eef2ff; }
+  .qa-a {
+    display: none;
+    padding: 12px 16px;
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+    font-size: 14.5px;
+    color: #37474f;
+    line-height: 1.65;
+  }
+  .qa-card.open .qa-a { display: block; }
+  .search-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #b0bec5;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 2px solid currentColor; padding: 0 5px 2px; }
+  .frac .den { padding: 2px 5px 0; }
+  .nav-next-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+  .btn-next {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .btn-next:hover { background: #e65100; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="brand">Астрономия • <span>Время, сфера niebieska и magnitudo (OAJ)</span></div>
+    <div class="progress-pill" id="global-progress">Тест: 0 / 12 верно</div>
+  </div>
+  <nav class="tab-bar" aria-label="Разделы урока">
+    <button class="tab-btn active" onclick="openTab('tab1', this)">1. Часовые пояса</button>
+    <button class="tab-btn" onclick="openTab('tab2', this)">2. Небесная сфера</button>
+    <button class="tab-btn" onclick="openTab('tab3', this)">3. Обратные квадраты</button>
+    <button class="tab-btn" onclick="openTab('tab4', this)">4. Шкала magnitudo</button>
+    <button class="tab-btn" onclick="openTab('tab5', this)">5. Задачи и тест</button>
+    <button class="tab-btn" onclick="openTab('tab6', this)">6. Формулы, PL/RU и план</button>
+  </nav>
+</header>
+
+<!-- ==================== TAB 1: TIME ZONES ==================== -->
+<div id="tab1" class="tab-panel active">
+  <div class="hero">
+    <div class="klass">Подготовка к II этапу OAJ • 100–120 минут • Темы 6–9</div>
+    <h1>Время, движение небесной сферы и яркость звёзд</h1>
+    <div class="subtitle-pl">Strefy czasowe • Obrót sfery niebieskiej • Natężenie promieniowania • Skala magnitudo</div>
+    <p>Единый интерактивный урок на основе конспекта и реальных олимпиадных задач II этапа Olimpiada Astronomiczna Juniorów (2025 и 2026 годы): <b>спутники OneWeb</b>, <b>транзит экзопланеты</b> и <b>наблюдение ISS</b>.</p>
+    <div class="hero-badges">
+      <div class="hero-badge">Блок I: Время и небесная сфера (темы 1–2)</div>
+      <div class="hero-badge">Блок II: Излучение и яркость звёзд (темы 3–4)</div>
+      <div class="hero-badge">6 интерактивных лабораторий</div>
+      <div class="hero-badge">Официальные схемы OAJ 2025–2026</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="block-banner">Блок I. Время и движение небесной сферы</div>
+    <h2>Тема 1. Strefy czasowe na Ziemi — Часовые пояса Земли</h2>
+
+    <h3>1.1. Почему существуют часовые пояса?</h3>
+    <p>Земля вращается вокруг своей оси <b>с запада на восток</b>. Полный оборот составляет приблизительно <b>360°</b> и занимает <b>24 часа</b>. В результате разные участки Земли в разное время оказываются обращёнными к Солнцу.</p>
+    <ul>
+      <li>Когда в одной части Земли день, в другой может быть ночь.</li>
+      <li>Когда в одном городе полдень, в другом может быть утро или вечер.</li>
+    </ul>
+    <p>Чтобы согласовать время на разных территориях, Землю разделили на <b>часовые пояса</b> <span class="pl-tag">strefy czasowe</span>.</p>
+
+    <h3>1.2. Связь между долготой и временем</h3>
+    <div class="formula-box">
+      360° = 24 ч &nbsp;⇒&nbsp;
+      <span class="frac"><span class="num">360°</span><span class="den">24</span></span> = 15° в час
+      &nbsp;|&nbsp;
+      <span class="frac"><span class="num">15°</span><span class="den">60</span></span> = 0,25° в минуту
+      <div class="label">Каждым <b>15°</b> географической долготы соответствует <b>1 час</b> разницы местного солнечного времени.</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Разница долгот Δλ</th><th>Разница времени Δt</th><th>Разница долгот Δλ</th><th>Разница времени Δt</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>15°</b></td><td>1 час</td><td><b>90°</b></td><td>6 часов</td></tr>
+        <tr><td><b>30°</b></td><td>2 часа</td><td><b>180°</b></td><td>12 часов</td></tr>
+        <tr><td><b>45°</b></td><td>3 часа</td><td><b>360°</b></td><td>24 часа</td></tr>
+        <tr><td><b>60°</b></td><td>4 часа</td><td><b>1°</b></td><td>4 минуты</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ 1: ВРАЩЕНИЕ ЗЕМЛИ И ЧАСОВЫЕ ПОЯСА -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Интерактивная модель 1. Земля (вид с Северного полюса) и часовые пояса</span>
+        <div>
+          <button class="lab-btn" id="tz-play-btn" onclick="toggleTzAnim()">Пауза</button>
+          <button class="lab-btn" onclick="setTzPreset(45, -30, 15)">Пример 1 (45°E / 30°W)</button>
+          <button class="lab-btn" onclick="setTzPreset(60, -15, 16)">Задача 1 (60°E / 15°W)</button>
+          <button class="lab-btn" onclick="setTzPreset(17, 139.7, 12)">Вроцлав / Токио</button>
+        </div>
+      </div>
+      <canvas id="tzCanvas" class="lab-canvas" width="900" height="330"></canvas>
+      <div class="lab-controls">
+        <span>Время UTC: <b id="tz-utc-lbl">12:00</b></span>
+        <input type="range" id="tz-utc-slider" min="0" max="23.9" step="0.25" value="12" oninput="updateTzFromSlider()">
+        <span>Город A (λ<sub>A</sub>):</span>
+        <input type="number" id="tz-lamA" min="-180" max="180" step="1" value="45" style="width:76px" oninput="updateTzManual()">
+        <span>Город B (λ<sub>B</sub>):</span>
+        <input type="number" id="tz-lamB" min="-180" max="180" step="1" value="-30" style="width:76px" oninput="updateTzManual()">
+      </div>
+      <div class="lab-stats">
+        <div class="stat-pill">Местное время A<div class="val" id="tz-timeA">15:00</div></div>
+        <div class="stat-pill">Местное время B<div class="val" id="tz-timeB">10:00</div></div>
+        <div class="stat-pill">Разница долгот Δλ<div class="val" id="tz-dlam">75°</div></div>
+        <div class="stat-pill">Разница времени Δt<div class="val" id="tz-dt">5 ч 00 мин</div></div>
+      </div>
+      <div class="lab-note">Отрицательная долгота обозначает западную (W), положительная — восточную (E). При взгляде с Северного полюса Земля вращается <b>против часовой стрелки</b> (с запада на восток), поэтому восточные города раньше входят в освещённую Солнцем зону!</div>
+    </div>
+
+    <h3>1.3. Почему на востоке время больше?</h3>
+    <div class="two-col">
+      <div class="warn-box">
+        <strong>Главное правило (здесь часто ошибаются!):</strong><br>
+        Земля вращается <b>с запада на восток</b>, поэтому Солнце раньше восходит над восточными территориями.<br><br>
+        • <b>Восточнее (E)</b> → местное солнечное время <b>БОЛЬШЕ</b> (+).<br>
+        • <b>Западнее (W)</b> → местное солнечное время <b>МЕНЬШЕ</b> (−).
+      </div>
+      <div class="figure-card" style="margin:14px 0;">
+        <svg viewBox="0 0 380 185" width="100%" aria-label="Восход Солнца раньше на востоке">
+          <defs>
+            <linearGradient id="dayNight" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#1a237e"/>
+              <stop offset="48%" stop-color="#3949ab"/>
+              <stop offset="52%" stop-color="#fff8e1"/>
+              <stop offset="100%" stop-color="#ffe082"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="380" height="185" rx="10" fill="#0d1b3e"/>
+          <!-- Sun rays from right -->
+          <circle cx="348" cy="92" r="22" fill="#ffd54f"/>
+          <g stroke="#ffb300" stroke-width="2" stroke-dasharray="4 4">
+            <line x1="316" y1="52" x2="228" y2="52"/>
+            <line x1="316" y1="92" x2="236" y2="92"/>
+            <line x1="316" y1="132" x2="228" y2="132"/>
+          </g>
+          <!-- Earth disk -->
+          <circle cx="150" cy="92" r="68" fill="url(#dayNight)" stroke="#90caf9" stroke-width="2"/>
+          <line x1="150" y1="24" x2="150" y2="160" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <!-- Cities -->
+          <circle cx="106" cy="70" r="5" fill="#4fc3f7"/>
+          <text x="58" y="64" fill="#81d4fa" font-size="11.5" font-weight="700">Запад (W)</text>
+          <text x="52" y="79" fill="#cfd8dc" font-size="10.5">ещё ночь</text>
+          <circle cx="192" cy="70" r="5" fill="#ff7043"/>
+          <text x="200" y="64" fill="#ffcc80" font-size="11.5" font-weight="700">Восток (E)</text>
+          <text x="200" y="79" fill="#ffe082" font-size="10.5">уже день!</text>
+          <!-- Rotation arrow -->
+          <path d="M 105 142 A 54 54 0 0 0 195 142" fill="none" stroke="#69f0ae" stroke-width="2.5" marker-end="url(#arrG)"/>
+          <defs>
+            <marker id="arrG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#69f0ae"/>
+            </marker>
+          </defs>
+          <text x="150" y="176" text-anchor="middle" fill="#69f0ae" font-size="11.5" font-weight="700">Вращение Земли: с запада на восток</text>
+          <text x="348" y="132" text-anchor="middle" fill="#ffd54f" font-size="10.5" font-weight="700">Солнце</text>
+        </svg>
+      </div>
+    </div>
+
+    <h3>1.4. Нулевой меридиан и UTC</h3>
+    <div class="def-box">
+      Для международного отсчёта времени используется <b>нулевой меридиан</b> <span class="pl-tag">południk zerowy</span>, проходящий через Гринвич.<br>
+      <b>UTC</b> (<i>Coordinated Universal Time</i>) — всемирное координированное время.
+    </div>
+    <table>
+      <thead>
+        <tr><th>Город</th><th>Зимой (стандартное время)</th><th>Летом (летнее время)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Лондон</td><td>UTC+0</td><td>UTC+1</td></tr>
+        <tr><td>Вроцлав</td><td>UTC+1</td><td>UTC+2</td></tr>
+        <tr><td>Москва</td><td>UTC+3</td><td>UTC+3</td></tr>
+        <tr><td>Токио</td><td>UTC+9</td><td>UTC+9</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14.5px; color:#546e7a;">Границы реальных часовых поясов не всегда совпадают с меридианами: государства устанавливают официальное время с учётом административных и географических особенностей.</p>
+
+    <h3>1.5. Два типа задач на часовые пояса</h3>
+    <div class="two-col">
+      <div class="def-box">
+        <strong>Тип 1. Официальное время UTC</strong><br>
+        Используем разницу номеров часовых поясов.<br><br>
+        <em>Пример:</em> Во Вроцлаве 12:00 зимой (UTC+1). Сколько времени в Токио (UTC+9)?<br>
+        <code>9 − 1 = 8</code> часов &nbsp;⇒&nbsp; <code>12:00 + 8 = 20:00</code>.
+      </div>
+      <div class="def-box" style="background:#fff8e1; border-left-color:#f57c00;">
+        <strong>Тип 2. Географическая долгота (местное солнечное время)</strong><br>
+        Формула: &nbsp;<b>Δt = Δλ / 15°</b><br>
+        где <b>Δt</b> — разница времени (часы), <b>Δλ</b> — разница долгот (градусы).<br>
+        Если города в <b>разных полушариях</b> (E и W), модули долгот <b>складываются</b>!
+      </div>
+    </div>
+
+    <div class="solved-box">
+      <div class="solved-badge">Пример 1 (разбор)</div>
+      <p><b>Условие:</b> Город A расположен на долготе 45°E, город B — на долготе 30°W. В городе A местное солнечное время 15:00. Определить местное солнечное время в городе B.</p>
+      <div class="step-line"><div class="step-num">1</div><div>Находим разницу долгот (разные полушария — складываем): <b>Δλ = 45° + 30° = 75°</b>.</div></div>
+      <div class="step-line"><div class="step-num">2</div><div>Переводим градусы в часы: <b>Δt = 75° / 15° = 5 часов</b>.</div></div>
+      <div class="step-line"><div class="step-num">3</div><div>Город B находится <b>западнее</b> города A, значит время там меньше: <b>15:00 − 5:00 = 10:00</b>.</div></div>
+      <p style="margin:8px 0 0;"><b>Ответ: 10:00.</b> <em>Это задача именно на местное солнечное время, а не на официальные часовые пояса.</em></p>
+    </div>
+
+    <!-- Калькулятор местного времени -->
+    <div class="calc-box">
+      <h3 style="margin-top:0; color:var(--primary);">Калькулятор местного солнечного времени</h3>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label>Долгота города A (°)</label>
+          <input type="number" id="c1-lamA" value="60" min="0" max="180" step="1">
+        </div>
+        <div class="calc-field">
+          <label>Полушарие A</label>
+          <select id="c1-hemA"><option value="1" selected>E (восточное)</option><option value="-1">W (западное)</option></select>
+        </div>
+        <div class="calc-field">
+          <label>Время в городе A</label>
+          <input type="time" id="c1-timeA" value="16:00">
+        </div>
+        <div class="calc-field">
+          <label>Долгота города B (°)</label>
+          <input type="number" id="c1-lamB" value="15" min="0" max="180" step="1">
+        </div>
+        <div class="calc-field">
+          <label>Полушарие B</label>
+          <select id="c1-hemB"><option value="1">E (восточное)</option><option value="-1" selected>W (западное)</option></select>
+        </div>
+      </div>
+      <button class="btn-check" onclick="calcLocalTime()">Рассчитать время в городе B</button>
+      <div class="calc-result" id="c1-res">Нажми «Рассчитать», чтобы увидеть пошаговое решение.</div>
+    </div>
+
+    <h3>Проверка понимания (кликни на вопрос)</h3>
+    <div id="check-t1"></div>
+
+    <!-- Самостоятельная задача 1 -->
+    <div class="quiz-item inline-quiz" id="ind-1">
+      <div class="quiz-q">Самостоятельная задача № 1</div>
+      <p>В городе A (долгота <b>60°E</b>) местное солнечное время составляет <b>16:00</b>. Определить местное солнечное время в городе B (долгота <b>15°W</b>). В каком городе Солнце раньше достигает верхней кульминации?</p>
+      <div class="num-row">
+        <label>Час в городе B (0–23):</label>
+        <input type="number" class="num-input" id="ind1-in" placeholder="например, 11" style="width:120px">
+        <button class="btn-check" onclick="checkInd1()">Проверить</button>
+        <button class="btn-ghost" onclick="toggleEl('ind1-sol')">Показать решение</button>
+      </div>
+      <div class="feedback" id="ind1-fb"></div>
+      <div class="collapsible-box" id="ind1-sol">
+        <b>Δλ = 60° + 15° = 75°</b> → <b>Δt = 75° / 15° = 5 часов</b>.<br>
+        Город B западнее города A → <b>16:00 − 5:00 = 11:00</b>.<br>
+        Солнце раньше достигает верхней кульминации в <b>городе A (60°E)</b>, так как он находится восточнее.
+      </div>
+    </div>
+
+    <div class="nav-next-row">
+      <button class="btn-next" onclick="openTab('tab2', document.querySelectorAll('.tab-btn')[1])">Далее: 2. Небесная сфера →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 2: CELESTIAL SPHERE ==================== -->
+<div id="tab2" class="tab-panel">
+  <div class="card">
+    <div class="block-banner">Блок I. Время и движение небесной сферы</div>
+    <h2>Тема 2. Obrót sfery niebieskiej — Вращение небесной сферы</h2>
+
+    <h3>2.1. Что такое небесная сфера?</h3>
+    <div class="def-box">
+      <strong>Небесная сфера</strong> <span class="pl-tag">sfera niebieska</span> — воображаемая сфера огромного радиуса, окружающая Землю, на внутреннюю поверхность которой мы условно проецируем звёзды, Солнце, Луну и планеты.
+    </div>
+    <p>На самом деле звёзды находятся на совершенно разных расстояниях от Земли, но для описания их видимого положения на небе удобно представлять их на одной сфере.</p>
+
+    <!-- ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ 2: НЕБЕСНАЯ СФЕРА И ШИРОТА -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Интерактивная модель 2. Небесная сфера и высота полюса (h<sub>полюса</sub> ≈ φ)</span>
+        <div>
+          <button class="lab-btn" id="cs-play-btn" onclick="toggleCsAnim()">Пауза</button>
+          <button class="lab-btn" onclick="setCsLat(0)">Экватор 0°</button>
+          <button class="lab-btn" onclick="setCsLat(51)">Вроцлав 51°N</button>
+          <button class="lab-btn" onclick="setCsLat(52)">Варшава 52°N</button>
+          <button class="lab-btn" onclick="setCsLat(60)">60°N</button>
+          <button class="lab-btn" onclick="setCsLat(90)">Полюс 90°N</button>
+        </div>
+      </div>
+      <canvas id="csCanvas" class="lab-canvas" width="900" height="380"></canvas>
+      <div class="lab-controls">
+        <span>Географическая широта наблюдателя φ: <b id="cs-lat-lbl">51° N</b></span>
+        <input type="range" id="cs-lat-slider" min="0" max="90" step="1" value="51" oninput="updateCsLat()">
+      </div>
+      <div class="lab-stats">
+        <div class="stat-pill">Высота Сев. полюса h<sub>P</sub><div class="val" id="cs-hp">51°</div></div>
+        <div class="stat-pill">Зенит / Надир<div class="val">+90° / −90°</div></div>
+        <div class="stat-pill">Характер суточных путей<div class="val" id="cs-mode">Наклонно к горизонту</div></div>
+        <div class="stat-pill">Околополярные звёзды<div class="val" id="cs-circ">δ ≥ 39°</div></div>
+      </div>
+      <div class="lab-note">Зелёные замкнутые окружности — <b>околополярные звёзды</b> (никогда не заходят за горизонт). Голубые дуги — восходящие и заходящие звёзды. Красная линия — <b>ось мира</b> (направлена к Северному небесному полюсу и почти к Полярной звезде).</div>
+    </div>
+
+    <h3>2.2. Почему небесная сфера вращается?</h3>
+    <div class="two-col">
+      <div>
+        <div class="def-box">
+          <strong>Реальное движение:</strong> Земля вращается вокруг своей оси <b>с запада на восток</b>.
+        </div>
+        <div class="def-box" style="background:#fff3e0; border-left-color:#f57c00;">
+          <strong>Видимое движение:</strong> Наблюдателю кажется, что небесная сфера вращается в противоположном направлении — <b>с востока на запад</b>. Это <b>видимое суточное движение небесной сферы</b>.
+        </div>
+        <ul>
+          <li>Солнце восходит на <b>востоке</b>;</li>
+          <li>движется по небосводу;</li>
+          <li>заходит на <b>западе</b>.</li>
+        </ul>
+      </div>
+      <div class="figure-card" style="margin:14px 0;">
+        <img src="../images/sun_seasonal_arcs.jpg" alt="Суточные дуги Солнца в разные сезоны: зима, весна, лето">
+        <div class="figure-caption"><b>Суточное движение Солнца по небесной сфере</b> в разные сезоны (зима, весна, лето).</div>
+      </div>
+    </div>
+
+    <h3>2.3. Небесные полюса и Полярная звезда</h3>
+    <p>Если мысленно продолжить ось вращения Земли до пересечения с небесной сферой, получим две точки:</p>
+    <ul>
+      <li><b>Северный небесный полюс</b> <span class="pl-tag">Północny biegun niebieski</span></li>
+      <li><b>Южный небесный полюс</b> <span class="pl-tag">Południowy biegun niebieski</span></li>
+    </ul>
+    <p>В Северном полушарии рядом с Северным небесным полюсом находится <b>Полярная звезда</b> <span class="pl-tag">Gwiazda Polarna</span>, поэтому остальные звёзды кажутся вращающимися вокруг неё. <em>Важно: Полярная звезда расположена очень близко к полюсу, но не точно на нём.</em></p>
+
+    <div class="figure-card">
+      <img src="../images/constellations_polaris_finder.jpg" alt="Поиск Полярной звезды по Большой Медведице (Мерак и Дубхе)">
+      <div class="figure-caption"><b>Как найти Полярную звезду (Gwiazda Polarna):</b> проведите прямую через две крайние звезды ковша Большой Медведицы (Мерак → Дубхе). Рядом видны Малая Медведица, Кассиопея и Летний треугольник (Вега, Денеб, Альтаир).</div>
+    </div>
+
+    <h3>2.4. Околополярные звёзды</h3>
+    <div class="def-box">
+      <strong>Околополярные звёзды</strong> <span class="pl-tag">gwiazdy okołobiegunowe</span> — звёзды, которые при наблюдении из данной местности <b>никогда не заходят за горизонт</b>. Они постоянно описывают полные окружности вокруг небесного полюса.
+    </div>
+    <p>Чем севернее находится наблюдатель в Северном полушарии (чем больше широта <b>φ</b>), тем больше звёзд становятся околополярными. Попробуй подвигать ползунок широты в модели выше!</p>
+
+    <h3>2.5. Зенит, надир, горизонт и горизонтальные координаты (A, h)</h3>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li><b>Зенит</b> <span class="pl-tag">zenit</span> — точка прямо над головой наблюдателя (<b>h = +90°</b>).</li>
+          <li><b>Надир</b> <span class="pl-tag">nadir</span> — точка прямо под ногами наблюдателя (<b>h = −90°</b>).</li>
+          <li><b>Горизонт</b> <span class="pl-tag">horyzont</span> — граница между видимой и невидимой частями небесной сферы (<b>h = 0°</b>).</li>
+        </ul>
+        <p>Положение объекта задают двумя горизонтальными координатами <span class="pl-tag">współrzędne horyzontalne</span>:</p>
+        <ul>
+          <li><b>Азимут <i>A</i></b> — угол вдоль горизонта от 0° до 360° (в астрономической конвенции OAJ: от юга S=0° по часовой стрелке: W=90°, N=180°, E=270° — важно указывать выбранную конвенцию!).</li>
+          <li><b>Высота <i>h</i></b> — угловое расстояние над плоскостью горизонта (от −90° до +90°).</li>
+        </ul>
+        <table>
+          <thead><tr><th>Положение объекта</th><th>Высота <i>h</i></th></tr></thead>
+          <tbody>
+            <tr><td>Зенит</td><td><b>+90°</b></td></tr>
+            <tr><td>Горизонт</td><td><b>0°</b></td></tr>
+            <tr><td>Надир</td><td><b>−90°</b></td></tr>
+          </tbody>
+        </table>
+        <div class="lab-controls" style="margin-top:8px;">
+          <span style="color:#37474f; font-weight:700;">Показать точку:</span>
+          <button class="lab-btn" onclick="setHorizPoint('zenith')">Зенит</button>
+          <button class="lab-btn" onclick="setHorizPoint('star')">Звезда (h=45°)</button>
+          <button class="lab-btn" onclick="setHorizPoint('horizon')">Горизонт</button>
+          <button class="lab-btn" onclick="setHorizPoint('nadir')">Надир</button>
+        </div>
+      </div>
+
+      <div class="figure-card" style="margin:6px 0; background:#0b132b; border-color:#283593;">
+        <svg id="horizSvg" viewBox="0 0 380 300" width="100%" aria-label="Схема зенит, надир, горизонт, азимут и высота">
+          <!-- Sphere -->
+          <circle cx="190" cy="150" r="115" fill="rgba(21,101,192,.15)" stroke="#64b5f6" stroke-width="1.6"/>
+          <!-- Horizon plane -->
+          <ellipse cx="190" cy="150" rx="115" ry="34" fill="rgba(76,175,80,.18)" stroke="#69f0ae" stroke-width="2"/>
+          <!-- Zenith-Nadir axis -->
+          <line x1="190" y1="35" x2="190" y2="265" stroke="#ffd54f" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <!-- Zenith & Nadir dots -->
+          <circle cx="190" cy="35" r="5" fill="#ffd54f"/>
+          <text x="190" y="23" text-anchor="middle" fill="#ffd54f" font-size="13" font-weight="700">Зенит (h = +90°)</text>
+          <circle cx="190" cy="265" r="5" fill="#ef9a9a"/>
+          <text x="190" y="286" text-anchor="middle" fill="#ef9a9a" font-size="13" font-weight="700">Надир (h = −90°)</text>
+          <!-- Cardinal points -->
+          <text x="190" y="199" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">S (юг)</text>
+          <text x="190" y="109" text-anchor="middle" fill="#b0bec5" font-size="11.5" font-weight="700">N (север)</text>
+          <text x="64" y="154" text-anchor="end" fill="#fff" font-size="12" font-weight="700">W</text>
+          <text x="316" y="154" text-anchor="start" fill="#fff" font-size="12" font-weight="700">E</text>
+          <!-- Observer -->
+          <circle cx="190" cy="150" r="5" fill="#fff"/>
+          <text x="172" y="145" fill="#cfd8dc" font-size="10.5">O</text>
+          <!-- Dynamic rays -->
+          <line id="hz-proj" x1="190" y1="150" x2="265" y2="170" stroke="#4fc3f7" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <line id="hz-ray" x1="190" y1="150" x2="265" y2="68" stroke="#ffb74d" stroke-width="2.4"/>
+          <line id="hz-vert" x1="265" y1="170" x2="265" y2="68" stroke="#ffb74d" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <!-- Angle label -->
+          <circle id="hz-obj" cx="265" cy="68" r="7" fill="#ffb300" stroke="#fff" stroke-width="1.5"/>
+          <text id="hz-obj-lbl" x="276" y="64" fill="#ffe082" font-size="12" font-weight="700">Звезда</text>
+          <text id="hz-coords-lbl" x="190" y="14" text-anchor="middle" fill="#80d8ff" font-size="11" font-weight="700"></text>
+          <text x="234" y="128" fill="#ffb74d" font-size="12" font-weight="700" id="hz-h-txt">h</text>
+          <text x="218" y="170" fill="#4fc3f7" font-size="11.5" font-weight="700" id="hz-a-txt">A</text>
+        </svg>
+        <div class="figure-caption" style="color:#cfd8dc;" id="hz-desc">Зелёная плоскость — <b>горизонт (h = 0°)</b>. Угол <b>h</b> отсчитывается вверх к зениту, угол <b>A</b> — вдоль горизонта.</div>
+      </div>
+    </div>
+
+    <h3>2.6. Высота Полярной звезды и географическая широта</h3>
+    <div class="formula-box green-f">
+      h<sub>полюса</sub> ≈ φ
+      <div class="label">Высота Северного небесного полюса над горизонтом приблизительно равна географической широте наблюдателя.</div>
+    </div>
+
+    <table>
+      <thead><tr><th>Место наблюдения</th><th>Широта φ</th><th>Высота небесного полюса h</th></tr></thead>
+      <tbody>
+        <tr><td>Экватор</td><td>0°</td><td><b>0°</b></td></tr>
+        <tr><td>Вроцлав</td><td>51° N</td><td><b>51°</b></td></tr>
+        <tr><td>Варшава</td><td>52° N</td><td><b>52°</b></td></tr>
+        <tr><td>Северный полюс</td><td>90° N</td><td><b>90°</b></td></tr>
+      </tbody>
+    </table>
+
+    <div class="solved-box">
+      <div class="solved-badge">Пример 2</div>
+      <p>Наблюдатель находится на широте <b>48° N</b>. На какой высоте над горизонтом он увидит Северный небесный полюс?<br>
+      По правилу <b>h ≈ φ</b> получаем: <b>h ≈ 48°</b>.</p>
+    </div>
+
+    <h3>2.7. Реальная олимпиадная задача: наблюдение ISS (OAJ 2026)</h3>
+    <div class="oaj-box">
+      <div class="oaj-badge">OAJ • II этап • 16 января 2026 • Задача 2</div>
+      <div class="two-col">
+        <div>
+          <p><b>Условие (пункт c):</b> Международная космическая станция (ISS) находится точно <b>в зените</b> наблюдателя (широта φ = −20°, долгота λ = +40°). Определить её горизонтальные координаты <b>(A, h)</b>.</p>
+          <div class="step-line"><div class="step-num">1</div><div>Поскольку станция находится прямо в зените, её высота равна <b>h = 90°</b>.</div></div>
+          <div class="step-line"><div class="step-num">2</div><div><b>Азимут определить невозможно</b>, потому что направление прямо вверх не имеет проекции на плоскость горизонта (все направления ведут к горизонту одинаково).</div></div>
+          <div class="formula-box purple-f" style="font-size:19px; padding:12px;">
+            (A, h) = (−, 90°)
+          </div>
+          <p style="font-size:14px; color:#4a148c;"><em>Примечание из официального решения (пункт a):</em> если другой наблюдатель видит ISS на горизонте на расстоянии <b>d = 2319 км</b>, то по теореме Пифагора высота станции равна <b>H = √(R⊕² + d²) − R⊕ = 409 км</b>.</p>
+        </div>
+        <div class="figure-card" style="margin:0;">
+          <img src="img/oaj_iss_2026.png" alt="Официальная схема задачи OAJ 2026 про наблюдение ISS над горизонтом">
+          <div class="figure-caption"><b>Официальный чертёж OAJ 2026 (Задача 2):</b> прямоугольный треугольник с наблюдателем O, центром Земли S и станцией ISS на горизонте (расстояние <i>d</i>, радиус Земли <i>R⊕</i>, высота <i>H</i>).</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Проверка понимания (кликни на вопрос)</h3>
+    <div id="check-t2"></div>
+
+    <!-- Самостоятельная задача 2 -->
+    <div class="quiz-item inline-quiz" id="ind-2">
+      <div class="quiz-q">Самостоятельная задача № 2</div>
+      <p>Наблюдатель находится на географической широте <b>60° N</b>.<br>
+      а) На какой высоте находится Северный небесный полюс? &nbsp;б) Как изменится его высота, если переместиться на 30° N? &nbsp;в) Что будет на экваторе? &nbsp;г) Почему на Северном полюсе звёзды описывают окружности, параллельные горизонту?</p>
+      <div class="num-row">
+        <label>Высота полюса на 60° N (°):</label>
+        <input type="number" class="num-input" id="ind2-in" placeholder="градусы" style="width:120px">
+        <button class="btn-check" onclick="checkInd2()">Проверить</button>
+        <button class="btn-ghost" onclick="toggleEl('ind2-sol')">Показать полный ответ</button>
+      </div>
+      <div class="feedback" id="ind2-fb"></div>
+      <div class="collapsible-box" id="ind2-sol">
+        а) <b>h ≈ 60°</b>. &nbsp;б) Уменьшится до <b>30°</b> (опустится на 30°). &nbsp;в) На экваторе (φ = 0°) полюс лежит прямо <b>на горизонте (h = 0°)</b>. &nbsp;г) На Северном полюсе (φ = 90°) ось вращения Земли вертикальна (полюс совпадает с зенитом), поэтому все суточные круги звёзд параллельны горизонту.
+      </div>
+    </div>
+
+    <div class="nav-next-row">
+      <button class="btn-next" onclick="openTab('tab3', document.querySelectorAll('.tab-btn')[2])">Далее: 3. Обратные квадраты →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 3: INVERSE SQUARE LAW ==================== -->
+<div id="tab3" class="tab-panel">
+  <div class="card">
+    <div class="block-banner">Блок II. Излучение и яркость звёзд</div>
+    <h2>Тема 3. Zależność natężenia promieniowania i odległości od źródła</h2>
+    <p style="font-size:15px; color:var(--muted); margin-top:-8px;">Зависимость интенсивности излучения от расстояния до источника</p>
+
+    <h3>3.1. Почему интенсивность излучения уменьшается с расстоянием?</h3>
+    <p>Представим лампу, которая излучает свет одинаково во всех направлениях (<b>изотропный источник</b>). Чем дальше мы отходим от неё, тем слабее освещение — потому что <b>одна и та же энергия распределяется по всё большей площади сферы</b>:</p>
+    <div class="formula-box">
+      S = 4πr²
+      <div class="label">Площадь поверхности сферы пропорциональна квадрату радиуса <i>r</i>.</div>
+    </div>
+
+    <!-- ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ 3: ЗАКОН ОБРАТНЫХ КВАДРАТОВ -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Интерактивная модель 3. Расширение светового конуса и закон обратных квадратов</span>
+        <div>
+          <button class="lab-btn" onclick="setIsqR(1)">r = 1</button>
+          <button class="lab-btn" onclick="setIsqR(2)">r = 2</button>
+          <button class="lab-btn" onclick="setIsqR(3)">r = 3</button>
+          <button class="lab-btn" onclick="setIsqR(4)">r = 4</button>
+          <button class="lab-btn" onclick="setIsqR(5)">r = 5</button>
+        </div>
+      </div>
+      <canvas id="isqCanvas" class="lab-canvas" width="900" height="310"></canvas>
+      <div class="lab-controls">
+        <span>Расстояние от источника r: <b id="isq-r-lbl">2 м</b></span>
+        <input type="range" id="isq-r-slider" min="1" max="5" step="0.1" value="2" oninput="updateIsq()">
+      </div>
+      <div class="lab-stats">
+        <div class="stat-pill">Площадь участка S ~ r²<div class="val" id="isq-area">4,00 × S₀</div></div>
+        <div class="stat-pill">Интенсивность I (если при 1 м = 100)<div class="val" id="isq-i">25,00</div></div>
+        <div class="stat-pill">Во сколько раз слабее<div class="val" id="isq-weak">в 4,00 раза</div></div>
+      </div>
+    </div>
+
+    <h3>3.2. Закон обратных квадратов</h3>
+    <div class="two-col">
+      <div class="formula-box orange">
+        I = <span class="frac"><span class="num">P</span><span class="den">4πr²</span></span> &nbsp;⇒&nbsp; I ~ <span class="frac"><span class="num">1</span><span class="den">r²</span></span>
+        <div class="label"><i>I</i> — интенсивность, <i>P</i> — мощность источника, <i>r</i> — расстояние</div>
+      </div>
+      <div class="formula-box green-f">
+        <span class="frac"><span class="num">I₁</span><span class="den">I₂</span></span> = <span class="frac"><span class="num">r₂²</span><span class="den">r₁²</span></span>
+        <div class="label">Удобная формула для сравнения интенсивностей в двух точках</div>
+      </div>
+    </div>
+
+    <h3>3.3. Как изменяется интенсивность?</h3>
+    <table>
+      <thead><tr><th>Расстояние <i>r</i></th><th>Площадь сферы</th><th>Интенсивность <i>I</i> (при 1 м = 100)</th><th>Ослабление</th></tr></thead>
+      <tbody>
+        <tr><td>1 м</td><td>S₀</td><td><b>100</b></td><td>в 1 раз</td></tr>
+        <tr><td>2 м</td><td>4 S₀</td><td><b>25</b></td><td>в <b>4</b> раза</td></tr>
+        <tr><td>3 м</td><td>9 S₀</td><td><b>11,11</b></td><td>в <b>9</b> раз</td></tr>
+        <tr><td>4 м</td><td>16 S₀</td><td><b>6,25</b></td><td>в <b>16</b> раз</td></tr>
+        <tr><td>5 м</td><td>25 S₀</td><td><b>4</b></td><td>в <b>25</b> раз</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.4. Светимость и поток излучения</h3>
+    <div class="two-col">
+      <div class="def-box">
+        <strong>Светимость <i>L</i></strong> <span class="pl-tag">jasność absolutna / moc</span> (<i>Luminosity</i>)<br>
+        Полная мощность излучения звезды — вся энергия за 1 секунду. Измеряется в <b>ваттах (Вт)</b>. Характеризует <b>сам источник</b>.
+      </div>
+      <div class="def-box" style="background:#e8f5e9; border-left-color:#2e7d32;">
+        <strong>Поток излучения <i>F</i></strong> <span class="pl-tag">strumień promieniowania</span> (<i>Flux</i>)<br>
+        Энергия через 1 м² за 1 с на расстоянии <i>r</i>:<br>
+        <b>F = L / (4πr²)</b>. Характеризует свет, <b>достигающий наблюдателя</b>.
+      </div>
+    </div>
+
+    <div class="solved-box">
+      <div class="solved-badge">Пример 3</div>
+      <p>Две звезды имеют одинаковую светимость <i>L</i>. Первая находится на расстоянии <b>10 световых лет</b>, вторая — на расстоянии <b>20 световых лет</b>. Какая звезда кажется ярче и во сколько раз?</p>
+      <p style="margin:6px 0 0;"><b>F₁ / F₂ = r₂² / r₁² = 20² / 10² = 400 / 100 = 4.</b><br>Ответ: первая звезда кажется в <b>4 раза ярче</b> второй.</p>
+    </div>
+
+    <h3>3.5. Реальная олимпиадная задача: спутники OneWeb (OAJ 2025)</h3>
+    <div class="oaj-box">
+      <div class="oaj-badge">OAJ • II этап • 8 января 2025 • Задача 2</div>
+      <div class="two-col">
+        <div>
+          <p><b>Условие:</b> Спутники OneWeb движутся по почти круговым орбитам на высоте <b>h = 980 км</b> над Землёй (<i>R</i> = 6371 км). Сравните мощность/интенсивность сигнала в зените (<i>I₁</i>) и над горизонтом (<i>I₂</i>). Спутник излучает изотропно, атмосферой пренебречь. Найти <b>I₁ / I₂</b>.</p>
+          <div class="step-line"><div class="step-num">1</div><div>В зените расстояние равно высоте орбиты: <b>d₁ = 980 км</b>.</div></div>
+          <div class="step-line"><div class="step-num">2</div><div>Линия на горизонт касается Земли → прямоугольный треугольник <i>SOH</i> (прямой угол при наблюдателе <i>O</i>):<br>
+            <b>R² + d₂² = (R + h)²</b><br>
+            <b>d₂ = √((6371 + 980)² − 6371²) = √(7351² − 6371²) ≈ 3667 км</b>.</div></div>
+          <div class="step-line"><div class="step-num">3</div><div>Применяем закон обратных квадратов:<br>
+            <b>I₁ / I₂ = d₂² / d₁² = 3667² / 980² ≈ 14</b>.</div></div>
+          <div class="tip-box" style="margin:10px 0 0;"><b>Ответ:</b> сигнал из зенита примерно в <b>14 раз</b> интенсивнее! Обратите внимание: нельзя делить 3667 на 980 — нужно <b>возводить в квадрат</b>!</div>
+        </div>
+        <div class="figure-card" style="margin:0;">
+          <img src="img/oaj_oneweb_2025.png" alt="Официальная схема орбиты спутника OneWeb из решения OAJ 2025">
+          <div class="figure-caption"><b>Официальный чертёж OAJ 2025 (Задача 2):</b> красный круг — орбита OneWeb, чёрный — Земля, прямая <i>k</i> — горизонт, <i>y</i> = <i>d₁</i> = 980 км (в зените Z), <i>x</i> = <i>d₂</i> (на горизонте H).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ 4: МОДЕЛЬ ONEWEB / СПУТНИК -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Интерактивная модель 4. Спутник в зените vs над горизонтом</span>
+        <div>
+          <button class="lab-btn" onclick="setSatH(400)">Задача 4 (400 км)</button>
+          <button class="lab-btn" onclick="setSatH(500)">Задача 3 (500 км)</button>
+          <button class="lab-btn active" onclick="setSatH(980)">OneWeb (980 км)</button>
+        </div>
+      </div>
+      <canvas id="satCanvas" class="lab-canvas" width="900" height="310"></canvas>
+      <div class="lab-controls">
+        <span>Высота орбиты h: <b id="sat-h-lbl">980 км</b></span>
+        <input type="range" id="sat-h-slider" min="300" max="2000" step="10" value="980" oninput="updateSat()">
+      </div>
+      <div class="lab-stats">
+        <div class="stat-pill">В зените d₁ = h<div class="val" id="sat-d1">980 км</div></div>
+        <div class="stat-pill">На горизонте d₂<div class="val" id="sat-d2">3667 км</div></div>
+        <div class="stat-pill">Отношение расстояний d₂/d₁<div class="val" id="sat-dr">3,74×</div></div>
+        <div class="stat-pill">Отношение интенсивностей I₁/I₂<div class="val" id="sat-ir">14,0×</div></div>
+      </div>
+    </div>
+
+    <h3>Проверка понимания (кликни на вопрос)</h3>
+    <div id="check-t3"></div>
+
+    <!-- Самостоятельная задача 3 -->
+    <div class="quiz-item inline-quiz" id="ind-3">
+      <div class="quiz-q">Самостоятельная задача № 3</div>
+      <p>Спутник находится на высоте <b>h = 500 км</b> над поверхностью Земли (<i>R</i> = 6371 км). Найдите расстояние до спутника в зените <i>d₁</i>, над горизонтом <i>d₂</i> и отношение интенсивностей сигналов <b>I₁ / I₂</b>.</p>
+      <div class="num-row">
+        <label>Отношение I₁ / I₂:</label>
+        <input type="number" class="num-input" id="ind3-in" step="0.1" placeholder="например, 26.5">
+        <button class="btn-check" onclick="checkInd3()">Проверить</button>
+        <button class="btn-ghost" onclick="toggleEl('ind3-sol')">Показать решение</button>
+      </div>
+      <div class="feedback" id="ind3-fb"></div>
+      <div class="collapsible-box" id="ind3-sol">
+        1) В зените: <b>d₁ = 500 км</b>.<br>
+        2) Над горизонтом: <b>d₂ = √((6371 + 500)² − 6371²) = √(6871² − 6371²) = √6621000 ≈ 2573 км</b>.<br>
+        3) <b>I₁ / I₂ = d₂² / d₁² = 6 621 000 / 250 000 ≈ 26,5</b>.<br>
+        Чем ниже орбита, тем сильнее контраст между расстоянием в зените и над горизонтом!
+      </div>
+    </div>
+
+    <div class="nav-next-row">
+      <button class="btn-next" onclick="openTab('tab4', document.querySelectorAll('.tab-btn')[3])">Далее: 4. Шкала magnitudo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 4: MAGNITUDO SCALE ==================== -->
+<div id="tab4" class="tab-panel">
+  <div class="card">
+    <div class="block-banner">Блок II. Излучение и яркость звёзд</div>
+    <h2>Тема 4. Miara jasności obserwowanej gwiazd, skala magnitudo</h2>
+    <p style="font-size:15px; color:var(--muted); margin-top:-8px;">Наблюдаемая яркость звёзд и шкала звёздных величин</p>
+
+    <h3>4.1. Как астрономы измеряют яркость звёзд?</h3>
+    <p>Для количественного сравнения видимой яркости звёзд используется шкала звёздных величин — <b>magnitudo</b> <span class="pl-tag">wielkość gwiazdowa</span>, обозначается буквой <b><i>m</i></b>.</p>
+
+    <h3>4.2. История шкалы (Гиппарх)</h3>
+    <p>Древнегреческий астроном <b>Гиппарх</b> разделил видимые звёзды на шесть групп: <b>1-я величина</b> — самые яркие, <b>2-я, 3-я, 4-я, 5-я</b> — постепенно слабее, <b>6-я величина</b> — самые слабые звёзды, видимые невооружённым глазом. Позже шкалу уточнили математически.</p>
+
+    <h3>4.3. Главное правило шкалы magnitudo</h3>
+    <div class="warn-box">
+      <strong>Направление шкалы ОБРАТНОЕ!</strong><br>
+      Чем <b>МЕНЬШЕ</b> значение <i>m</i>, тем <b>ЯРЧЕ</b> объект. Отрицательные числа означают <b>очень яркие</b> небесные тела!
+    </div>
+
+    <!-- SVG-линейка яркостей -->
+    <div class="figure-card" style="background:#0b132b; border-color:#283593;">
+      <svg viewBox="0 0 880 165" width="100%" aria-label="Шкала видимых звёздных величин от Солнца до предела невооружённого глаза и телескопа">
+        <defs>
+          <linearGradient id="magGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ffd54f"/>
+            <stop offset="40%" stop-color="#90caf9"/>
+            <stop offset="100%" stop-color="#283593"/>
+          </linearGradient>
+        </defs>
+        <text x="20" y="24" fill="#ffd54f" font-size="13" font-weight="700">← ЯРЧЕ (меньше m)</text>
+        <text x="860" y="24" text-anchor="end" fill="#90caf9" font-size="13" font-weight="700">СЛАБЕЕ (больше m) →</text>
+        <rect x="30" y="76" width="820" height="8" rx="4" fill="url(#magGrad)"/>
+        <!-- Markers spaced conceptually for clarity -->
+        <g font-size="11.5" text-anchor="middle">
+          <circle cx="55" cy="80" r="14" fill="#ffd54f"/>
+          <text x="55" y="54" fill="#fff" font-weight="700">Солнце</text>
+          <text x="55" y="114" fill="#ffd54f" font-weight="700">−26,7ᵐ</text>
+
+          <circle cx="195" cy="80" r="10" fill="#e0f2fe"/>
+          <text x="195" y="54" fill="#fff" font-weight="700">Полная Луна</text>
+          <text x="195" y="114" fill="#bae6fd" font-weight="700">−12,7ᵐ</text>
+
+          <circle cx="330" cy="80" r="7.5" fill="#fff9c4"/>
+          <text x="330" y="54" fill="#fff" font-weight="700">Венера (макс.)</text>
+          <text x="330" y="114" fill="#fff59d" font-weight="700">≈ −4,6ᵐ</text>
+
+          <circle cx="445" cy="80" r="6" fill="#bbdefb"/>
+          <text x="445" y="54" fill="#fff" font-weight="700">Сириус</text>
+          <text x="445" y="114" fill="#90caf9" font-weight="700">−1,46ᵐ</text>
+
+          <circle cx="545" cy="80" r="5" fill="#e3f2fd"/>
+          <text x="545" y="54" fill="#fff" font-weight="700">Вега</text>
+          <text x="545" y="114" fill="#90caf9" font-weight="700">≈ 0ᵐ</text>
+
+          <circle cx="640" cy="80" r="4.2" fill="#e3f2fd"/>
+          <text x="640" y="54" fill="#fff" font-weight="700">Полярная</text>
+          <text x="640" y="114" fill="#90caf9" font-weight="700">≈ +2ᵐ</text>
+
+          <circle cx="740" cy="80" r="3.2" fill="#b0bec5"/>
+          <text x="740" y="54" fill="#cfd8dc" font-weight="700">Предел глаза</text>
+          <text x="740" y="114" fill="#b0bec5" font-weight="700">+6ᵐ</text>
+
+          <circle cx="835" cy="80" r="2.5" fill="#90a4ae"/>
+          <text x="835" y="54" fill="#cfd8dc" font-weight="700">OAJ транзит</text>
+          <text x="835" y="114" fill="#b0bec5" font-weight="700">+14,71ᵐ</text>
+        </g>
+        <text x="440" y="146" text-anchor="middle" fill="#b0bec5" font-size="11.5">(Схематическая ось: каждое изменение на 5ᵐ означает изменение яркости в 100 раз!)</text>
+      </svg>
+    </div>
+
+    <div class="two-col">
+      <table>
+        <thead><tr><th>Значение <i>m</i></th><th>Яркость объекта</th></tr></thead>
+        <tbody>
+          <tr><td>−10 / −5</td><td>Очень яркий объект</td></tr>
+          <tr><td>−1</td><td>Яркий объект</td></tr>
+          <tr><td>0</td><td>Яркая звезда (Вега)</td></tr>
+          <tr><td>+1</td><td>Достаточно яркая звезда</td></tr>
+          <tr><td>+3</td><td>Более слабая звезда</td></tr>
+          <tr><td>+5</td><td>Слабая звезда</td></tr>
+          <tr><td>+6</td><td>Предел видимости невооружённым глазом</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Разница величин Δm</th><th>Отношение яркостей F₁/F₂</th></tr></thead>
+        <tbody>
+          <tr><td><b>1</b></td><td><b>2,512</b></td></tr>
+          <tr><td><b>2</b></td><td><b>6,31</b></td></tr>
+          <tr><td><b>3</b></td><td><b>15,85</b></td></tr>
+          <tr><td><b>4</b></td><td><b>39,81</b></td></tr>
+          <tr><td><b>5</b></td><td><b>100</b></td></tr>
+          <tr><td>10</td><td>10 000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.4. Логарифмическая шкала и уравнение Погсона</h3>
+    <div class="formula-box purple-f">
+      m₂ − m₁ = −2,5 · log₁₀<span class="frac"><span class="num">F₂</span><span class="den">F₁</span></span>
+      <div class="label">Уравнение Погсона связывает разницу звёздных величин и отношение потоков излучения.</div>
+    </div>
+    <p>Если поток уменьшается (<code>F₂/F₁ &lt; 1</code>), то логарифм отрицательный, минус на минус даёт плюс, и <b>m₂ − m₁ &gt; 0</b>: звёздная величина <b>увеличивается</b>, а звезда визуально становится <b>слабее</b>.</p>
+
+    <!-- ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ 5: КАЛЬКУЛЯТОР ПОГСОНА -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Интерактивная модель 5. Сравнение двух звёзд (уравнение Погсона)</span>
+        <div>
+          <button class="lab-btn" onclick="setMagPair(1, 6)">1ᵐ и 6ᵐ (×100)</button>
+          <button class="lab-btn" onclick="setMagPair(-1.46, 0)">Сириус и Вега</button>
+          <button class="lab-btn" onclick="setMagPair(2, 6)">Полярная и предел</button>
+          <button class="lab-btn" onclick="setMagPair(14.71, 14.72)">Транзит OAJ</button>
+        </div>
+      </div>
+      <div class="star-compare">
+        <div class="star-node">
+          <div class="star-orb-wrap"><div class="star-orb" id="orb-a"></div></div>
+          <div style="font-weight:700; color:#ffd54f;">Звезда 1: <span id="mag-a-disp">1,00ᵐ</span></div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:13px; color:#b0bec5;">Разница Δm = m₂ − m₁</div>
+          <div style="font-size:24px; font-weight:800; color:#80d8ff;" id="mag-diff-disp">+5,00ᵐ</div>
+          <div style="font-size:14px; color:#69f0ae; font-weight:700;" id="mag-ratio-disp">Звезда 1 ярче в 100,0 раза</div>
+        </div>
+        <div class="star-node">
+          <div class="star-orb-wrap"><div class="star-orb" id="orb-b"></div></div>
+          <div style="font-weight:700; color:#90caf9;">Звезда 2: <span id="mag-b-disp">6,00ᵐ</span></div>
+        </div>
+      </div>
+      <div class="lab-controls">
+        <span>m₁:</span>
+        <input type="range" id="mag-a-slider" min="-5" max="16" step="0.01" value="1" oninput="updateMagLab()">
+        <span>m₂:</span>
+        <input type="range" id="mag-b-slider" min="-5" max="16" step="0.01" value="6" oninput="updateMagLab()">
+      </div>
+      <div class="lab-note">Отношение потоков рассчитывается по обратной формуле Погсона: <b>F₁ / F₂ = 10<sup>0,4 · (m₂ − m₁)</sup> ≈ 2,512<sup>Δm</sup></b>. (Диаметр кружков условен — чтобы наглядно показать, какая звезда ярче.)</div>
+    </div>
+
+    <div class="solved-box">
+      <div class="solved-badge">Пример 4</div>
+      <p>Даны три звезды: <b>A (+2ᵐ)</b>, <b>B (+4ᵐ)</b>, <b>C (−1ᵐ)</b>. Расположите их по уменьшению яркости.<br>
+      Чем меньше число, тем ярче звезда: <b>−1 &lt; +2 &lt; +4</b> &nbsp;⇒&nbsp; <b>C &gt; A &gt; B</b>. Самая яркая — <b>C</b>, самая слабая — <b>B</b>.</p>
+    </div>
+
+    <h3>4.5. Наблюдаемая (m) и абсолютная (M) звёздная величина</h3>
+    <div class="two-col">
+      <div class="def-box">
+        <strong>Наблюдаемая <i>m</i></strong> (<i>Apparent magnitude</i>)<br>
+        Насколько яркой звезда кажется с Земли. Зависит от:
+        <ul style="margin:6px 0 0;"><li>собственной светимости;</li><li>расстояния до звезды;</li><li>поглощения света на пути.</li></ul>
+      </div>
+      <div class="def-box" style="background:#f3e5f5; border-left-color:#8e24aa;">
+        <strong>Абсолютная <i>M</i></strong> (<i>Absolute magnitude</i>)<br>
+        Звёздная величина, которую звезда имела бы на стандартном расстоянии <b>10 парсек</b>. Позволяет сравнивать собственную мощность звёзд.
+      </div>
+    </div>
+    <p><em>Пример 5:</em> Звезда А очень мощная, но далеко; звезда Б слабее, но близко. Звезда Б может казаться ярче! Поэтому по одной наблюдаемой величине <i>m</i> нельзя напрямую узнать собственную светимость звезды.</p>
+
+    <h3>4.6. Реальная олимпиадная задача: транзит экзопланеты (OAJ 2025)</h3>
+    <div class="oaj-box">
+      <div class="oaj-badge">OAJ • II этап • 8 января 2025 • Задача 4</div>
+      <p><b>Транзит</b> — прохождение планеты перед диском звезды относительно наблюдателя. Часть света перекрывается, поэтому поток излучения уменьшается, а затем возвращается к норме.</p>
+      <div class="two-col">
+        <div class="figure-card" style="margin:8px 0;">
+          <img src="img/oaj_transit_contacts.png" alt="Схема 4 контактов транзита экзопланеты (OAJ 2025)">
+          <div class="figure-caption"><b>Контакты 1–4</b> (официальная схема OAJ 2025): касания диска планеты с диском звезды.</div>
+        </div>
+        <div class="figure-card" style="margin:8px 0;">
+          <img src="img/oaj_transit_curve.png" alt="Кривая блеска транзита экзопланеты (OAJ 2025)">
+          <div class="figure-caption"><b>Кривая блеска I / I₀</b> от времени <i>t</i>: минимум около <b>0,99</b> (спад на 1%).</div>
+        </div>
+      </div>
+      <div class="step-line"><div class="step-num">1</div><div>По графику минимальное отношение интенсивностей: <b>F₂ / F₁ = 0,99</b> (поток составил 99% исходного).</div></div>
+      <div class="step-line"><div class="step-num">2</div><div>Уравнение Погсона: <b>m₂ − m₁ = −2,5 · log₁₀(0,99) ≈ 0,0109 ≈ 0,01ᵐ</b>.</div></div>
+      <div class="step-line"><div class="step-num">3</div><div>Звезда стала тусклее → звёздная величина <b>увеличилась</b>: <b>m₂ = 14,71ᵐ + 0,01ᵐ = 14,72ᵐ</b>.</div></div>
+      <div class="warn-box" style="margin:10px 0 0;"><b>Важно:</b> уменьшение потока на <b>1%</b> и увеличение звёздной величины на <b>0,01ᵐ</b> — это разные физические величины! Для малых спадов они численно близки (т. к. 2,5/ln 10 ≈ 1,086), но переходить между ними нужно по логарифмической формуле Погсона.</div>
+    </div>
+
+    <!-- ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ 6: СИМУЛЯТОР ТРАНЗИТА ЭКЗОПЛАНЕТЫ -->
+    <div class="lab-box">
+      <div class="lab-title">
+        <span>Интерактивная модель 6. Симулятор транзита экзопланеты</span>
+        <div>
+          <button class="lab-btn" id="tr-play-btn" onclick="toggleTrAnim()">Пауза</button>
+          <button class="lab-btn" onclick="setTrRatio(0.05)">Малая (r/R = 0,05)</button>
+          <button class="lab-btn active" onclick="setTrRatio(0.10)">OAJ 2025 (r/R = 0,10)</button>
+          <button class="lab-btn" onclick="setTrRatio(0.25)">Гигант (r/R = 0,25)</button>
+        </div>
+      </div>
+      <canvas id="trCanvas" class="lab-canvas" width="900" height="270"></canvas>
+      <div class="lab-controls">
+        <span>Отношение радиусов r/R: <b id="tr-rr-lbl">0,10</b></span>
+        <input type="range" id="tr-rr-slider" min="0.04" max="0.30" step="0.01" value="0.10" oninput="updateTrParams()">
+      </div>
+      <div class="lab-stats">
+        <div class="stat-pill">Глубина транзита (r/R)²<div class="val" id="tr-depth">1,00%</div></div>
+        <div class="stat-pill">Минимум I<sub>min</sub> / I₀<div class="val" id="tr-imin">0,9900</div></div>
+        <div class="stat-pill">Изменение Δm (Погсон)<div class="val" id="tr-dm">+0,0109ᵐ</div></div>
+        <div class="stat-pill">Если до m₁ = 14,71ᵐ<div class="val" id="tr-m2">14,721ᵐ</div></div>
+      </div>
+    </div>
+
+    <h3>Проверка понимания (кликни на вопрос)</h3>
+    <div id="check-t4"></div>
+
+    <!-- Самостоятельная задача 4 -->
+    <div class="quiz-item inline-quiz" id="ind-4">
+      <div class="quiz-q">Самостоятельная задача № 4</div>
+      <p>Даны четыре звезды: <b>A (+2,5ᵐ)</b>, <b>B (−0,5ᵐ)</b>, <b>C (+4,0ᵐ)</b>, <b>D (+1,0ᵐ)</b>.<br>
+      Выберите правильный порядок звёзд <b>по уменьшению яркости</b> (от самой яркой к самой слабой):</p>
+      <div class="quiz-opts" id="ind4-opts">
+        <button class="opt-btn" onclick="checkInd4(0, this)"><span class="opt-letter">А</span>C → A → D → B</button>
+        <button class="opt-btn" onclick="checkInd4(1, this)"><span class="opt-letter">Б</span>B → D → A → C</button>
+        <button class="opt-btn" onclick="checkInd4(2, this)"><span class="opt-letter">В</span>D → A → C → B</button>
+        <button class="opt-btn" onclick="checkInd4(3, this)"><span class="opt-letter">Г</span>B → A → D → C</button>
+      </div>
+      <div class="feedback" id="ind4-fb"></div>
+    </div>
+
+    <div class="nav-next-row">
+      <button class="btn-next" onclick="openTab('tab5', document.querySelectorAll('.tab-btn')[4])">Далее: 5. Задачи и тест →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 5: PRACTICE & QUIZ ==================== -->
+<div id="tab5" class="tab-panel">
+  <div class="card">
+    <div class="block-banner">Блок III. Закрепление и самостоятельная работа</div>
+    <h2>Самостоятельные олимпиадные задачи (№ 1–6)</h2>
+    <p>Задачи составлены по стилю OAJ: сначала выберите физический закон и запишите решение, затем проверьте числовой ответ и откройте полный разбор.</p>
+
+    <!-- Задача 1 -->
+    <div class="quiz-item inline-quiz" id="pr-1">
+      <div class="quiz-q">Задача 1. Часовые пояса</div>
+      <p>Город A расположен на долготе <b>45°E</b>, город B — на долготе <b>30°W</b>. В городе A местное солнечное время <b>14:00</b>. Определить местное солнечное время в городе B и объяснить, нужно ли прибавлять или вычитать разницу.</p>
+      <div class="num-row">
+        <label>Час в городе B (0–23):</label>
+        <input type="number" class="num-input" id="pr1-in" placeholder="например, 9" style="width:120px">
+        <button class="btn-check" onclick="checkNumTask('pr1', 9, 0.05, 'Верно! Δλ = 45° + 30° = 75°, Δt = 5 ч. Город B западнее, поэтому 14:00 − 5 = 09:00.', 'Подсказка: разные полушария — складываем долготы (75°), делим на 15° (5 ч), вычитаем из 14:00.')">Проверить</button>
+        <button class="btn-ghost" onclick="toggleEl('pr1-sol')">Решение</button>
+      </div>
+      <div class="feedback" id="pr1-fb"></div>
+      <div class="collapsible-box" id="pr1-sol"><b>Δλ = 45° + 30° = 75°</b> → <b>Δt = 75 / 15 = 5 ч</b>. Город B находится западнее → вычитаем: <b>14:00 − 5 = 09:00</b>.</div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="quiz-item inline-quiz" id="pr-2">
+      <div class="quiz-q">Задача 2. Вращение небесной сферы</div>
+      <p>Наблюдатель находится на широте <b>52° N</b>. Определите: а) высоту Северного небесного полюса; б) приблизительную высоту Полярной звезды; в) высоту Полярной звезды при перемещении на <b>65° N</b>; г) почему звёзды кажутся вращающимися вокруг Полярной звезды.</p>
+      <div class="num-row">
+        <label>Высота на 65° N (°):</label>
+        <input type="number" class="num-input" id="pr2-in" placeholder="градусы" style="width:120px">
+        <button class="btn-check" onclick="checkNumTask('pr2', 65, 0.5, 'Верно! По правилу h ≈ φ на широте 65°N высота составит ≈ 65°.', 'Вспомните правило: h_полюса ≈ φ.')">Проверить</button>
+        <button class="btn-ghost" onclick="toggleEl('pr2-sol')">Решение</button>
+      </div>
+      <div class="feedback" id="pr2-fb"></div>
+      <div class="collapsible-box" id="pr2-sol">По правилу <b>h ≈ φ</b>: а) <b>52°</b>; б) ≈ <b>52°</b>; в) ≈ <b>65°</b>; г) из-за вращения Земли с запада на восток небесная сфера кажется вращающейся с востока на запад вокруг оси мира, рядом с которой расположена Полярная звезда.</div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="quiz-item inline-quiz" id="pr-3">
+      <div class="quiz-q">Задача 3. Закон обратных квадратов</div>
+      <p>Две одинаковые точечные лампы (изотропные) находятся на расстояниях <b>2 м</b> и <b>6 м</b> от наблюдателя. Во сколько раз интенсивность излучения первой лампы больше интенсивности второй?</p>
+      <div class="num-row">
+        <label>I₁ / I₂ =</label>
+        <input type="number" class="num-input" id="pr3-in" placeholder="число" style="width:120px">
+        <button class="btn-check" onclick="checkNumTask('pr3', 9, 0.05, 'Верно! I₁/I₂ = r₂²/r₁² = 6²/2² = 36/4 = 9.', 'Не забудьте возвести отношение расстояний (6/2 = 3) в квадрат!')">Проверить</button>
+        <button class="btn-ghost" onclick="toggleEl('pr3-sol')">Решение</button>
+      </div>
+      <div class="feedback" id="pr3-fb"></div>
+      <div class="collapsible-box" id="pr3-sol"><b>I₁ / I₂ = r₂² / r₁² = 6² / 2² = 36 / 4 = 9</b>. Первая лампа освещает наблюдателя в <b>9 раз</b> интенсивнее.</div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="quiz-item inline-quiz" id="pr-4">
+      <div class="quiz-q">Задача 4. Спутник на высоте 400 км</div>
+      <p>Спутник находится на высоте <b>400 км</b> над поверхностью Земли (<i>R</i> = 6371 км). В одном положении он в зените наблюдателя, в другом — над горизонтом. Найдите <i>d₁</i>, <i>d₂</i> и отношение интенсивностей сигналов <b>I₁ / I₂</b>.</p>
+      <div class="num-row">
+        <label>I₁ / I₂ ≈</label>
+        <input type="number" class="num-input" id="pr4-in" step="0.1" placeholder="например, 32.8" style="width:120px">
+        <button class="btn-check" onclick="checkNumTask('pr4', 32.8, 0.6, 'Верно! d₁ = 400 км, d₂ ≈ 2293 км, I₁/I₂ = d₂²/d₁² ≈ 32,8.', 'Сначала найдите d₂ = √((6371+400)² − 6371²), затем разделите d₂² на 400².')">Проверить</button>
+        <button class="btn-ghost" onclick="toggleEl('pr4-sol')">Решение</button>
+      </div>
+      <div class="feedback" id="pr4-fb"></div>
+      <div class="collapsible-box" id="pr4-sol">В зените: <b>d₁ = 400 км</b>. Над горизонтом: <b>d₂ = √((6371 + 400)² − 6371²) = √5 256 800 ≈ 2293 км</b> (в конспекте округлённо 2292 км).<br><b>I₁ / I₂ = d₂² / d₁² = 5 256 800 / 160 000 ≈ 32,8</b>.</div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="quiz-item inline-quiz" id="pr-5">
+      <div class="quiz-q">Задача 5. Звёздные величины</div>
+      <p>Наблюдаемая звёздная величина звезды составляет <b>m₁ = 3,2ᵐ</b>. После некоторого события яркость уменьшилась, а звёздная величина увеличилась на <b>0,4ᵐ</b>. Определите новую звёздную величину <b>m₂</b>.</p>
+      <div class="num-row">
+        <label>m₂ (magnitudo):</label>
+        <input type="number" class="num-input" id="pr5-in" step="0.1" placeholder="например, 3.6" style="width:120px">
+        <button class="btn-check" onclick="checkNumTask('pr5', 3.6, 0.05, 'Верно! m₂ = 3,2 + 0,4 = 3,6ᵐ. Звезда стала менее яркой.', 'Так как шкала обратная, при ослаблении звезды число magnitudo растёт.')">Проверить</button>
+        <button class="btn-ghost" onclick="toggleEl('pr5-sol')">Решение</button>
+      </div>
+      <div class="feedback" id="pr5-fb"></div>
+      <div class="collapsible-box" id="pr5-sol"><b>m₂ = m₁ + 0,4 = 3,2 + 0,4 = 3,6ᵐ</b>. Увеличение <i>m</i> означает, что наблюдаемая яркость звезды уменьшилась.</div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="quiz-item inline-quiz" id="pr-6">
+      <div class="quiz-q">Задача 6. Анализ транзита</div>
+      <p>До транзита наблюдаемая величина звезды составляла <b>m₁ = 12,5ᵐ</b>. Во время прохождения планеты: <b>m₂ = 12,8ᵐ</b>.<br>
+      а) Увеличилась или уменьшилась яркость? &nbsp;б) На сколько звёздных величин? &nbsp;в) Почему? &nbsp;г) Можно ли по этому одному изменению узнать расстояние до звезды?</p>
+      <div class="num-row">
+        <label>Изменение Δm =</label>
+        <input type="number" class="num-input" id="pr6-in" step="0.1" placeholder="например, 0.3" style="width:120px">
+        <button class="btn-check" onclick="checkNumTask('pr6', 0.3, 0.02, 'Верно! Δm = 12,8 − 12,5 = 0,3ᵐ, яркость уменьшилась.', 'Вычтите 12,5 из 12,8.')">Проверить</button>
+        <button class="btn-ghost" onclick="toggleEl('pr6-sol')">Решение</button>
+      </div>
+      <div class="feedback" id="pr6-fb"></div>
+      <div class="collapsible-box" id="pr6-sol">а) Яркость <b>уменьшилась</b>. &nbsp;б) <b>Δm = 12,8 − 12,5 = 0,3ᵐ</b>. &nbsp;в) Планета закрыла часть диска звезды, уменьшив поток излучения. &nbsp;г) <b>Нет</b> — нужны дополнительные данные (светимость звезды, поглощение света и др.).</div>
+    </div>
+  </div>
+
+  <!-- ИНТЕРАКТИВНЫЙ ТЕСТ (12 ВОПРОСОВ) -->
+  <div class="quiz-score-bar">
+    <div>
+      <div style="font-size:18px; font-weight:800;">Итоговый тест (12 вопросов по всем 4 темам)</div>
+      <div style="font-size:13.5px; color:#e3f2fd;">Отвечено верно: <b id="quiz-score-num">0</b> из <b>12</b></div>
+      <div class="score-meter"><div class="score-meter-fill" id="quiz-meter-fill"></div></div>
+    </div>
+    <button class="btn-ghost" onclick="resetMainQuiz()">Сбросить тест</button>
+  </div>
+  <div id="main-quiz-wrap"></div>
+</div>
+
+<!-- ==================== TAB 6: FORMULAS, DICT, PLAN ==================== -->
+<div id="tab6" class="tab-panel">
+  <div class="card">
+    <div class="block-banner">Блок V. Главные формулы урока</div>
+    <h2>Справочная таблица формул</h2>
+    <table>
+      <thead><tr><th>Тема</th><th>Формула</th><th>Что означает</th></tr></thead>
+      <tbody>
+        <tr><td>Часовые пояса</td><td><b>Δt = Δλ / 15°</b></td><td>Перевод разницы долгот в часы (1° = 4 мин)</td></tr>
+        <tr><td>Небесная сфера</td><td><b>h<sub>полюса</sub> ≈ φ</b></td><td>Высота Северного небесного полюса ≈ широте</td></tr>
+        <tr><td>Площадь сферы</td><td><b>S = 4πr²</b></td><td>Площадь поверхности сферы радиуса <i>r</i></td></tr>
+        <tr><td>Обратные квадраты</td><td><b>I ~ 1 / r²</b></td><td>Интенсивность убывает как квадрат расстояния</td></tr>
+        <tr><td>Сравнение интенсивностей</td><td><b>I₁ / I₂ = r₂² / r₁²</b></td><td>Сравнение сигналов от одного источника в 2 точках</td></tr>
+        <tr><td>Поток излучения</td><td><b>F = L / (4πr²)</b></td><td>Связь светимости <i>L</i> и наблюдаемого потока <i>F</i></td></tr>
+        <tr><td>Уравнение Погсона</td><td><b>m₂ − m₁ = −2,5 · log₁₀(F₂ / F₁)</b></td><td>Связь звёздных величин и потоков излучения</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="block-banner">Блок VI. Что нужно уметь после урока</div>
+    <h2>Критерии готовности к OAJ и план занятия (120 мин)</h2>
+    <div class="two-col">
+      <table>
+        <thead><tr><th>Тема</th><th>Ученик должен уметь</th></tr></thead>
+        <tbody>
+          <tr><td><b>Strefy czasowe</b></td><td>Объяснять образование поясов, вычислять местное солнечное время по долготе и по UTC</td></tr>
+          <tr><td><b>Obrót sfery niebieskiej</b></td><td>Объяснять видимое вращение неба, находить зенит, надир, горизонт и высоту полюса</td></tr>
+          <tr><td><b>Natężenie promieniowania</b></td><td>Применять закон обратных квадратов, решать задачи с геометрией Земли (OneWeb)</td></tr>
+          <tr><td><b>Skala magnitudo</b></td><td>Сравнивать звёзды по <i>m</i>, понимать логарифмическую шкалу и связь ΔF ↔ Δm (транзит)</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Этап урока</th><th>Время</th></tr></thead>
+        <tbody>
+          <tr><td>Часовые пояса</td><td>15 мин</td></tr>
+          <tr><td>Вращение небесной сферы</td><td>20 мин</td></tr>
+          <tr><td>Закон обратных квадратов (+ OneWeb)</td><td>25 мин</td></tr>
+          <tr><td>Шкала magnitudo (+ транзит)</td><td>25 мин</td></tr>
+          <tr><td>Самостоятельная работа</td><td>25 мин</td></tr>
+          <tr><td>Разбор ошибок</td><td>10 мин</td></tr>
+          <tr><td><b>Всего</b></td><td><b>120 мин</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip-box"><b>Рекомендация из конспекта:</b> обязательно разберите две реальные задачи OAJ — <b>OneWeb (2025, задача 2)</b> и <b>транзит экзопланеты (2025, задача 4)</b>. Именно они учат переходить от формул к олимпиадному моделированию!</div>
+  </div>
+
+  <div class="card">
+    <h2>Карточки и словарь терминов PL / RU</h2>
+    <p>Нажимай на карточку, чтобы перевернуть её и проверить польский термин:</p>
+    <div class="flashcard-grid" id="flashcards"></div>
+
+    <h3>Поиск по словарю</h3>
+    <input type="text" class="search-input" id="dict-search" placeholder="Начни вводить термин на русском или польском..." oninput="filterDict()">
+    <table>
+      <thead><tr><th>Русский</th><th>Polski (OAJ)</th></tr></thead>
+      <tbody id="dict-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="block-banner">Блок IV. Ответы и решения для преподавателя</div>
+    <h2>Краткая шпаргалка ответов</h2>
+    <div id="teacher-qa"></div>
+  </div>
+</div>
+
+<script>
+// ── TABS ──
+function openTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleEl(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function fmtTime(hours) {
+  let h = ((hours % 24) + 24) % 24;
+  let hh = Math.floor(h);
+  let mm = Math.round((h - hh) * 60);
+  if (mm === 60) { hh = (hh + 1) % 24; mm = 0; }
+  return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+}
+
+function fmtLon(l) {
+  if (Math.abs(l) < 0.05) return '0°';
+  return Math.abs(l).toFixed(l % 1 === 0 ? 0 : 1) + '°' + (l > 0 ? 'E' : 'W');
+}
+
+// ── LAB 1: TIME ZONES (POLAR VIEW) ──
+let tzPlaying = false;
+let tzUtc = 12;
+let tzLamA = 45;
+let tzLamB = -30;
+
+function toggleTzAnim() {
+  tzPlaying = !tzPlaying;
+  document.getElementById('tz-play-btn').textContent = tzPlaying ? 'Пауза' : 'Пуск';
+}
+function setTzPreset(a, b, tA) {
+  tzLamA = a; tzLamB = b;
+  tzUtc = ((tA - a / 15) % 24 + 24) % 24;
+  document.getElementById('tz-lamA').value = a;
+  document.getElementById('tz-lamB').value = b;
+  document.getElementById('tz-utc-slider').value = tzUtc.toFixed(2);
+  tzPlaying = false;
+  document.getElementById('tz-play-btn').textContent = 'Пуск';
+  updateTzStats();
+}
+function updateTzFromSlider() {
+  tzUtc = parseFloat(document.getElementById('tz-utc-slider').value);
+  updateTzStats();
+}
+function updateTzManual() {
+  tzLamA = Math.max(-180, Math.min(180, parseFloat(document.getElementById('tz-lamA').value) || 0));
+  tzLamB = Math.max(-180, Math.min(180, parseFloat(document.getElementById('tz-lamB').value) || 0));
+  updateTzStats();
+}
+function updateTzStats() {
+  document.getElementById('tz-utc-lbl').textContent = fmtTime(tzUtc);
+  const tA = tzUtc + tzLamA / 15;
+  const tB = tzUtc + tzLamB / 15;
+  let dLam = Math.abs(tzLamA - tzLamB);
+  if (dLam > 180) dLam = 360 - dLam;
+  const dHours = dLam / 15;
+  const hh = Math.floor(dHours);
+  const mm = Math.round((dHours - hh) * 60);
+  document.getElementById('tz-timeA').textContent = fmtTime(tA) + ' (' + fmtLon(tzLamA) + ')';
+  document.getElementById('tz-timeB').textContent = fmtTime(tB) + ' (' + fmtLon(tzLamB) + ')';
+  document.getElementById('tz-dlam').textContent = dLam.toFixed(dLam % 1 === 0 ? 0 : 1) + '°';
+  document.getElementById('tz-dt').textContent = hh + ' ч ' + String(mm).padStart(2, '0') + ' мин';
+}
+
+function drawTzLab() {
+  const c = document.getElementById('tzCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+
+  if (tzPlaying) {
+    tzUtc = (tzUtc + 0.03) % 24;
+    document.getElementById('tz-utc-slider').value = tzUtc.toFixed(2);
+    updateTzStats();
+  }
+
+  const cx = 390, cy = H / 2, R = 112;
+
+  // Sun rays from right
+  const sunX = 790, sunY = cy;
+  const sg = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 72);
+  sg.addColorStop(0, '#fff59d');
+  sg.addColorStop(0.45, '#ffb300');
+  sg.addColorStop(1, 'rgba(255,179,0,0)');
+  ctx.fillStyle = sg;
+  ctx.beginPath(); ctx.arc(sunX, sunY, 72, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffe082';
+  ctx.font = 'bold 14px Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Солнце (полдень 12:00)', sunX, cy + 56);
+
+  ctx.strokeStyle = 'rgba(255,213,79,0.45)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 6]);
+  for (let dy = -90; dy <= 90; dy += 45) {
+    ctx.beginPath(); ctx.moveTo(cx + R + 24, cy + dy); ctx.lineTo(sunX - 55, cy + dy); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  // Earth base (night side dark blue, day side bright blue/gold)
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = '#15224b';
+  ctx.fillRect(cx - R, cy - R, R, R * 2);
+  const dg = ctx.createLinearGradient(cx, cy, cx + R, cy);
+  dg.addColorStop(0, '#1e88e5');
+  dg.addColorStop(1, '#64b5f6');
+  ctx.fillStyle = dg;
+  ctx.fillRect(cx, cy - R, R, R * 2);
+  ctx.restore();
+
+  // Outer ring
+  ctx.strokeStyle = '#90caf9';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+  // Meridians every 15 deg. Subsolar longitude = (12 - utc)*15.
+  // Angle on screen: right (0 rad) = subsolar (local noon = 12:00).
+  // Moving CCW from subsolar = going EAST (+lambda).
+  const lonToAngle = (lon) => {
+    const localT = tzUtc + lon / 15;
+    // noon (12) -> angle 0 (pointing right toward Sun)
+    // 18:00 (evening) -> -PI/2 (top)
+    // 06:00 (morning) -> +PI/2 (bottom)
+    // 00:00 (midnight) -> PI (left)
+    return -(localT - 12) * (Math.PI / 12);
+  };
+
+  for (let lon = -180; lon < 180; lon += 15) {
+    const a = lonToAngle(lon);
+    ctx.strokeStyle = lon === 0 ? '#ffd54f' : 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = lon === 0 ? 2.5 : 1;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a));
+    ctx.stroke();
+  }
+
+  // Rotation arrow (CCW)
+  ctx.strokeStyle = '#69f0ae';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0.55, -0.55, true); ctx.stroke();
+  ctx.fillStyle = '#69f0ae';
+  ctx.font = 'bold 12px Segoe UI, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('↺ Вращение (W → E)', 24, 34);
+  ctx.fillStyle = '#cfd8dc';
+  ctx.fillText('Ночь (00:00)', 160, cy + 5);
+  ctx.fillStyle = '#ffe082';
+  ctx.fillText('День (12:00)', cx + R + 24, cy + 5);
+
+  // Label Prime Meridian 0
+  const a0 = lonToAngle(0);
+  ctx.fillStyle = '#ffd54f';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 12px Segoe UI, sans-serif';
+  ctx.fillText('0° UTC', cx + (R + 28) * Math.cos(a0), cy + (R + 28) * Math.sin(a0) + 4);
+
+  // Draw Cities A & B
+  const drawCity = (lon, color, label) => {
+    const a = lonToAngle(lon);
+    const px = cx + (R - 6) * Math.cos(a);
+    const py = cy + (R - 6) * Math.sin(a);
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    const lx = cx + (R + 46) * Math.cos(a);
+    const ly = cy + (R + 42) * Math.sin(a);
+    ctx.fillStyle = color;
+    ctx.font = 'bold 12.5px Segoe UI, sans-serif';
+    ctx.fillText(label + ' ' + fmtLon(lon), lx, ly);
+    ctx.fillStyle = '#fff';
+    ctx.font = '12px Segoe UI, sans-serif';
+    ctx.fillText(fmtTime(tzUtc + lon / 15), lx, ly + 15);
+  };
+  drawCity(tzLamA, '#ff8a65', 'A');
+  drawCity(tzLamB, '#4fc3f7', 'B');
+
+  // North pole center
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#e3f2fd';
+  ctx.font = 'bold 11px Segoe UI, sans-serif';
+  ctx.fillText('N', cx, cy - 10);
+
+  // Left legend box
+  ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.fillRect(20, 222, 210, 88);
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.strokeRect(20, 222, 210, 88);
+  ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 12px Segoe UI, sans-serif';
+  ctx.fillText('Как читать вид с полюса:', 32, 244);
+  ctx.fillStyle = '#cfd8dc'; ctx.font = '12px Segoe UI, sans-serif';
+  ctx.fillText('• 1 сектор = 15° = 1 час', 32, 265);
+  ctx.fillText('• Снизу: рассвет (~06:00)', 32, 284);
+  ctx.fillText('• Сверху: закат (~18:00)', 32, 302);
+}
+
+// Local time calculator
+function calcLocalTime() {
+  const la = (parseFloat(document.getElementById('c1-lamA').value) || 0) * parseInt(document.getElementById('c1-hemA').value, 10);
+  const lb = (parseFloat(document.getElementById('c1-lamB').value) || 0) * parseInt(document.getElementById('c1-hemB').value, 10);
+  const tStr = document.getElementById('c1-timeA').value || '12:00';
+  const parts = tStr.split(':');
+  const tA = parseInt(parts[0], 10) + parseInt(parts[1], 10) / 60;
+  let d = lb - la;
+  if (d > 180) d -= 360;
+  if (d < -180) d += 360;
+  const dAbs = Math.abs(d);
+  const dt = d / 15;
+  const tB = tA + dt;
+  const dir = d > 0 ? 'восточнее → прибавляем' : (d < 0 ? 'западнее → вычитаем' : 'на том же меридиане');
+  const hh = Math.floor(Math.abs(dt));
+  const mm = Math.round((Math.abs(dt) - hh) * 60);
+  document.getElementById('c1-res').innerHTML =
+    `1) Разница долгот: <b>Δλ = ${dAbs.toFixed(1).replace(/\.0$/, '')}°</b>.<br>` +
+    `2) Разница времени: <b>Δt = ${dAbs.toFixed(1).replace(/\.0$/, '')}° / 15° = ${hh} ч ${String(mm).padStart(2,'0')} мин</b>.<br>` +
+    `3) Город B (${fmtLon(lb)}) ${dir} относительно A (${fmtLon(la)}).<br>` +
+    `<b>Ответ: в городе B местное солнечное время ${fmtTime(tB)}.</b>`;
+}
+
+// ── LAB 2: CELESTIAL SPHERE ──
+let csPlaying = true;
+let csLat = 51;
+let csPhase = 0;
+
+function toggleCsAnim() {
+  csPlaying = !csPlaying;
+  document.getElementById('cs-play-btn').textContent = csPlaying ? 'Пауза' : 'Пуск';
+}
+function setCsLat(lat) {
+  csLat = lat;
+  document.getElementById('cs-lat-slider').value = lat;
+  updateCsLat();
+}
+function updateCsLat() {
+  csLat = parseInt(document.getElementById('cs-lat-slider').value, 10);
+  document.getElementById('cs-lat-lbl').textContent = csLat === 0 ? '0° (Экватор)' : (csLat + '° N');
+  document.getElementById('cs-hp').textContent = csLat + '°';
+  const mode = csLat === 0 ? 'Перпендикулярно горизонту' : (csLat === 90 ? 'Параллельно горизонту' : 'Наклонно к горизонту');
+  document.getElementById('cs-mode').textContent = mode;
+  document.getElementById('cs-circ').textContent = csLat === 0 ? 'Нет околополярных' : (csLat === 90 ? 'Все звёзды над горизонтом!' : ('δ ≥ ' + (90 - csLat) + '°'));
+}
+
+function drawCsLab() {
+  const c = document.getElementById('csCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+  if (csPlaying) csPhase += 0.014;
+
+  const cx = 340, cy = 200, R = 148;
+  const phi = csLat * Math.PI / 180;
+
+  // Celestial sphere circle
+  ctx.strokeStyle = 'rgba(100,181,246,0.55)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+  // Horizon plane (horizontal ellipse)
+  ctx.fillStyle = 'rgba(46,125,50,0.22)';
+  ctx.strokeStyle = '#69f0ae';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.ellipse(cx, cy, R, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  // Cardinal labels
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('N (север)', cx - R - 38, cy + 5);
+  ctx.fillText('S (юг)', cx + R + 30, cy + 5);
+
+  // Zenith / Nadir
+  ctx.strokeStyle = 'rgba(255,213,79,0.5)';
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#ffd54f';
+  ctx.beginPath(); ctx.arc(cx, cy - R, 4.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillText('Зенит (+90°)', cx, cy - R - 12);
+  ctx.fillStyle = '#ef9a9a';
+  ctx.beginPath(); ctx.arc(cx, cy + R, 4.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillText('Надир (−90°)', cx, cy + R + 18);
+
+  // North Celestial Pole direction (tilt phi above N = left side)
+  const ux = -Math.cos(phi), uy = -Math.sin(phi);
+  // Perpendicular axis (equator plane direction)
+  const vx = -uy, vy = ux;
+
+  // Axis of the world
+  ctx.strokeStyle = '#ff5252';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(cx - R * ux, cy - R * uy);
+  ctx.lineTo(cx + R * ux, cy + R * uy);
+  ctx.stroke();
+
+  // NCP marker (Polaris)
+  const px = cx + R * ux, py = cy + R * uy;
+  ctx.fillStyle = '#ff8a80';
+  ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#ffcdd2';
+  ctx.textAlign = 'right';
+  ctx.font = 'bold 12px Segoe UI, sans-serif';
+  ctx.fillText('Сев. полюс (≈Полярная)', px - 10, py - 8);
+
+  // Draw angle arc for phi = h_pole
+  if (csLat > 4) {
+    ctx.strokeStyle = '#ffd54f';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, 46, Math.PI, Math.PI + phi, false); ctx.stroke();
+    ctx.fillStyle = '#ffd54f';
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 12.5px Segoe UI, sans-serif';
+    ctx.fillText('h ≈ φ = ' + csLat + '°', cx - 108, cy - 12 - Math.min(28, csLat * 0.25));
+  }
+
+  // Draw diurnal star circles for declinations: +70, +45, 0 (equator), -25
+  const decls = [
+    { d: 68, name: 'δ = +68°' },
+    { d: 42, name: 'δ = +42°' },
+    { d: 0,  name: 'Экватор (0°)' },
+    { d: -28, name: 'δ = −28°' }
+  ];
+  decls.forEach((item, idx) => {
+    const dr = item.d * Math.PI / 180;
+    const dist = R * Math.sin(dr);
+    const rad = R * Math.cos(dr);
+    const ox = cx + dist * ux;
+    const oy = cy + dist * uy;
+    const isCirc = (item.d >= 90 - csLat) && csLat > 0;
+    const neverRises = (item.d <= -(90 - csLat)) && csLat > 0;
+    const col = isCirc ? '#69f0ae' : (neverRises ? '#ef9a9a' : (item.d === 0 ? '#ffd54f' : '#4fc3f7'));
+
+    // Project circle: major axis = rad along v, minor axis = rad * 0.22 along u (pseudo-3D)
+    const steps = 60;
+    ctx.strokeStyle = col;
+    ctx.lineWidth = item.d === 0 ? 2 : 1.7;
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      const sx = ox + rad * Math.cos(a) * vx + rad * 0.2 * Math.sin(a) * ux;
+      const sy = oy + rad * Math.cos(a) * vy + rad * 0.2 * Math.sin(a) * uy;
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.globalAlpha = 0.65;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Animated star dot along that circle
+    const a = csPhase + idx * 1.1;
+    const stx = ox + rad * Math.cos(a) * vx + rad * 0.2 * Math.sin(a) * ux;
+    const sty = oy + rad * Math.cos(a) * vy + rad * 0.2 * Math.sin(a) * uy;
+    ctx.fillStyle = stx <= cx + R && sty <= cy + 4 ? '#ffffff' : 'rgba(255,255,255,0.4)';
+    ctx.beginPath(); ctx.arc(stx, sty, sty <= cy ? 4.8 : 3, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // Observer dot
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+
+  // Right-side legend panel
+  ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.fillRect(585, 58, 290, 260);
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.strokeRect(585, 58, 290, 260);
+  ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 14px Segoe UI, sans-serif';
+  ctx.fillText('Что видно на широте ' + csLat + '° N:', 605, 88);
+  ctx.font = '13px Segoe UI, sans-serif';
+  ctx.fillStyle = '#69f0ae'; ctx.fillText('● Зелёный круг — околополярная', 605, 120);
+  ctx.fillStyle = '#cfd8dc'; ctx.fillText('   звезда (никогда не заходит).', 605, 138);
+  ctx.fillStyle = '#4fc3f7'; ctx.fillText('● Голубой — восходит и заходит.', 605, 168);
+  ctx.fillStyle = '#ffd54f'; ctx.fillText('● Жёлтый — небесный экватор.', 605, 198);
+  ctx.fillStyle = '#ef9a9a'; ctx.fillText('● Розовый — не восходит (юг).', 605, 228);
+  ctx.fillStyle = '#ff8a80'; ctx.fillText('— Красная ось — ось мира.', 605, 258);
+  ctx.fillStyle = '#e3f2fd'; ctx.font = 'bold 12.5px Segoe UI, sans-serif';
+  const note = csLat === 90 ? 'Все звёзды вращаются параллельно!' : (csLat === 0 ? 'Все звёзды восходят и заходят!' : 'Чем выше φ, тем выше Полярная.');
+  ctx.fillText(note, 605, 294);
+}
+
+// Interactive horizontal coordinates diagram
+function setHorizPoint(kind) {
+  const ray = document.getElementById('hz-ray');
+  const proj = document.getElementById('hz-proj');
+  const vert = document.getElementById('hz-vert');
+  const obj = document.getElementById('hz-obj');
+  const lbl = document.getElementById('hz-obj-lbl');
+  const desc = document.getElementById('hz-desc');
+  const hTxt = document.getElementById('hz-h-txt');
+  const aTxt = document.getElementById('hz-a-txt');
+  if (kind === 'zenith') {
+    ray.setAttribute('x2', 190); ray.setAttribute('y2', 35);
+    proj.setAttribute('opacity', 0); vert.setAttribute('opacity', 0);
+    obj.setAttribute('cx', 190); obj.setAttribute('cy', 35);
+    lbl.setAttribute('x', 202); lbl.setAttribute('y', 46); lbl.textContent = 'ISS (−, 90°)';
+    hTxt.textContent = ''; aTxt.textContent = '';
+    desc.innerHTML = '<b>Зенит:</b> высота <b>h = +90°</b>, азимут <b>A не определён (−)</b>!';
+  } else if (kind === 'nadir') {
+    ray.setAttribute('x2', 190); ray.setAttribute('y2', 265);
+    proj.setAttribute('opacity', 0); vert.setAttribute('opacity', 0);
+    obj.setAttribute('cx', 190); obj.setAttribute('cy', 265);
+    lbl.setAttribute('x', 202); lbl.setAttribute('y', 258); lbl.textContent = 'Надир (−, −90°)';
+    hTxt.textContent = ''; aTxt.textContent = '';
+    desc.innerHTML = '<b>Надир:</b> прямо под ногами наблюдателя, высота <b>h = −90°</b>.';
+  } else if (kind === 'horizon') {
+    ray.setAttribute('x2', 305); ray.setAttribute('y2', 150);
+    proj.setAttribute('x2', 305); proj.setAttribute('y2', 150); proj.setAttribute('opacity', 1);
+    vert.setAttribute('opacity', 0);
+    obj.setAttribute('cx', 305); obj.setAttribute('cy', 150);
+    lbl.setAttribute('x', 240); lbl.setAttribute('y', 139); lbl.textContent = 'Восток (270°, 0°)';
+    hTxt.textContent = ''; aTxt.textContent = 'A';
+    desc.innerHTML = '<b>Горизонт:</b> высота <b>h = 0°</b>. В конвенции от S по часовой стрелке: E → <b>A = 270°</b>.';
+  } else {
+    ray.setAttribute('x2', 265); ray.setAttribute('y2', 68);
+    proj.setAttribute('x2', 265); proj.setAttribute('y2', 170); proj.setAttribute('opacity', 1);
+    vert.setAttribute('opacity', 1);
+    obj.setAttribute('cx', 265); obj.setAttribute('cy', 68);
+    lbl.setAttribute('x', 276); lbl.setAttribute('y', 64); lbl.textContent = 'Звезда';
+    hTxt.textContent = 'h'; aTxt.textContent = 'A';
+    desc.innerHTML = 'Зелёная плоскость — <b>горизонт (h = 0°)</b>. Угол <b>h</b> отсчитывается вверх к зениту, угол <b>A</b> — вдоль горизонта.';
+  }
+}
+
+// ── LAB 3: INVERSE SQUARE LAW ──
+let isqR = 2;
+function setIsqR(r) {
+  isqR = r;
+  document.getElementById('isq-r-slider').value = r;
+  updateIsq();
+}
+function updateIsq() {
+  isqR = parseFloat(document.getElementById('isq-r-slider').value);
+  const area = isqR * isqR;
+  const inten = 100 / area;
+  document.getElementById('isq-r-lbl').textContent = isqR.toFixed(1).replace('.', ',') + ' м';
+  document.getElementById('isq-area').textContent = area.toFixed(2).replace('.', ',') + ' × S₀';
+  document.getElementById('isq-i').textContent = inten.toFixed(2).replace('.', ',');
+  document.getElementById('isq-weak').textContent = 'в ' + area.toFixed(2).replace('.', ',') + ' раза';
+  drawIsqLab();
+}
+
+function drawIsqLab() {
+  const c = document.getElementById('isqCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Left: light cone expanding from source
+  const sx = 68, sy = 155;
+  const stepX = 78;
+  // Lamp glow
+  const lg = ctx.createRadialGradient(sx, sy, 4, sx, sy, 38);
+  lg.addColorStop(0, '#fff'); lg.addColorStop(0.4, '#ffd54f'); lg.addColorStop(1, 'rgba(255,213,79,0)');
+  ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(sx, sy, 38, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 12px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Лампа (P)', sx, sy + 46);
+
+  // Cone edges up to r=5
+  const maxX = sx + 5 * stepX;
+  const halfH = 112;
+  ctx.fillStyle = 'rgba(255,213,79,0.08)';
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(maxX, sy - halfH); ctx.lineTo(maxX, sy + halfH); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,213,79,0.4)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(maxX, sy - halfH); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(maxX, sy + halfH); ctx.stroke();
+
+  // Reference vertical grid lines at r=1,2,3,4,5
+  for (let r = 1; r <= 5; r++) {
+    const gx = sx + r * stepX;
+    const h = (r / 5) * halfH;
+    ctx.strokeStyle = 'rgba(144,202,249,0.28)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(gx, sy - h); ctx.lineTo(gx, sy + h); ctx.stroke();
+    ctx.fillStyle = '#b0bec5'; ctx.font = '11.5px Segoe UI, sans-serif';
+    ctx.fillText(r + ' м', gx, sy + halfH + 22);
+  }
+
+  // Active distance plane + brightness alpha ~ 1/r^2
+  const ax = sx + isqR * stepX;
+  const ah = (isqR / 5) * halfH;
+  const alpha = Math.min(1, 0.14 + 0.86 / (isqR * isqR));
+  ctx.fillStyle = `rgba(255,213,79,${alpha.toFixed(2)})`;
+  ctx.fillRect(ax - 7, sy - ah, 14, ah * 2);
+  ctx.strokeStyle = '#ffab00'; ctx.lineWidth = 2.4;
+  ctx.strokeRect(ax - 7, sy - ah, 14, ah * 2);
+  // Horizontal divider squares inside plane showing r×r
+  const n = Math.round(isqR);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Segoe UI, sans-serif';
+  ctx.fillText(`${n}×${n} ≈ ${(isqR*isqR).toFixed(1)} S₀`, ax, sy - ah - 10);
+
+  // Right: I(r) curve chart
+  const gx0 = 545, gy0 = 245, gw = 315, gh = 185;
+  ctx.strokeStyle = '#607d8b'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(gx0, gy0 - gh); ctx.lineTo(gx0, gy0); ctx.lineTo(gx0 + gw, gy0); ctx.stroke();
+  ctx.fillStyle = '#e3f2fd'; ctx.font = 'bold 12.5px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('График I(r) = 100 / r²', gx0 + gw / 2, 38);
+  ctx.font = '11px Segoe UI, sans-serif'; ctx.fillStyle = '#b0bec5';
+  ctx.fillText('Расстояние r (м)', gx0 + gw / 2, gy0 + 34);
+  ctx.textAlign = 'right';
+  ctx.fillText('100', gx0 - 8, gy0 - gh + 4);
+  ctx.fillText('50', gx0 - 8, gy0 - gh / 2 + 4);
+  ctx.fillText('0', gx0 - 8, gy0 + 4);
+  ctx.textAlign = 'center';
+  for (let r = 1; r <= 5; r++) {
+    ctx.fillText(r, gx0 + ((r - 1) / 4) * gw, gy0 + 16);
+  }
+
+  // Curve
+  ctx.strokeStyle = '#4fc3f7'; ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  for (let r = 1; r <= 5.01; r += 0.05) {
+    const px = gx0 + ((r - 1) / 4) * gw;
+    const py = gy0 - (100 / (r * r) / 100) * gh;
+    if (r === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Active point on graph
+  const mx = gx0 + ((isqR - 1) / 4) * gw;
+  const my = gy0 - (100 / (isqR * isqR) / 100) * gh;
+  ctx.fillStyle = '#ffab00';
+  ctx.beginPath(); ctx.arc(mx, my, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#ffe082'; ctx.font = 'bold 12px Segoe UI, sans-serif';
+  ctx.textAlign = isqR > 3.5 ? 'right' : 'left';
+  ctx.fillText(`I = ${(100/(isqR*isqR)).toFixed(1)}`, mx + (isqR > 3.5 ? -12 : 12), my - 8);
+}
+
+// ── LAB 4: SATELLITE ONEWEB MODEL ──
+const R_EARTH = 6371;
+let satH = 980;
+function setSatH(h) {
+  satH = h;
+  document.getElementById('sat-h-slider').value = h;
+  updateSat();
+}
+function updateSat() {
+  satH = parseFloat(document.getElementById('sat-h-slider').value);
+  const d1 = satH;
+  const d2 = Math.sqrt((R_EARTH + satH) ** 2 - R_EARTH ** 2);
+  const dr = d2 / d1;
+  const ir = dr * dr;
+  document.getElementById('sat-h-lbl').textContent = satH + ' км';
+  document.getElementById('sat-d1').textContent = d1 + ' км';
+  document.getElementById('sat-d2').textContent = Math.round(d2) + ' км';
+  document.getElementById('sat-dr').textContent = dr.toFixed(2).replace('.', ',') + '×';
+  document.getElementById('sat-ir').textContent = ir.toFixed(1).replace('.', ',') + '×';
+  drawSatLab();
+}
+
+function drawSatLab() {
+  const c = document.getElementById('satCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Scaled geometry centered near bottom-left
+  const cx = 300, cy = 220;
+  const Re = 105; // visual pixels for R_earth
+  const hv = Math.max(12, Math.min(72, (satH / 2000) * 65 + 10));
+  const Ro = Re + hv;
+
+  // Orbit circle
+  ctx.strokeStyle = 'rgba(255,82,82,0.75)'; ctx.lineWidth = 2;
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.arc(cx, cy, Ro, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Earth
+  const eg = ctx.createRadialGradient(cx - 25, cy - 25, 10, cx, cy, Re);
+  eg.addColorStop(0, '#42a5f5'); eg.addColorStop(1, '#0d47a1');
+  ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(cx, cy, Re, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#90caf9'; ctx.lineWidth = 1.6; ctx.stroke();
+
+  // Center S, Observer O (at top of Earth)
+  const Ox = cx, Oy = cy - Re;
+  const Zx = cx, Zy = cy - Ro;
+  const d2px = Math.sqrt(Ro * Ro - Re * Re);
+  const Hx = cx + d2px, Hy = Oy;
+
+  // Horizon tangent line
+  ctx.strokeStyle = 'rgba(105,240,174,0.45)'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(cx - 220, Oy); ctx.lineTo(cx + 260, Oy); ctx.stroke();
+
+  // Triangle S-O-H
+  ctx.strokeStyle = '#ffd54f'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(Ox, Oy); ctx.stroke(); // R
+  ctx.strokeStyle = '#69f0ae'; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(Ox, Oy); ctx.lineTo(Hx, Hy); ctx.stroke(); // d2
+  ctx.strokeStyle = '#e040fb'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(Hx, Hy); ctx.stroke(); // R+h
+  // d1 segment
+  ctx.strokeStyle = '#4fc3f7'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(Ox, Oy); ctx.lineTo(Zx, Zy); ctx.stroke();
+
+  // Right angle mark at O
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+  ctx.strokeRect(Ox, Oy, 11, 11);
+
+  // Dots & labels
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(Ox, Oy, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#4fc3f7'; ctx.beginPath(); ctx.arc(Zx, Zy, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#69f0ae'; ctx.beginPath(); ctx.arc(Hx, Hy, 6, 0, Math.PI * 2); ctx.fill();
+
+  ctx.font = 'bold 12px Segoe UI, sans-serif';
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'right';
+  ctx.fillText('S (центр Земли)', cx - 10, cy + 4);
+  ctx.fillText('O (наблюдатель)', Ox - 10, Oy - 8);
+  ctx.fillStyle = '#4fc3f7'; ctx.textAlign = 'left';
+  ctx.fillText('Z (зенит): d₁ = ' + satH + ' км', Zx + 12, Zy + 4);
+  ctx.fillStyle = '#69f0ae';
+  ctx.fillText('H (горизонт)', Hx + 10, Hy - 8);
+  ctx.fillText('d₂ ≈ ' + Math.round(Math.sqrt((R_EARTH+satH)**2-R_EARTH**2)) + ' км', Ox + d2px / 2 - 28, Oy - 10);
+  ctx.fillStyle = '#ffd54f'; ctx.textAlign = 'right';
+  ctx.fillText('R = 6371 км', cx - 8, cy - Re / 2);
+  ctx.fillStyle = '#e040fb'; ctx.textAlign = 'left';
+  ctx.fillText('R + h', cx + d2px / 2 + 4, cy - Re / 2 + 16);
+
+  // Right summary card
+  const d2 = Math.sqrt((R_EARTH + satH) ** 2 - R_EARTH ** 2);
+  const ir = (d2 * d2) / (satH * satH);
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.fillRect(585, 58, 290, 195);
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.strokeRect(585, 58, 290, 195);
+  ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 13.5px Segoe UI, sans-serif';
+  ctx.fillText('Теорема Пифагора (ΔSOH):', 604, 88);
+  ctx.fillStyle = '#e3f2fd'; ctx.font = '13px Segoe UI, sans-serif';
+  ctx.fillText('R² + d₂² = (R + h)²', 604, 116);
+  ctx.fillText('d₂ = √(' + (R_EARTH + satH) + '² − 6371²)', 604, 140);
+  ctx.fillStyle = '#69f0ae'; ctx.font = 'bold 13.5px Segoe UI, sans-serif';
+  ctx.fillText('d₂ ≈ ' + Math.round(d2) + ' км', 604, 166);
+  ctx.fillStyle = '#80d8ff'; ctx.font = 'bold 14px Segoe UI, sans-serif';
+  ctx.fillText('I₁ / I₂ = d₂² / d₁² ≈ ' + ir.toFixed(1).replace('.', ',') + '×', 604, 204);
+  ctx.fillStyle = '#b0bec5'; ctx.font = '11.5px Segoe UI, sans-serif';
+  ctx.fillText('(Высота орбиты увеличена для наглядности)', 604, 234);
+}
+
+// ── LAB 5: MAGNITUDO & POGSON ──
+function setMagPair(a, b) {
+  document.getElementById('mag-a-slider').value = a;
+  document.getElementById('mag-b-slider').value = b;
+  updateMagLab();
+}
+function updateMagLab() {
+  const m1 = parseFloat(document.getElementById('mag-a-slider').value);
+  const m2 = parseFloat(document.getElementById('mag-b-slider').value);
+  const dm = m2 - m1;
+  const ratio = Math.pow(10, 0.4 * dm);
+  document.getElementById('mag-a-disp').textContent = m1.toFixed(2).replace('.', ',') + 'ᵐ';
+  document.getElementById('mag-b-disp').textContent = m2.toFixed(2).replace('.', ',') + 'ᵐ';
+  document.getElementById('mag-diff-disp').textContent = (dm >= 0 ? '+' : '') + dm.toFixed(2).replace('.', ',') + 'ᵐ';
+
+  let text;
+  if (Math.abs(dm) < 0.005) text = 'Одинаковая яркость (1,0×)';
+  else if (dm > 0) text = 'Звезда 1 ярче в ' + fmtRatio(ratio) + ' раза';
+  else text = 'Звезда 2 ярче в ' + fmtRatio(1 / ratio) + ' раза';
+  document.getElementById('mag-ratio-disp').textContent = text;
+
+  const sizeFor = (m) => Math.max(8, Math.min(68, 48 - m * 2.4));
+  const sa = sizeFor(m1), sb = sizeFor(m2);
+  const oa = document.getElementById('orb-a'), ob = document.getElementById('orb-b');
+  oa.style.width = sa + 'px'; oa.style.height = sa + 'px';
+  oa.style.boxShadow = `0 0 ${Math.round(sa * 0.6)}px rgba(255,213,79,0.85)`;
+  ob.style.width = sb + 'px'; ob.style.height = sb + 'px';
+  ob.style.boxShadow = `0 0 ${Math.round(sb * 0.6)}px rgba(144,202,249,0.85)`;
+}
+function fmtRatio(x) {
+  if (x >= 1e6) return x.toExponential(2).replace('.', ',');
+  if (x >= 100) return Math.round(x).toLocaleString('ru-RU');
+  if (x >= 10) return x.toFixed(1).replace('.', ',');
+  return x.toFixed(2).replace('.', ',');
+}
+
+// ── LAB 6: EXOPLANET TRANSIT SIMULATOR ──
+let trPlaying = true;
+let trRR = 0.10;
+let trT = -3.8; // hours from -4 to +4
+
+function toggleTrAnim() {
+  trPlaying = !trPlaying;
+  document.getElementById('tr-play-btn').textContent = trPlaying ? 'Пауза' : 'Пуск';
+}
+function setTrRatio(rr) {
+  trRR = rr;
+  document.getElementById('tr-rr-slider').value = rr;
+  updateTrParams();
+}
+function updateTrParams() {
+  trRR = parseFloat(document.getElementById('tr-rr-slider').value);
+  const depth = trRR * trRR;
+  const imin = 1 - depth;
+  const dm = -2.5 * Math.log10(imin);
+  document.getElementById('tr-rr-lbl').textContent = trRR.toFixed(2).replace('.', ',');
+  document.getElementById('tr-depth').textContent = (depth * 100).toFixed(2).replace('.', ',') + '%';
+  document.getElementById('tr-imin').textContent = imin.toFixed(4).replace('.', ',');
+  document.getElementById('tr-dm').textContent = '+' + dm.toFixed(4).replace('.', ',') + 'ᵐ';
+  document.getElementById('tr-m2').textContent = (14.71 + dm).toFixed(3).replace('.', ',') + 'ᵐ';
+}
+
+// Circle-circle overlap area fraction of star (R=1, planet r=rr, center dist d)
+function transitFlux(d, r) {
+  const R = 1;
+  if (d >= R + r) return 1;
+  if (d <= R - r) return 1 - r * r;
+  const a1 = r * r * Math.acos((d * d + r * r - R * R) / (2 * d * r));
+  const a2 = R * R * Math.acos((d * d + R * R - r * r) / (2 * d * R));
+  const a3 = 0.5 * Math.sqrt((-d + r + R) * (d + r - R) * (d - r + R) * (d + r + R));
+  return 1 - (a1 + a2 - a3) / (Math.PI * R * R);
+}
+
+function drawTrLab() {
+  const c = document.getElementById('trCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+  if (trPlaying) {
+    trT += 0.032;
+    if (trT > 4.0) trT = -4.0;
+  }
+
+  // Left panel: Star & transiting planet
+  const sx = 175, sy = 135, Rs = 80;
+  const rp = Rs * trRR;
+  // Center distance scaled so contact 1 is at t = -2h: d(t) = (|t|/2) * (1 + rr)
+  const xRel = (trT / 2.0) * (1 + trRR);
+  const px = sx + xRel * Rs;
+
+  const sg = ctx.createRadialGradient(sx, sy, Rs * 0.2, sx, sy, Rs * 1.18);
+  sg.addColorStop(0, '#fffde7'); sg.addColorStop(0.75, '#ffb300'); sg.addColorStop(0.86, 'rgba(255,152,0,0.4)'); sg.addColorStop(1, 'rgba(255,152,0,0)');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, Rs * 1.18, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffd54f'; ctx.beginPath(); ctx.arc(sx, sy, Rs, 0, Math.PI * 2); ctx.fill();
+
+  // Planet disk
+  ctx.fillStyle = '#070c1d';
+  ctx.beginPath(); ctx.arc(px, sy, rp, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+  ctx.fillStyle = '#cfd8dc'; ctx.font = 'bold 12px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('t = ' + trT.toFixed(1).replace('.', ',') + ' ч', sx, 245);
+
+  // Right panel: Light curve
+  const gx0 = 395, gy0 = 215, gw = 465, gh = 155;
+  const minF = Math.min(0.985, 1 - trRR * trRR - 0.01);
+  const maxF = 1.005;
+  const mapX = (t) => gx0 + ((t + 4) / 8) * gw;
+  const mapY = (f) => gy0 - ((f - minF) / (maxF - minF)) * gh;
+
+  // Axes
+  ctx.strokeStyle = '#607d8b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(gx0, gy0 - gh); ctx.lineTo(gx0, gy0); ctx.lineTo(gx0 + gw, gy0); ctx.stroke();
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
+  for (let t = -4; t <= 4; t++) {
+    ctx.beginPath(); ctx.moveTo(mapX(t), gy0 - gh); ctx.lineTo(mapX(t), gy0); ctx.stroke();
+    ctx.fillStyle = '#b0bec5'; ctx.font = '11px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(t, mapX(t), gy0 + 16);
+  }
+  ctx.fillText('Время t (ч)', gx0 + gw / 2, gy0 + 34);
+  ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 12.5px Segoe UI, sans-serif';
+  ctx.fillText('Кривая блеска I / I₀', gx0 + gw / 2, 34);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#b0bec5'; ctx.font = '11px Segoe UI, sans-serif';
+  ctx.fillText('1,000', gx0 - 8, mapY(1.0) + 4);
+  ctx.fillText((1 - trRR * trRR).toFixed(3).replace('.', ','), gx0 - 8, mapY(1 - trRR * trRR) + 4);
+
+  // Ideal curve
+  ctx.strokeStyle = '#4fc3f7'; ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for (let t = -4; t <= 4.01; t += 0.04) {
+    const d = Math.abs(t / 2.0) * (1 + trRR);
+    const f = transitFlux(d, trRR);
+    if (t === -4) ctx.moveTo(mapX(t), mapY(f)); else ctx.lineTo(mapX(t), mapY(f));
+  }
+  ctx.stroke();
+
+  // Current marker
+  const cf = transitFlux(Math.abs(xRel), trRR);
+  ctx.fillStyle = '#ffab00';
+  ctx.beginPath(); ctx.arc(mapX(trT), mapY(cf), 6.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
+  ctx.fillStyle = '#69f0ae'; ctx.font = 'bold 12px Segoe UI, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('I/I₀ = ' + cf.toFixed(4).replace('.', ','), gx0 + 10, gy0 - gh + 18);
+}
+
+// ── COMPREHENSION ACCORDIONS ──
+const CHECK_Q = {
+  'check-t1': [
+    ['Почему на Земле существуют разные часовые пояса?', 'Земля вращается вокруг своей оси за 24 ч, поэтому разные её части в разное время оказываются обращёнными к Солнцу.'],
+    ['В каком направлении вращается Земля?', 'С запада на восток (при взгляде с Северного полюса — против часовой стрелки).'],
+    ['Почему на востоке Солнце восходит раньше?', 'Из-за вращения с запада на восток восточные территории раньше поворачиваются к Солнцу.'],
+    ['Сколько градусов долготы соответствует одному часу?', '360° / 24 ч = 15° долготы в час (и 0,25° в минуту).'],
+    ['Что такое UTC?', 'Coordinated Universal Time — всемирное координированное время, отсчитываемое от нулевого (Гринвичского) меридиана.'],
+    ['Чем местное солнечное время отличается от официального поясного?', 'Местное зависит строго от географической долготы (Δt = Δλ/15°), а официальное устанавливается государствами с учётом границ.'],
+    ['Почему перевод часов на летнее время не связан с изменением вращения Земли?', 'Это чисто административное решение для удобства использования дневного света; скорость вращения Земли не меняется.']
+  ],
+  'check-t2': [
+    ['Что такое небесная сфера?', 'Воображаемый купол огромного радиуса, на который мы условно проецируем небесные тела для описания их положения.'],
+    ['Почему нам кажется, что звёзды вращаются?', 'Это видимое отражение реального вращения Земли вокруг своей оси.'],
+    ['В каком направлении происходит видимое суточное движение небесной сферы?', 'С востока на запад (противоположно реальному вращению Земли).'],
+    ['Почему Полярная звезда практически неподвижна?', 'Она находится очень близко к Северному небесному полюсу — точке пересечения оси вращения Земли с небесной сферой.'],
+    ['Что такое околополярные звёзды?', 'Звёзды, которые в данной местности никогда не заходят за горизонт (gwiazdy okołobiegunowe).'],
+    ['Чем зенит отличается от надира?', 'Зенит — точка прямо над головой (h = +90°), надир — прямо под ногами (h = −90°).'],
+    ['Как зависит высота Северного небесного полюса от широты?', 'Она приблизительно равна географической широте наблюдателя: h_полюса ≈ φ.'],
+    ['Почему невозможно определить азимут объекта точно в зените?', 'В зените объект находится прямо над головой — все горизонтальные направления от наблюдателя ведут к нему одинаково.']
+  ],
+  'check-t3': [
+    ['Почему интенсивность излучения уменьшается с расстоянием?', 'Одна и та же излучаемая энергия распределяется по всё большей площади сферы S = 4πr².'],
+    ['Почему площадь сферы пропорциональна квадрату расстояния?', 'Потому что при увеличении радиуса в k раз оба линейных размера участка сферы увеличиваются в k раз, а площадь — в k² раз (S = 4πr²).'],
+    ['Во сколько раз уменьшится интенсивность при увеличении расстояния в 2 раза?', 'В 2² = 4 раза.'],
+    ['Что такое изотропное излучение?', 'Излучение, распространяющееся с одинаковой мощностью во всех направлениях.'],
+    ['Чем светимость отличается от потока излучения?', 'Светимость L (Вт) — полная мощность самой звезды; поток F = L/(4πr²) — энергия на 1 м² за 1 с у наблюдателя.'],
+    ['Почему спутник передаёт более интенсивный сигнал в зените?', 'Расстояние в зените (d₁ = h) значительно меньше расстояния до того же спутника над горизонтом (d₂ = √((R+h)²−R²)).'],
+    ['Почему в задаче OneWeb нельзя просто разделить 3667 на 980?', 'Потому что интенсивность убывает как 1/d², поэтому нужно делить квадраты расстояний: 3667²/980² ≈ 14.']
+  ],
+  'check-t4': [
+    ['Что измеряет шкала magnitudo?', 'Наблюдаемую (видимую) яркость небесных объектов, обозначается m.'],
+    ['Какая звезда ярче: +2ᵐ или +5ᵐ?', '+2ᵐ — чем меньше число magnitudo, тем ярче объект.'],
+    ['Может ли объект иметь отрицательную звёздную величину?', 'Да! Это очень яркие объекты: Солнце (−26,7ᵐ), Луна (−12,7ᵐ), Венера (−4,6ᵐ), Сириус (−1,46ᵐ).'],
+    ['Почему шкала magnitudo логарифмическая?', 'Человеческий глаз воспринимает яркость примерно логарифмически: равные шаги Δm соответствуют равному отношению потоков.'],
+    ['Какое отношение яркостей соответствует разнице в 5 звёздных величин?', 'Ровно в 100 раз (а 1ᵐ ≈ 2,512 раза).'],
+    ['Чем наблюдаемая величина отличается от абсолютной?', 'Наблюдаемая m — яркость, видимая с Земли; абсолютная M — яркость, которую звезда имела бы с расстояния 10 парсек.'],
+    ['Почему при уменьшении потока излучения звёздная величина увеличивается?', 'В формуле Погсона стоит знак «−»: при F₂/F₁ < 1 логарифм отрицателен, значит Δm = m₂ − m₁ > 0.'],
+    ['Что происходит с наблюдаемой яркостью во время транзита экзопланеты?', 'Планета закрывает часть диска звезды: поток излучения уменьшается, а величина magnitudo слегка увеличивается.']
+  ]
+};
+
+function renderAccordions() {
+  Object.entries(CHECK_Q).forEach(([id, list]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = list.map(([q, a]) =>
+      `<div class="qa-card"><button class="qa-q" onclick="this.parentElement.classList.toggle('open')"><span>${q}</span><span>▼</span></button><div class="qa-a">${a}</div></div>`
+    ).join('');
+  });
+}
+
+// ── INLINE TASKS CHECKS ──
+function checkNumTask(prefix, target, tol, okMsg, errMsg) {
+  const raw = document.getElementById(prefix + '-in').value.replace(',', '.');
+  const val = parseFloat(raw);
+  const fb = document.getElementById(prefix + '-fb');
+  if (isNaN(val)) {
+    fb.className = 'feedback err';
+    fb.textContent = 'Введите число!';
+    return;
+  }
+  if (Math.abs(val - target) <= tol) {
+    fb.className = 'feedback ok';
+    fb.textContent = okMsg;
+  } else {
+    fb.className = 'feedback err';
+    fb.textContent = errMsg;
+  }
+}
+function checkInd1() {
+  checkNumTask('ind1', 11, 0.05,
+    'Верно! 60° + 15° = 75° → 5 часов. Город B западнее, значит 16:00 − 5 = 11:00. Солнце раньше кульминирует в городе A (60°E).',
+    'Попробуйте ещё раз: разные полушария — складываем долготы, делим на 15°, и так как B западнее, вычитаем.');
+}
+function checkInd2() {
+  checkNumTask('ind2', 60, 0.5,
+    'Верно! На широте 60°N высота Северного небесного полюса h ≈ 60°.',
+    'Вспомните правило: h_полюса ≈ φ.');
+}
+function checkInd3() {
+  checkNumTask('ind3', 26.5, 0.8,
+    'Верно! d₁ = 500 км, d₂ ≈ 2573 км, I₁/I₂ = d₂²/d₁² ≈ 26,5.',
+    'Подсказка: d₂ = √((6371+500)² − 6371²) ≈ 2573 км, затем возведите (d₂/d₁) в квадрат.');
+}
+function checkInd4(idx, btn) {
+  const wrap = document.getElementById('ind4-opts');
+  wrap.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('chosen-ok', 'chosen-err', 'reveal-ok'));
+  const fb = document.getElementById('ind4-fb');
+  if (idx === 1) {
+    btn.classList.add('chosen-ok');
+    fb.className = 'feedback ok';
+    fb.innerHTML = 'Верно! −0,5 &lt; +1,0 &lt; +2,5 &lt; +4,0 ⇒ <b>B → D → A → C</b>. Отрицательную величину имеет звезда <b>B (−0,5ᵐ)</b> — она самая яркая!';
+  } else {
+    btn.classList.add('chosen-err');
+    wrap.querySelectorAll('.opt-btn')[1].classList.add('reveal-ok');
+    fb.className = 'feedback err';
+    fb.innerHTML = 'Не совсем: в шкале magnitudo <b>меньшее число означает большую яркость</b>. Правильный порядок: <b>B → D → A → C</b>.';
+  }
+}
+
+// ── MAIN QUIZ (12 QUESTIONS) ──
+const MAIN_QUIZ = [
+  { q: '1. На сколько градусов поворачивается Земля за 1 час?', opts: ['10°', '15°', '24°', '30°'], ok: 1, exp: '360° / 24 ч = 15° за час.' },
+  { q: '2. Во Вроцлаве зимой (UTC+1) 10:00. Сколько времени в Токио (UTC+9)?', opts: ['02:00', '18:00', '19:00', '20:00'], ok: 1, exp: '9 − 1 = 8 часов; Токио восточнее, поэтому 10:00 + 8 = 18:00.' },
+  { q: '3. Город A на 30°E, город B на 15°W. Какова разница местного солнечного времени?', opts: ['1 час', '2 часа', '3 часа', '4 часа'], ok: 2, exp: 'Разные полушария: Δλ = 30° + 15° = 45°, Δt = 45° / 15° = 3 часа.' },
+  { q: '4. В каком направлении происходит видимое суточное движение небесной сферы?', opts: ['С запада на восток', 'С востока на запад', 'С севера на юг', 'С юга на север'], ok: 1, exp: 'Реальное вращение Земли — с запада на восток, видимое вращение неба — с востока на запад.' },
+  { q: '5. Какова высота Северного небесного полюса над горизонтом в Варшаве (52° N)?', opts: ['38°', '52°', '90°', '0°'], ok: 1, exp: 'Высота Северного небесного полюса приближённо равна широте: h ≈ φ = 52°.' },
+  { q: '6. Какие горизонтальные координаты (A, h) у объекта точно в зените (OAJ 2026)?', opts: ['(0°, 0°)', '(90°, 0°)', '(−, 90°)', '(180°, −90°)'], ok: 2, exp: 'В зените высота h = 90°, а азимут A не определён.' },
+  { q: '7. Расстояние до изотропного источника увеличилось в 3 раза. Как изменилась интенсивность?', opts: ['Уменьшилась в 3 раза', 'Уменьшилась в 6 раз', 'Уменьшилась в 9 раз', 'Не изменилась'], ok: 2, exp: 'По закону обратных квадратов I ~ 1/r²: при увеличении r в 3 раза I уменьшается в 3² = 9 раз.' },
+  { q: '8. Чем характеризуется светимость звезды L?', opts: ['Видимой яркостью с Земли', 'Полной мощностью излучения звезды (Вт)', 'Потоком на 1 м² у наблюдателя', 'Расстоянием до звезды'], ok: 1, exp: 'Светимость L — собственная полная мощность излучения звезды; поток F = L/(4πr²).' },
+  { q: '9. Почему сигнал от спутника OneWeb в зените примерно в 14 раз мощнее, чем над горизонтом?', opts: ['В зените расстояние в 14 раз меньше', 'В зените расстояние d₁ = 980 км, у горизонта d₂ ≈ 3667 км, и (d₂/d₁)² ≈ 14', 'Из-за притяжения Луны', 'Спутник светит только вниз'], ok: 1, exp: 'Отношение интенсивностей равно квадрату отношения расстояний: 3667² / 980² ≈ 14.' },
+  { q: '10. Какой из объектов самый яркий на небе?', opts: ['Вега (0ᵐ)', 'Полярная (+2ᵐ)', 'Сириус (−1,46ᵐ)', 'Предел глаза (+6ᵐ)'], ok: 2, exp: 'Чем меньше magnitudo, тем ярче объект: −1,46 < 0 < +2 < +6.' },
+  { q: '11. Разница в 5 звёздных величин соответствует различию в яркости:', opts: ['в 5 раз', 'в 10 раз', 'в 25 раз', 'в 100 раз'], ok: 3, exp: 'По определению шкалы Погсона Δm = 5ᵐ соответствует отношению потоков ровно 100.' },
+  { q: '12. Во время транзита экзопланеты поток уменьшился до 99%. Что стало со звёздной величиной звезды (14,71ᵐ)?', opts: ['Уменьшилась до 14,70ᵐ', 'Увеличилась примерно до 14,72ᵐ', 'Не изменилась', 'Стала равна −14,71ᵐ'], ok: 1, exp: '−2,5·log₁₀(0,99) ≈ +0,01ᵐ. Звезда стала тусклее → m₂ ≈ 14,71 + 0,01 = 14,72ᵐ.' }
+];
+
+const quizState = new Array(MAIN_QUIZ.length).fill(null);
+
+function renderMainQuiz() {
+  const wrap = document.getElementById('main-quiz-wrap');
+  wrap.innerHTML = MAIN_QUIZ.map((item, qi) => `
+    <div class="quiz-item" id="mq-${qi}">
+      <div class="quiz-q">${item.q}</div>
+      <div class="quiz-opts">
+        ${item.opts.map((opt, oi) => `
+          <button class="opt-btn" onclick="answerMainQuiz(${qi}, ${oi}, this)">
+            <span class="opt-letter">${['А','Б','В','Г'][oi]}</span><span>${opt}</span>
+          </button>`).join('')}
+      </div>
+      <div class="feedback" id="mq-fb-${qi}"></div>
+    </div>
+  `).join('');
+  updateQuizProgress();
+}
+
+function answerMainQuiz(qi, oi, btn) {
+  const item = MAIN_QUIZ[qi];
+  const card = document.getElementById('mq-' + qi);
+  const btns = card.querySelectorAll('.opt-btn');
+  btns.forEach(b => b.classList.remove('chosen-ok', 'chosen-err', 'reveal-ok'));
+  card.classList.remove('is-correct', 'is-wrong');
+  const fb = document.getElementById('mq-fb-' + qi);
+  if (oi === item.ok) {
+    quizState[qi] = true;
+    card.classList.add('is-correct');
+    btn.classList.add('chosen-ok');
+    fb.className = 'feedback ok';
+    fb.textContent = 'Верно! ' + item.exp;
+  } else {
+    quizState[qi] = false;
+    card.classList.add('is-wrong');
+    btn.classList.add('chosen-err');
+    btns[item.ok].classList.add('reveal-ok');
+    fb.className = 'feedback err';
+    fb.textContent = 'Неверно. ' + item.exp;
+  }
+  updateQuizProgress();
+}
+
+function updateQuizProgress() {
+  const okCount = quizState.filter(x => x === true).length;
+  document.getElementById('quiz-score-num').textContent = okCount;
+  document.getElementById('global-progress').textContent = `Тест: ${okCount} / ${MAIN_QUIZ.length} верно`;
+  document.getElementById('quiz-meter-fill').style.width = ((okCount / MAIN_QUIZ.length) * 100) + '%';
+}
+
+function resetMainQuiz() {
+  quizState.fill(null);
+  renderMainQuiz();
+}
+
+// ── DICTIONARY, FLASHCARDS & TEACHER ANSWERS ──
+const DICT = [
+  ['Часовые пояса', 'Strefy czasowe'],
+  ['Нулевой меридиан', 'Południk zerowy'],
+  ['Географическая долгота', 'Długość geograficzna'],
+  ['Географическая широта', 'Szerokość geograficzna'],
+  ['Местное солнечное время', 'Czas słoneczny miejscowy'],
+  ['Небесная сфера', 'Sfera niebieska'],
+  ['Вращение небесной сферы', 'Obrót sfery niebieskiej'],
+  ['Северный небесный полюс', 'Północny biegun niebieski'],
+  ['Южный небесный полюс', 'Południowy biegun niebieski'],
+  ['Полярная звезда', 'Gwiazda Polarna'],
+  ['Околополярные звёзды', 'Gwiazdy okołobiegunowe'],
+  ['Зенит', 'Zenit'],
+  ['Надир', 'Nadir'],
+  ['Горизонт', 'Horyzont'],
+  ['Азимут', 'Azymut'],
+  ['Высота (над горизонтом)', 'Wysokość (kątowa)'],
+  ['Горизонтальные координаты', 'Współrzędne horyzontalne'],
+  ['Интенсивность излучения', 'Natężenie promieniowania'],
+  ['Изотропный источник', 'Źródło izotropowe'],
+  ['Светимость звезды', 'Jasność absolutna / moc (L)'],
+  ['Поток излучения', 'Strumień promieniowania (F)'],
+  ['Звёздная величина', 'Wielkość gwiazdowa / magnitudo'],
+  ['Наблюдаемая яркость', 'Jasność obserwowana (m)'],
+  ['Абсолютная звёздная величина', 'Absolutna wielkość gwiazdowa (M)'],
+  ['Транзит экзопланеты', 'Tranzyt egzoplanety'],
+  ['Кривая блеска', 'Krzywa blasku'],
+  ['Верхняя кульминация', 'Górowanie (kulminacja górna)']
+];
+
+function renderDict(filter = '') {
+  const q = filter.trim().toLowerCase();
+  document.getElementById('dict-tbody').innerHTML = DICT
+    .filter(([ru, pl]) => !q || ru.toLowerCase().includes(q) || pl.toLowerCase().includes(q))
+    .map(([ru, pl]) => `<tr><td>${ru}</td><td><b>${pl}</b></td></tr>`).join('');
+}
+function filterDict() { renderDict(document.getElementById('dict-search').value); }
+
+function renderFlashcards() {
+  const sample = [
+    ['Часовые пояса', 'Strefy czasowe'],
+    ['Небесная сфера', 'Sfera niebieska'],
+    ['Околополярные звёзды', 'Gwiazdy okołobiegunowe'],
+    ['Полярная звезда', 'Gwiazda Polarna'],
+    ['Интенсивность излучения', 'Natężenie promieniowania'],
+    ['Звёздная величина', 'Magnitudo'],
+    ['Транзит экзопланеты', 'Tranzyt egzoplanety'],
+    ['Горизонтальные координаты', 'Współrzędne horyzontalne']
+  ];
+  document.getElementById('flashcards').innerHTML = sample.map(([ru, pl]) => `
+    <div class="flashcard" onclick="this.classList.toggle('flipped'); this.querySelector('.fc-word').textContent = this.classList.contains('flipped') ? '${pl}' : '${ru}'; this.querySelector('.fc-lang').textContent = this.classList.contains('flipped') ? 'Polski' : 'Русский (кликни)';">
+      <div class="fc-lang">Русский (кликни)</div>
+      <div class="fc-word">${ru}</div>
+    </div>
+  `).join('');
+}
+
+const TEACHER_QA = [
+  ['Самостоятельная задача № 1 (60°E, 16:00 → 15°W)', 'Δλ = 75°, Δt = 5 ч. Город B западнее → 11:00. Солнце раньше кульминирует в городе A (60°E).'],
+  ['Самостоятельная задача № 2 (60°N)', 'а) 60°; б) 30°; в) 0° (на горизонте); г) на Северном полюсе ось мира вертикальна, круги параллельны горизонту.'],
+  ['Самостоятельная задача № 3 (спутник h = 500 км)', 'd₁ = 500 км, d₂ = √(6871² − 6371²) ≈ 2573 км, I₁/I₂ = d₂²/d₁² ≈ 26,5.'],
+  ['Самостоятельная задача № 4 (A:+2,5; B:−0,5; C:+4,0; D:+1,0)', 'Самая яркая B, самая слабая C. Порядок по убыванию яркости: B → D → A → C. Отрицательную величину имеет B.'],
+  ['Блок III, Задача 1 (45°E, 14:00 → 30°W)', 'Δλ = 75°, Δt = 5 ч, B западнее → 14:00 − 5 = 09:00.'],
+  ['Блок III, Задача 2 (52°N → 65°N)', 'а) 52°; б) ≈ 52°; в) ≈ 65°; г) видимое вращение небесной сферы с востока на запад вокруг оси мира.'],
+  ['Блок III, Задача 3 (лампы 2 м и 6 м)', 'I₁/I₂ = 6²/2² = 9 раз.'],
+  ['Блок III, Задача 4 (спутник h = 400 км)', 'd₁ = 400 км, d₂ ≈ 2292–2293 км, I₁/I₂ ≈ 32,8.'],
+  ['Блок III, Задача 5 (3,2ᵐ + 0,4ᵐ)', 'm₂ = 3,6ᵐ — звезда стала менее яркой.'],
+  ['Блок III, Задача 6 (12,5ᵐ → 12,8ᵐ)', 'а) Яркость уменьшилась; б) Δm = 0,3ᵐ; в) планета закрыла часть диска звезды; г) нет, нужны светимость и данные о поглощении.']
+];
+
+function renderTeacherQa() {
+  document.getElementById('teacher-qa').innerHTML = TEACHER_QA.map(([q, a]) =>
+    `<div class="qa-card"><button class="qa-q" onclick="this.parentElement.classList.toggle('open')"><span>${q}</span><span>▼</span></button><div class="qa-a">${a}</div></div>`
+  ).join('');
+}
+
+// ── ANIMATION LOOP & INIT ──
+function animate() {
+  drawTzLab();
+  drawCsLab();
+  drawTrLab();
+  requestAnimationFrame(animate);
+}
+
+updateTzStats();
+updateCsLat();
+updateIsq();
+updateSat();
+updateMagLab();
+updateTrParams();
+renderAccordions();
+renderMainQuiz();
+renderDict();
+renderFlashcards();
+renderTeacherQa();
+animate();
+</script>
+</body>
+</html>
