@@ -661,42 +661,54 @@
         <input type="range" id="alt-slider" min="200" max="4000" step="10" value="500" oninput="updateAltitude()">
         <span id="alt-h-lbl" style="font-weight:800;color:#ffd54f;min-width:80px;">500 км</span>
       </div>
-      <svg class="lab-svg" viewBox="0 0 640 230">
+      <svg class="lab-svg" viewBox="0 0 640 250">
         <defs>
           <radialGradient id="earthGrad" cx="40%" cy="35%">
             <stop offset="0%" stop-color="#4fc3f7"/>
             <stop offset="65%" stop-color="#1565c0"/>
             <stop offset="100%" stop-color="#0d47a1"/>
           </radialGradient>
+          <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <polygon points="0,1 7,4 0,7" fill="#69f0ae"/>
+          </marker>
         </defs>
         <!-- Orbit circle -->
-        <circle id="svg-alt-orbit" cx="190" cy="115" r="85" fill="none" stroke="#64b5f6" stroke-width="1.8" stroke-dasharray="6 4"/>
-        <!-- Earth -->
-        <circle cx="190" cy="115" r="58" fill="url(#earthGrad)" stroke="#90caf9" stroke-width="1.5"/>
-        <circle cx="190" cy="115" r="3" fill="#ffd54f"/>
-        <text x="190" y="106" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Центр Земли</text>
-        <!-- Radius R_earth -->
-        <line x1="190" y1="115" x2="248" y2="115" stroke="#ffd54f" stroke-width="2.5"/>
-        <text x="219" y="130" fill="#ffd54f" font-size="11" font-weight="bold" text-anchor="middle">R = 6371</text>
-        <!-- Altitude h -->
-        <line id="svg-h-line" x1="248" y1="115" x2="275" y2="115" stroke="#ff7043" stroke-width="3"/>
-        <text id="svg-h-text" x="262" y="104" fill="#ffab91" font-size="11" font-weight="bold" text-anchor="middle">h</text>
+        <circle id="svg-alt-orbit" cx="175" cy="135" r="70" fill="none" stroke="#64b5f6" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <!-- Earth (radius R_px = 48) -->
+        <circle cx="175" cy="135" r="48" fill="url(#earthGrad)" stroke="#90caf9" stroke-width="1.5"/>
+
+        <!-- Vertical dashed guides showing R (center->surface) + h (surface->satellite) = r -->
+        <line x1="175" y1="68" x2="175" y2="135" stroke="rgba(255,213,79,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="223" y1="68" x2="223" y2="135" stroke="rgba(255,171,145,0.65)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line id="svg-sat-guide" x1="245" y1="68" x2="245" y2="135" stroke="rgba(255,171,145,0.65)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+        <!-- Top breakdown bar: R + h -->
+        <line x1="175" y1="70" x2="223" y2="70" stroke="#ffd54f" stroke-width="3"/>
+        <line x1="175" y1="65" x2="175" y2="75" stroke="#ffd54f" stroke-width="2"/>
+        <line x1="223" y1="65" x2="223" y2="75" stroke="#ffd54f" stroke-width="2"/>
+        <text x="199" y="59" fill="#ffd54f" font-size="11" font-weight="bold" text-anchor="middle">R = 6371</text>
+
+        <line id="svg-h-line" x1="223" y1="70" x2="245" y2="70" stroke="#ff7043" stroke-width="3"/>
+        <line id="svg-h-tick2" x1="245" y1="65" x2="245" y2="75" stroke="#ff7043" stroke-width="2"/>
+        <text id="svg-h-text" x="234" y="59" fill="#ffab91" font-size="11" font-weight="bold" text-anchor="middle">h</text>
+
+        <!-- Green line r: starts directly from the center of the planet (175, 135) to the satellite -->
+        <line id="svg-r-line" x1="175" y1="135" x2="238" y2="135" stroke="#69f0ae" stroke-width="3.2" marker-end="url(#arrGreen)"/>
+        <circle cx="175" cy="135" r="3.5" fill="#ffd54f" stroke="#0b132b" stroke-width="1"/>
+        <text x="167" y="152" fill="#e3f2fd" font-size="10.5" font-weight="bold" text-anchor="end">Центр</text>
+        <text id="svg-r-text" x="210" y="154" fill="#69f0ae" font-size="12" font-weight="bold" text-anchor="middle">r = 6871 км</text>
+
         <!-- Satellite -->
-        <circle id="svg-sat-dot" cx="275" cy="115" r="6" fill="#ffffff" stroke="#ff7043" stroke-width="2.5"/>
-        <!-- Total r bracket -->
-        <line id="svg-r-bracket" x1="190" y1="145" x2="275" y2="145" stroke="#69f0ae" stroke-width="2.5"/>
-        <line x1="190" y1="140" x2="190" y2="150" stroke="#69f0ae" stroke-width="2"/>
-        <line id="svg-r-tick2" x1="275" y1="140" x2="275" y2="150" stroke="#69f0ae" stroke-width="2"/>
-        <text id="svg-r-text" x="232" y="164" fill="#69f0ae" font-size="12" font-weight="bold" text-anchor="middle">r = 6871 км</text>
+        <circle id="svg-sat-dot" cx="245" cy="135" r="6" fill="#ffffff" stroke="#ff7043" stroke-width="2.5"/>
 
         <!-- Formula card on right -->
-        <rect x="355" y="34" width="262" height="162" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)"/>
-        <text x="486" y="60" fill="#ffd54f" font-size="13.5" font-weight="bold" text-anchor="middle">Расчёт радиуса орбиты</text>
-        <text x="486" y="88" fill="#e3f2fd" font-size="13" text-anchor="middle">R Земли = 6371 км</text>
-        <text id="svg-alt-h2" x="486" y="112" fill="#ffab91" font-size="13" text-anchor="middle">Высота h = 500 км</text>
-        <line x1="385" y1="126" x2="587" y2="126" stroke="rgba(255,255,255,0.2)"/>
-        <text id="svg-alt-r2" x="486" y="152" fill="#69f0ae" font-size="16" font-weight="bold" text-anchor="middle">r = 6371 + 500 = 6871 км</text>
-        <text x="486" y="177" fill="#b0bec5" font-size="11.5" text-anchor="middle">Всегда считаем от центра тела!</text>
+        <rect x="355" y="42" width="262" height="166" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)"/>
+        <text x="486" y="68" fill="#ffd54f" font-size="13.5" font-weight="bold" text-anchor="middle">Расчёт радиуса орбиты</text>
+        <text x="486" y="96" fill="#e3f2fd" font-size="13" text-anchor="middle">R Земли = 6371 км</text>
+        <text id="svg-alt-h2" x="486" y="120" fill="#ffab91" font-size="13" text-anchor="middle">Высота h = 500 км</text>
+        <line x1="385" y1="134" x2="587" y2="134" stroke="rgba(255,255,255,0.2)"/>
+        <text id="svg-alt-r2" x="486" y="160" fill="#69f0ae" font-size="16" font-weight="bold" text-anchor="middle">r = 6371 + 500 = 6871 км</text>
+        <text x="486" y="185" fill="#b0bec5" font-size="11.5" text-anchor="middle">Зелёная линия r идёт от центра планеты!</text>
       </svg>
     </div>
 
@@ -840,20 +852,24 @@
       </div>
     </div>
 
-    <!-- Интерактивная анимация 2-го закона Кеплера -->
+    <!-- Интерактивная анимация 2-го закона Кеплера (Physics at School — Vladimír Vaščák) -->
     <div class="lab-box">
       <div class="lab-title">
         <span>Анимация 2-го закона Кеплера: Равные площади за равные промежутки времени (&Delta;t₁ = &Delta;t₂)</span>
-        <div>
-          <button class="lab-btn active" id="btn-l2-ell" onclick="setLaw2Mode('ellipse')">Эллиптическая орбита</button>
-          <button class="lab-btn" id="btn-l2-circ" onclick="setLaw2Mode('circle')">Круговая орбита</button>
-        </div>
+        <a href="https://www.vascak.cz/data/android/physicsatschool/template.php?s=gp_2kepleruv_zakon&l=ru" target="_blank" rel="noopener noreferrer" class="lab-btn" style="text-decoration:none;">Открыть в отдельном окне &nearr;</a>
       </div>
-      <canvas id="law2-canvas" class="lab-canvas" width="640" height="270"></canvas>
-      <div class="lab-stats">
-        <div class="stat-pill">Сектор 1 (синий) за &Delta;t<div class="val" id="l2-s1">Площадь S₁ = S</div></div>
-        <div class="stat-pill">Сектор 2 (оранжевый) за &Delta;t<div class="val" id="l2-s2">Площадь S₂ = S (равны!)</div></div>
-        <div class="stat-pill">Скорость планеты сейчас<div class="val" id="l2-spd">—</div></div>
+      <div style="width:100%;max-width:740px;margin:0 auto;aspect-ratio:640 / 400;background:#000;border-radius:10px;overflow:hidden;border:1px solid #1e293b;">
+        <iframe
+          src="https://www.vascak.cz/data/android/physicsatschool/canvas/gp_2kepleruv_zakon_Canvas.html?l=ru"
+          title="Второй закон Кеплера — интерактивная анимация"
+          style="width:100%;height:100%;border:0;display:block;"
+          loading="lazy">
+        </iframe>
+      </div>
+      <div class="lab-stats" style="margin-top:12px;">
+        <div class="stat-pill">Управление справа<div class="val" style="font-size:13.5px;color:#ffd54f;">🟢 Пуск &bull; 🟡 1 шаг &bull; 🔴 Сброс</div></div>
+        <div class="stat-pill">Ползунки внизу (a и e)<div class="val" style="font-size:13.5px;color:#80d8ff;">a — полуось &bull; e = 0 даёт круг</div></div>
+        <div class="stat-pill">Что видно на орбите<div class="val" style="font-size:13.5px;color:#69f0ae;">У Солнца (F₁) быстрее, далеко — медленнее</div></div>
       </div>
     </div>
 
@@ -1394,18 +1410,22 @@ function setAltitude(h) {
 function updateAltitude() {
   const h = parseInt(document.getElementById('alt-slider').value, 10);
   const r = 6371 + h;
-  const pxOrbit = 58 + Math.round((h / 4000) * 80);
-  const satX = 190 + pxOrbit;
+  const cx = 175;
+  const earthR = 48;
+  const pxOrbit = earthR + 16 + Math.round((h / 4000) * 51);
+  const satX = cx + pxOrbit;
 
   document.getElementById('alt-h-lbl').textContent = `${h} км`;
   document.getElementById('svg-alt-orbit').setAttribute('r', pxOrbit);
+  document.getElementById('svg-sat-guide').setAttribute('x1', satX);
+  document.getElementById('svg-sat-guide').setAttribute('x2', satX);
   document.getElementById('svg-h-line').setAttribute('x2', satX);
-  document.getElementById('svg-h-text').setAttribute('x', Math.round((248 + satX) / 2));
+  document.getElementById('svg-h-tick2').setAttribute('x1', satX);
+  document.getElementById('svg-h-tick2').setAttribute('x2', satX);
+  document.getElementById('svg-h-text').setAttribute('x', Math.round((cx + earthR + satX) / 2));
   document.getElementById('svg-sat-dot').setAttribute('cx', satX);
-  document.getElementById('svg-r-bracket').setAttribute('x2', satX);
-  document.getElementById('svg-r-tick2').setAttribute('x1', satX);
-  document.getElementById('svg-r-tick2').setAttribute('x2', satX);
-  document.getElementById('svg-r-text').setAttribute('x', Math.round((190 + satX) / 2));
+  document.getElementById('svg-r-line').setAttribute('x2', satX - 8);
+  document.getElementById('svg-r-text').setAttribute('x', Math.round((cx + satX) / 2) + 8);
   document.getElementById('svg-r-text').textContent = `r = ${r} км`;
   document.getElementById('svg-alt-h2').textContent = `Высота h = ${h} км`;
   document.getElementById('svg-alt-r2').textContent = `r = 6371 + ${h} = ${r} км`;
@@ -1569,6 +1589,11 @@ function updateEcc() {
   const lbl = ecc === 0 ? 'e = 0,00 (круг)' : `e = ${ecc.toFixed(2).replace('.', ',')} (эллипс)`;
   document.getElementById('ecc-val').textContent = lbl;
 }
+function solveKepler(M, e) {
+  let E = M;
+  for (let i = 0; i < 6; i++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+  return E;
+}
 function drawLaw1Lab() {
   const canvas = document.getElementById('law1-canvas');
   if (!canvas) return;
@@ -1601,7 +1626,7 @@ function drawLaw1Lab() {
     ctx.fillText('F₂ (пустой фокус)', f2x, cy + 18);
   }
 
-  // Sun in F1
+  // Sun in left focus F1
   ctx.fillStyle = '#ffb300';
   ctx.beginPath();
   ctx.arc(f1x, cy, 16, 0, Math.PI * 2);
@@ -1611,9 +1636,10 @@ function drawLaw1Lab() {
   ctx.textAlign = 'center';
   ctx.fillText('Солнце', f1x, cy + 3);
 
-  // Planet position
-  const px = cx + a * Math.cos(l1Phase);
-  const py = cy + b * Math.sin(l1Phase);
+  // Planet position obeying Kepler's 2nd law (perihelion at left: cx - a when E = 0)
+  const E = solveKepler(l1Phase, ecc);
+  const px = cx - a * Math.cos(E);
+  const py = cy + b * Math.sin(E);
   ctx.strokeStyle = 'rgba(105,240,174,0.75)';
   ctx.lineWidth = 1.8;
   ctx.beginPath();
@@ -1649,131 +1675,6 @@ function drawLaw1Lab() {
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '12px Segoe UI';
   ctx.fillText(ecc === 0 ? 'r постоянно в любой точке!' : 'Расстояние до Солнца меняется!', 386, 174);
-}
-
-// ── LAB 4: KEPLER'S 2ND LAW (EQUAL AREAS) ──
-let l2Mode = 'ellipse';
-let l2M = 0;
-function setLaw2Mode(mode) {
-  l2Mode = mode;
-  document.getElementById('btn-l2-ell').classList.toggle('active', mode === 'ellipse');
-  document.getElementById('btn-l2-circ').classList.toggle('active', mode === 'circle');
-}
-function solveKepler(M, e) {
-  let E = M;
-  for (let i = 0; i < 6; i++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
-  return E;
-}
-function drawSector(ctx, cx, cy, f1x, a, b, e, mStart, mEnd, fillColor, strokeColor) {
-  ctx.save();
-  ctx.fillStyle = fillColor;
-  ctx.strokeStyle = strokeColor;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(f1x, cy);
-  const steps = 22;
-  for (let i = 0; i <= steps; i++) {
-    const m = mStart + (mEnd - mStart) * (i / steps);
-    const E = solveKepler(m, e);
-    const x = cx + a * Math.cos(E);
-    const y = cy + b * Math.sin(E);
-    ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-  ctx.restore();
-}
-function drawLaw2Lab() {
-  const canvas = document.getElementById('law2-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  ctx.clearRect(0, 0, W, H);
-
-  l2M = (l2M + 0.016) % (Math.PI * 2);
-  const e = l2Mode === 'ellipse' ? 0.56 : 0;
-  const cx = 215, cy = 135, a = 145;
-  const b = a * Math.sqrt(1 - e * e);
-  const f1x = cx - a * e;
-
-  // Two equal-time sectors (equal mean anomaly width dM = 0.52 rad -> guaranteed equal area!)
-  const dM = 0.52;
-  drawSector(ctx, cx, cy, f1x, a, b, e, -dM / 2, dM / 2, 'rgba(255, 167, 38, 0.38)', '#ffb74d');
-  drawSector(ctx, cx, cy, f1x, a, b, e, Math.PI - dM / 2, Math.PI + dM / 2, 'rgba(79, 195, 247, 0.38)', '#4fc3f7');
-
-  // Orbit outline
-  ctx.strokeStyle = '#90caf9';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.ellipse(cx, cy, a, b, 0, 0, Math.PI * 2);
-  ctx.stroke();
-
-  // Sun
-  ctx.fillStyle = '#ffb300';
-  ctx.beginPath();
-  ctx.arc(f1x, cy, 17, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#212121';
-  ctx.font = 'bold 10px Segoe UI';
-  ctx.textAlign = 'center';
-  ctx.fillText('Солнце', f1x, cy + 4);
-
-  // Moving planet obeying Kepler's 2nd law (uniform M)
-  const E = solveKepler(l2M, e);
-  const px = cx + a * Math.cos(E);
-  const py = cy + b * Math.sin(E);
-
-  ctx.strokeStyle = '#69f0ae';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(f1x, cy);
-  ctx.lineTo(px, py);
-  ctx.stroke();
-
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.arc(px, py, 7.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#0288d1';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Labels on right
-  ctx.fillStyle = 'rgba(255,255,255,0.06)';
-  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
-  ctx.beginPath();
-  ctx.roundRect(390, 32, 228, 206, 10);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#ffd54f';
-  ctx.font = 'bold 13.5px Segoe UI';
-  ctx.fillText(l2Mode === 'ellipse' ? 'Эллиптическая орбита' : 'Круговая орбита', 405, 58);
-  ctx.fillStyle = '#ffb74d';
-  ctx.font = 'bold 12.5px Segoe UI';
-  ctx.fillText('■ Афелий (далеко) — сектор S₁', 405, 92);
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = '12px Segoe UI';
-  ctx.fillText(l2Mode === 'ellipse' ? 'Длинная сторона, узкая дуга (медленно)' : 'Угол и скорость постоянны', 405, 110);
-
-  ctx.fillStyle = '#4fc3f7';
-  ctx.font = 'bold 12.5px Segoe UI';
-  ctx.fillText('■ Перигелий (близко) — сектор S₂', 405, 144);
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = '12px Segoe UI';
-  ctx.fillText(l2Mode === 'ellipse' ? 'Короткая сторона, широкая дуга (быстро)' : 'Равные дуги за равное время', 405, 162);
-
-  ctx.fillStyle = '#69f0ae';
-  ctx.font = 'bold 13px Segoe UI';
-  ctx.fillText('Всегда: Площадь S₁ = Площадь S₂', 405, 202);
-
-  const rNorm = (1 - e * Math.cos(E));
-  const vRel = Math.sqrt((2 / rNorm) - 1);
-  document.getElementById('l2-spd').textContent = l2Mode === 'circle'
-    ? '1,00 v₀ (постоянна!)'
-    : `${vRel.toFixed(2).replace('.', ',')} v₀`;
 }
 
 // ── LAB 5: KEPLER'S 3RD LAW TWO PLANETS ──
@@ -2236,7 +2137,6 @@ function renderSelfCheck() {
 function animate() {
   drawCircLab();
   drawLaw1Lab();
-  drawLaw2Lab();
   drawLaw3Lab();
   requestAnimationFrame(animate);
 }
