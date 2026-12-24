@@ -27,7 +27,7 @@
 Обобщённый закон Галилея. Вес на различных планетах. Невесомость.
 | 🔢 **Проверка** |Интерактивные тесты и задания (13 задач)
 
-**[[https://oksanabukina.github.io/astronomia/gravitation_ves/](https://oksanabukina.github.io/astronomia/gravitation_ves/)]**
+**[https://oksanabukina.github.io/astronomia/gravitation_ves/](https://oksanabukina.github.io/astronomia/gravitation_ves/)**
 
 ---
 
